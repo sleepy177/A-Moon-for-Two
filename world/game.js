@@ -46,8 +46,11 @@ const pair=terrain.paths.slice(0,2).map(([[x,y]],id)=>({id,x,y,jump:0,velocity:0
 let focus=0,bridge=false,sky=false,stars=false,ring=0,finished=false
 // Both collision and the visible deck use the same simulation clock.
 let repairProgress=0,skyProgress=0
+function holdingMoon(p){
+ return dist(p.x,p.y,[p.id?3:-3,0])<=2.65
+}
 function advanceBridges(dt){
- if(bridge)repairProgress=Math.min(1,repairProgress+dt/1.2)
+ if(bridge&&pair.every(holdingMoon))repairProgress=Math.min(1,repairProgress+dt/1.2)
  if(sky)skyProgress=Math.min(1,skyProgress+dt/6)
 }
 function skyLimit(){
@@ -65,6 +68,10 @@ function mission(p){
  if(finished)return ['航帆已升 · 下一站 风之海',[30,94]]
  if(s===0)return [id?'织光':'牵引',marks[id]]
  if(!bridge)return [s===1?'触月 · 修复断桥':'等另一人触月',[id?3:-3,0]]
+ if(repairProgress<1){
+  const hint=!holdingMoon(p)?'回到桥头牵引':!pair.every(holdingMoon)?'等待同伴回到桥头':'合力抬升石桥'
+  return [hint+' '+floor(repairProgress*100)+'%',[id?3:-3,0]]
+ }
  if(p.x<5.8)return ['沿桥向东走',[6,0]]
  if(s===2)return ['穿过第一道石门',[16,13]]
  if(s===3)return ['点亮露珠塔',marks[2]]
@@ -74,6 +81,7 @@ function mission(p){
 }
 function interact(p){
  const [_,point]=mission(p)
+ if(bridge&&repairProgress<1)return
  if(dist(p.x,p.y,point)>2.65||finished)return
  if(p.stage<2)p.stage++
  else if(bridge&&p.x>=5.8){
@@ -133,7 +141,7 @@ function activate(p){
  interact(p)
  if(finished&&!prev[5])say('两个人都登上了帆船。风海传来了求救讯号。')
  else if(sky&&!prev[4])say('守潮人　「请把月亮送回塔顶。不要让夜继续下去。」')
- else if(bridge&&!prev[1])say('雪松　「我们得把它送回去。」　·　断桥已合拢')
+ else if(bridge&&!prev[1])say('雪松　「我们得把它送回去。」　·　留在桥头，合力牵引')
  else if(p.stage!==prev[0])say(['','循着月光抵达断桥','握紧月线，等另一人触月','沿花径上山，支路藏有星屑','铜环已经亮起，向北寻找观星仪','等待另一位旅人'][p.stage])
  else if(stars&&ring===3)say('校准完成　·　从仪器西侧绕行，前往北面的信使台')
 }
@@ -254,6 +262,7 @@ async function main(){
   drawMap(tx,ty)
   const dir=(tx-x>1?'东':tx-x< -1?'西':'')+(ty-y>1?'北':ty-y< -1?'南':'')
   hud.innerHTML='<b>01　曦光花园　/　'+(focus?'薄荷':'雪松')+'</b>　星屑 '+dust.size+'/2<br>'+label+'　'+(finished?'':near?(inspect?'✦ ✦ ✦　Tab':label.startsWith('等')?'Tab':'[ E ]'):dir+' '+round(dist(x,y,[tx,ty]))+' m')
+  if(bridge&&repairProgress<1)hud.innerHTML=hud.innerHTML.replace('[ E ]','')
   if(now<until)hud.innerHTML+='<br>'+message
   renderer.render(scene,camera)
   requestAnimationFrame(frame)

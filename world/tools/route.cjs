@@ -21,7 +21,13 @@ for(const p of pair){
 }
 assert(bridge)
 assert(!walkable(0,0))
-advanceBridges(1.21)
+advanceBridges(.6)
+const west=pair[0].x
+pair[0].x=-7
+advanceBridges(2)
+assert(repairProgress===.5&&!walkable(0,0))
+pair[0].x=west
+advanceBridges(.61)
 assert(walkable(0,0))
 for(const p of pair){
  for(const pt of paths[2].slice(0,7)){
