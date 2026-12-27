@@ -1,0 +1,8 @@
+blender_version: "4.5.18"
+mode: "read_only_audit"
+source_roots: ["Assets", "Content", "Characters"]
+supported_extensions: [".blend", ".fbx", ".glb", ".gltf", ".obj", ".abc", ".usd", ".usda", ".usdc"]
+safety:
+  modify_source_assets: false
+  automatic_repair: false
+  export_assets: false
