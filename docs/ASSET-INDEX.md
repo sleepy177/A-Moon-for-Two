@@ -139,3 +139,9 @@ Asset First：所有开发岗位及 Codex 在相关任务中主动检索、下�
 - [Ch02_TransparentBridge.jpg](https://drive.google.com/file/d/1-z0C2UhGAdUvzh56lDjfHwkdVBP-dBmT/view?usp=drivesdk)
 - [Ch03_OldManFerry.jpg](https://drive.google.com/file/d/16mgsNkDmKXNu81jwhrSLAhAGVNsmFurw/view?usp=drivesdk)
 全部24张场景参考图仅用于场景内容、地貌、建筑布局、构图和叙事空间参考，不作为视觉美术风格标准。视觉美术继续以此前锁定的塞尔达等游戏参考及正式美术规范为准，保持统一风格、史诗电影级表现及性能门禁；不得照搬参考图画风或擅自修改剧情。第一章新增观测站按剧本整合。
+
+
+### 2026-12-28 Asset First access and license verification (current)
+- Private Codex Upload Drive folder was listable by the owner's authorized connector: 50 files and 1 subfolder, including AM63-04, the two structure-reference GLBs, reference ZIPs and previous recovery files. This does not prove the separate Codex workspace can download them. B05 editable source and the newest private game checkout remain unlocated; do not replace them with outdated or placeholder models.
+- Prefer verified existing compliant project assets, then free CC0 source assets: [Poly Haven license](https://polyhaven.com/license), [ambientCG license](https://docs.ambientcg.com/license/). Fetch only what the current actual game task needs; record legal source, file/version/hash, license and import/test result.
+- Both linked Fab listings (Stylized Nature Pack and FREE Stylized Forest Sample) currently show `Allows usage with AI: No` on their official listing pages. Exclude them from automated agent asset processing; retain links solely for human evaluation. For every other source inspect the exact asset's current commercial license, AI restrictions, format, access and compatibility. Free does not automatically mean unrestricted. No unapproved purchases or public upload of private project assets.
