@@ -39,7 +39,7 @@ def inspect_glb(path):
             if len(payload) != length:
                 raise ValueError("truncated chunk")
             if kind == b"JSON":
-                json_chunk = json.loads(payload.rstrip(b"\\x00 "))
+                json_chunk = json.loads(payload.rstrip(b"\x00 "))
         if json_chunk is None:
             raise ValueError("missing JSON chunk")
     meshes = json_chunk.get("meshes", [])
