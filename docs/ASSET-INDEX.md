@@ -97,3 +97,27 @@ Codex must use the connected Google Drive app/connector to read this folder. A U
 
 ### Transfer status
 These items are verified present in the connected Google Drive folder. They are not Git repository blobs. Codex Cloud visibility is conditional on the Google Drive connector being connected and authorized in that Codex environment. Do not change Drive sharing to public. Do not upload all historical Library files blindly: the Library contains hundreds of versions and approximately 13.4 GB of project-named files, including duplicates, superseded checkpoints and rejected/blocked studies. Continue only after deduplication and selecting authoritative inputs; do not incur paid storage.
+
+
+## Environment art references — 2026-12-27 (shared index v140)
+20 new Drive originals; read only relevant chapter images. First chapter: DawnGarden Overview and BridgeMoon. Use for composition, terrain, lighting, architecture and atmosphere; not finished 3D assets. Preserve locked character and performance requirements. Drive access must be authorized and verified independently.
+- [Bonus_SkyWhale.jpg](https://drive.google.com/file/d/1iQ90ZJ3Pd8ayRTihixzy6UKU-9uq04WV/view?usp=drivesdk)
+- [Ch01_DawnGarden_BridgeMoon.jpg](https://drive.google.com/file/d/1vDixa4MIqWdhazhTqlKsloUcoVKc42dM/view?usp=drivesdk)
+- [Ch01_DawnGarden_Overview.jpg](https://drive.google.com/file/d/1Vp01VD5dKQFVdfWKB_Sn6Pm9SooBsIE0/view?usp=drivesdk)
+- [Ch02_CrimsonSeaGate.jpg](https://drive.google.com/file/d/1ibrAnwrtAhb8X_rxXMyAT9B2LKol5_M7/view?usp=drivesdk)
+- [Ch02_WhiteCliffsLighthouse.jpg](https://drive.google.com/file/d/10BpupBjIsmmhqWkz9l4urG137IX45JxR/view?usp=drivesdk)
+- [Ch03_SilentIsland.jpg](https://drive.google.com/file/d/1gom7bka2VhnuUUb_PAg_lS5LQfptGEaw/view?usp=drivesdk)
+- [Ch04_AmazonFloodedForest.jpg](https://drive.google.com/file/d/1o-lKze6KAg8JN3SN7gZ-WBcl_SZvig4i/view?usp=drivesdk)
+- [Ch04_BaobabDryForest.jpg](https://drive.google.com/file/d/1HIwFEjTIf4M0q5Mdjce-2P_9_dH7lYPd/view?usp=drivesdk)
+- [Ch04_InkScrollGallery.jpg](https://drive.google.com/file/d/1mPg3bU0iMCN9vB8G639_xANajiHUw4Bg/view?usp=drivesdk)
+- [Ch05_BureaucracyHall.jpg](https://drive.google.com/file/d/1D9AWNmseAe-fqWg3Zrhd8yrvoXsKTuKM/view?usp=drivesdk)
+- [Ch05_FoldedSkyCity.jpg](https://drive.google.com/file/d/1dVolgzr7uQuOgkevAmSCeDYSHzFowtsU/view?usp=drivesdk)
+- [Ch06_SilverMirrorBazaar.jpg](https://drive.google.com/file/d/1zrKP9tO3m9a_iAJN6533M7Y8VXDVPjT1/view?usp=drivesdk)
+- [Ch07_FrozenClockTower.jpg](https://drive.google.com/file/d/1K3TQJt2wFpXTPCfE5C7VBDa1uNDdaPpH/view?usp=drivesdk)
+- [Ch07_GeothermalValley.jpg](https://drive.google.com/file/d/1sawfLxFnFbpCquZHExbUZx2dM17Nvqri/view?usp=drivesdk)
+- [Ch08_ArchiveCity.jpg](https://drive.google.com/file/d/1yJ8kQpmehZq82f2onZaTGfNN46s0rgKi/view?usp=drivesdk)
+- [Ch09_SeedsInBlizzard.jpg](https://drive.google.com/file/d/1gNzGRz5fKniF52hYNC7GTwFvfESPbEOw/view?usp=drivesdk)
+- [Ch09_SeedVaultInterior.jpg](https://drive.google.com/file/d/1_P5hcwpMllIaLjs5FrtGGAXxtsz1NMt_/view?usp=drivesdk)
+- [Ch10_MoonfallSummit.jpg](https://drive.google.com/file/d/1elORfZhtE3hc1Mkad-59ZMQxxT2yKj8u/view?usp=drivesdk)
+- [Env_YosemiteValley.jpg](https://drive.google.com/file/d/1Yh4YPRJ4Rdhb13UzPCujyhenkJ299imZ/view?usp=drivesdk)
+- [Memorial_TinMasksCorridor.jpg](https://drive.google.com/file/d/1PC31c-6rxQd5U-uOwPA91U_Sq_2TPeSx/view?usp=drivesdk)
