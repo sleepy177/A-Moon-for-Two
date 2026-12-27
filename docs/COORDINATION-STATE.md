@@ -35,3 +35,6 @@ Do not generate, render, attach, embed or send images/screenshots/illustrations/
 - Use assigned work branches; check current branch heads.
 - Preserve original archives and models; no destructive replacement.
 - Record commit, paths, test logs/artifacts, unverified checks and next owner.
+
+
+Environment reference update (2026-12-27, shared index v140): read the 20-image chapter-specific index in `docs/ASSET-INDEX.md` before environment work; load only relevant originals. First chapter DawnGarden references take priority. Images are art references, not finished game assets. Codex Drive access remains independently unverified.
