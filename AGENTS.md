@@ -15,3 +15,5 @@ Canonical GPT coordination page: https://chatgpt.com/space/page_fb1132ce75448191
 - Codex Cloud cannot be assumed to access the user's local Windows files/GUI. Do not claim it can.
 - Never claim tests/builds/imports/UE5 validation without real logs/artifacts. Offline checks are not UE5 validation.
 - Report commit, changed paths, actual tests, failures, unverified items and next owner.
+
+- Project binary assets are staged in the private Google Drive folder: https://drive.google.com/drive/folders/1HgLv5FQXkgB30CoTkeEo6lYzlC1O84wC. Use the Google Drive connector only if it is available and authorized in the current Codex environment. A folder URL does not grant access. Never change sharing to public; if the connector is unavailable, report the access blocker and continue only with verified repository assets.
