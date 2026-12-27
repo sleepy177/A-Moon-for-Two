@@ -2888,3 +2888,6 @@ CG后续制作。
 薄荷当前基础服装：衬衫、尤加利青绿背心、深炭灰短裤、腰间系卡其外套、系带中筒靴。
 当前基础角色均无披肩或斗篷。后续章节服装分别作为独立资产管理。
 
+
+
+Environment reference update (2026-12-27, shared index v140): read the 20-image chapter-specific index in `docs/ASSET-INDEX.md` before environment work; load only relevant originals. First chapter DawnGarden references take priority. Images are art references, not finished game assets. Codex Drive access remains independently unverified.
