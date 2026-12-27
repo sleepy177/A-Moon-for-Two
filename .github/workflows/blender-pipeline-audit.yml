@@ -20,7 +20,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:
-      BLENDER_VERSION: "4.5.18"
+      BLENDER_VERSION: "4.3.2"
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -33,7 +33,7 @@ jobs:
         run: |
           set -euo pipefail
           archive="blender-${BLENDER_VERSION}-linux-x64.tar.xz"
-          base="https://download.blender.org/release/Blender4.5"
+          base="https://download.blender.org/release/Blender4.3"
           curl --fail --location --retry 3 "$base/$archive" -o "/tmp/$archive"
           curl --fail --location --retry 3 "$base/blender-${BLENDER_VERSION}.sha256" -o /tmp/blender.sha256
           grep " $archive$" /tmp/blender.sha256 > /tmp/blender-selected.sha256
