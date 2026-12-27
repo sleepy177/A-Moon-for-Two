@@ -132,3 +132,11 @@ Asset First：所有开发岗位及 Codex 在相关任务中主动检索、下�
 - 环境技术：[UE Water](https://dev.epicgames.com/documentation/en-us/unreal-engine/water-system-in-unreal-engine)、[Niagara](https://dev.epicgames.com/documentation/en-us/unreal-engine/creating-visual-effects-in-niagara-for-unreal-engine)、[Fab 免费水体](https://www.fab.com/search/channels/unreal-engine?is_free=1&q=water)、[PCG](https://dev.epicgames.com/documentation/en-us/unreal-engine/procedural-content-generation-framework-in-unreal-engine)、[Sky Atmosphere](https://dev.epicgames.com/documentation/en-us/unreal-engine/sky-atmosphere-component-in-unreal-engine)
 - 音频：[Sonniss](https://sonniss.com/gameaudiogdc/)、[Freesound](https://freesound.org/)、[OpenGameArt](https://opengameart.org/)、[Incompetech](https://incompetech.com/music/)、[Pixabay](https://pixabay.com/sound-effects/)
 以上为候选来源，具体链接、免费状态、商业许可和 UE5.9 兼容性需执行时核实；不替换锁定角色设计。
+
+
+## 场景参考补充（2026-12-28）
+- [Ch04_ForestNoMonsters.jpg](https://drive.google.com/file/d/1B9kax_wfr7TP5FgSoKmR0M25w3ngdwi5/view?usp=drivesdk)
+- [Ch01_DewTowerObservatory.jpg](https://drive.google.com/file/d/1OyRU24mutwZf1_7vf4r3VrjmY2bILjtR/view?usp=drivesdk)
+- [Ch02_TransparentBridge.jpg](https://drive.google.com/file/d/1-z0C2UhGAdUvzh56lDjfHwkdVBP-dBmT/view?usp=drivesdk)
+- [Ch03_OldManFerry.jpg](https://drive.google.com/file/d/16mgsNkDmKXNu81jwhrSLAhAGVNsmFurw/view?usp=drivesdk)
+全部24张场景参考图仅用于场景内容、地貌、建筑布局、构图和叙事空间参考，不作为视觉美术风格标准。视觉美术继续以此前锁定的塞尔达等游戏参考及正式美术规范为准，保持统一风格、史诗电影级表现及性能门禁；不得照搬参考图画风或擅自修改剧情。第一章新增观测站按剧本整合。
