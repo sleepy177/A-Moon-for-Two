@@ -2,9 +2,10 @@
 
 Before every task, read these files in order:
 1. `docs/COORDINATION-STATE.md` — current status, active tasks, branch rules and latest handoffs.
-2. `docs/A_Moon_for_Two_Master.md` — story, world, gameplay and broad production intent.
-3. `docs/characters/Character-Technical-Spec.md` — authoritative character, PBR, rig, modularity and acceptance requirements.
-4. The task-specific audit/spec referenced by the active task.
+2. `docs/ASSET-INDEX.md` — inventory of project files and their verified Codex availability.
+3. `docs/A_Moon_for_Two_Master.md` — story, world, gameplay and broad production intent.
+4. `docs/characters/Character-Technical-Spec.md` — authoritative character, PBR, rig, modularity and acceptance requirements.
+5. The task-specific audit/spec referenced by the active task.
 
 Canonical cross-window source: [A Moon for Two · 跨窗口开发同步](https://chatgpt.com/space/page_fb1132ce75448191a96cce507fcaf1fa). It is a ChatGPT Library/Space page and is not automatically injected into Codex. Use the repository documents as the Codex-visible mirror; if the page has a newer task/status, reconcile it into `docs/COORDINATION-STATE.md` before editing.
 
