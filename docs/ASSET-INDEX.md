@@ -122,3 +122,13 @@ These assets are verified in Google Drive, not Git repository blobs. Codex Cloud
 - [Ch10_MoonfallSummit.jpg](https://drive.google.com/file/d/1elORfZhtE3hc1Mkad-59ZMQxxT2yKj8u/view?usp=drivesdk)
 - [Env_YosemiteValley.jpg](https://drive.google.com/file/d/1Yh4YPRJ4Rdhb13UzPCujyhenkJ299imZ/view?usp=drivesdk)
 - [Memorial_TinMasksCorridor.jpg](https://drive.google.com/file/d/1PC31c-6rxQd5U-uOwPA91U_Sq_2TPeSx/view?usp=drivesdk)
+
+
+## 免费可复用资源索引（2026-12-28）
+Asset First：所有开发岗位及 Codex 在相关任务中主动检索、下载、导入并复用符合授权、风格、性能及兼容性要求的资产；不必逐项等待用户确认。禁止付费、未经授权的再分发、禁止AI处理的素材及无关批量导入。逐项记录来源、许可、版本、署名、修改及导入验证；未验证不得称已调用。优先第一章，按需读取，避免重复下载。
+- 环境：[Stylized Nature Pack](https://www.fab.com/listings/b066de06-73b8-4fbe-b30c-468f5bcf7575)、[Stylized Forest Sample](https://www.fab.com/listings/3c1a31b6-e523-4a0f-97d0-26b0db69b6bc)、[Quaternius](https://quaternius.com/)、[Poly Haven Models](https://polyhaven.com/models)、[Sketchfab](https://sketchfab.com/)、[Kenney](https://kenney.nl/assets)、[Fab 免费 UE 素材](https://www.fab.com/search/channels/unreal-engine?is_free=1)
+- 材质：[ambientCG](https://ambientcg.com/)、[Poly Haven Textures](https://polyhaven.com/textures)、[HDRI](https://polyhaven.com/hdris)、[CGBookcase](https://www.cgbookcase.com/)、[TextureCan](https://www.texturecan.com/)
+- 动画：[Mixamo](https://www.mixamo.com/)、[CMU Motion Capture](http://mocap.cs.cmu.edu/)、[UE Game Animation Sample](https://dev.epicgames.com/documentation/en-us/unreal-engine/game-animation-sample-project-in-unreal-engine)、[Control Rig](https://dev.epicgames.com/documentation/en-us/unreal-engine/control-rig-in-unreal-engine)、[Lyra](https://dev.epicgames.com/documentation/en-us/unreal-engine/lyra-sample-game-in-unreal-engine)
+- 环境技术：[UE Water](https://dev.epicgames.com/documentation/en-us/unreal-engine/water-system-in-unreal-engine)、[Niagara](https://dev.epicgames.com/documentation/en-us/unreal-engine/creating-visual-effects-in-niagara-for-unreal-engine)、[Fab 免费水体](https://www.fab.com/search/channels/unreal-engine?is_free=1&q=water)、[PCG](https://dev.epicgames.com/documentation/en-us/unreal-engine/procedural-content-generation-framework-in-unreal-engine)、[Sky Atmosphere](https://dev.epicgames.com/documentation/en-us/unreal-engine/sky-atmosphere-component-in-unreal-engine)
+- 音频：[Sonniss](https://sonniss.com/gameaudiogdc/)、[Freesound](https://freesound.org/)、[OpenGameArt](https://opengameart.org/)、[Incompetech](https://incompetech.com/music/)、[Pixabay](https://pixabay.com/sound-effects/)
+以上为候选来源，具体链接、免费状态、商业许可和 UE5.9 兼容性需执行时核实；不替换锁定角色设计。
