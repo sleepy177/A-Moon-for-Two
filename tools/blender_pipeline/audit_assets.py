@@ -104,5 +104,5 @@ for b in blend_reports:
     md += ["", f"## Blend: {b['path']}", f"- Status: {b['status']}", f"- Objects: {b.get('object_count', 'n/a')}"]
     for m in b.get("meshes", []):
         md.append(f"- Mesh {m['name']}: {m['vertices']} vertices, {m['polygons']} polygons, {m['uv_layers']} UV layers, {m['vertex_groups']} vertex groups")
-(out / "asset-audit.md").write_text("\\n".join(md) + "\\n", encoding="utf-8")
+(out / "asset-audit.md").write_text("\n".join(md) + "\n", encoding="utf-8")
 print(json.dumps({"status": status, "asset_count": len(inventory), "blend_count": len(blend_reports), "glb_count": len(glb_reports)}))
