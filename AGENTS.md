@@ -1,0 +1,17 @@
+# A Moon for Two — Codex entry point
+
+Read `docs/COORDINATION-STATE.md` first, then `docs/A_Moon_for_Two_Master.md`, `docs/characters/Character-Technical-Spec.md`, and the task-specific audit/spec before every task.
+
+Canonical GPT coordination page: https://chatgpt.com/space/page_fb1132ce75448191a96cce507fcaf1fa . It is not automatically injected into Codex. Mirror new decisions and handoffs into repository docs; do not assume Library attachments are available in Codex Cloud.
+
+## Mandatory rules
+- Actual commercial game production; no throwaway demos.
+- Keep `main` stable; use assigned work branches. Preserve originals; no destructive overwrites.
+- Do not generate, render, attach, embed, or send images, screenshots, illustrations, or visual mockups unless the user explicitly asks for image output. Default to text, code, Markdown, logs and project files. Internal QA renders stay internal unless requested.
+- No greybox, procedural primitive assembly, or generated images as substitutes for approved production character sculpts.
+- Follow `docs/characters/Character-Technical-Spec.md` and approved references for Cedar/Mint and modular clothing, hair, props.
+- AM63-04 authoring/CI is pinned to Blender 4.3.2 unless compatibility is explicitly tested. User's local Blender 5.3 does not authorize upgrading source assets/CI.
+- Local Blender MCP + OpenAI Secure MCP Tunnel was cancelled 2026-12-27. Do not install/configure it or incur API, VPS, tunnel, Business or other costs without explicit approval.
+- Codex Cloud cannot be assumed to access the user's local Windows files/GUI. Do not claim it can.
+- Never claim tests/builds/imports/UE5 validation without real logs/artifacts. Offline checks are not UE5 validation.
+- Report commit, changed paths, actual tests, failures, unverified items and next owner.
