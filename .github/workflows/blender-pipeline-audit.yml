@@ -1,0 +1,73 @@
+name: Blender Read-only Asset Audit
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [work/blender-pipeline]
+    paths:
+      - "tools/blender_pipeline/**"
+      - ".github/workflows/blender-pipeline-audit.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: blender-audit-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      BLENDER_VERSION: "4.5.18"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Install runtime dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y curl xz-utils libxi6 libxrender1 libxfixes3 libxkbcommon0 libsm6 libx11-6 libxxf86vm1 libxrandr2 libxinerama1 libxcursor1 libxcomposite1 libasound2t64 libwayland-client0
+      - name: Download pinned Blender
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="blender-${BLENDER_VERSION}-linux-x64.tar.xz"
+          base="https://download.blender.org/release/Blender4.5"
+          curl --fail --location --retry 3 "$base/$archive" -o "/tmp/$archive"
+          curl --fail --location --retry 3 "$base/blender-${BLENDER_VERSION}.sha256" -o /tmp/blender.sha256
+          grep " $archive$" /tmp/blender.sha256 > /tmp/blender-selected.sha256
+          (cd /tmp && sha256sum --check blender-selected.sha256)
+          mkdir -p "$RUNNER_TEMP/blender"
+          tar -xJf "/tmp/$archive" -C "$RUNNER_TEMP/blender" --strip-components=1
+          echo "$RUNNER_TEMP/blender" >> "$GITHUB_PATH"
+      - name: Verify Blender and runner
+        run: |
+          set -euo pipefail
+          blender --version
+          python3 --version
+          df -h .
+          git rev-parse HEAD
+      - name: Run read-only source audit
+        run: |
+          mkdir -p artifacts
+          blender --background --factory-startup --python tools/blender_pipeline/audit_assets.py -- --repo-root "$GITHUB_WORKSPACE" --output-dir "$GITHUB_WORKSPACE/artifacts"
+      - name: Record run metadata
+        if: always()
+        run: |
+          mkdir -p artifacts
+          {
+            echo "commit=$(git rev-parse HEAD)"
+            echo "branch=${GITHUB_REF_NAME}"
+            echo "runner=${RUNNER_OS}/${RUNNER_ARCH}"
+            echo "blender_version=${BLENDER_VERSION}"
+            echo "workflow_run=${GITHUB_RUN_ID}"
+          } > artifacts/run-metadata.txt
+      - name: Upload audit reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: blender-read-only-audit-${{ github.run_id }}
+          path: artifacts/
+          if-no-files-found: error
+          retention-days: 30
