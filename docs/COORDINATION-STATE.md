@@ -51,3 +51,6 @@ On 2026-12-27 the user cancelled the proposed local Blender MCP + OpenAI Secure 
 - Use `work/blender-pipeline` for Blender pipeline work and `work/world-environment` for environment work, after checking current branch heads.
 - Keep each task isolated. Preserve source archives and original GLB/BLEND files. No destructive replacement without explicit approval.
 - Required evidence: exact commit SHA, changed paths, actual commands, test logs, artifacts, failed/unverified checks, next owner.
+
+
+Environment reference update (2026-12-27, shared index v140): read the 20-image chapter-specific index in `docs/ASSET-INDEX.md` before environment work; load only relevant originals. First chapter DawnGarden references take priority. Images are art references, not finished game assets. Codex Drive access remains independently unverified.
