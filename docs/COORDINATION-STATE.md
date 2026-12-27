@@ -1,0 +1,37 @@
+# Coordination State — 2026-12-27
+
+Canonical GPT coordination page: https://chatgpt.com/space/page_fb1132ce75448191a96cce507fcaf1fa
+
+## Synchronization
+GPT uses the canonical ChatGPT Space page. Codex uses this repository's `AGENTS.md`, this file, Master document, technical spec and task-specific evidence. These surfaces do not auto-sync. Deliberately mirror new decisions/status/hand-offs. Library attachments do not automatically appear in Codex Cloud.
+
+## User output rule
+Do not generate, render, attach, embed or send images/screenshots/illustrations/mockups unless the user explicitly asks for image output. Default to text, code, Markdown, logs and project files. Internal QA renders remain internal unless requested.
+
+## Project decisions
+- Actual game production; first-chapter 5–10 minute release-quality vertical slice is the next milestone; final goal is a complete commercial game.
+- Character authority: `docs/characters/Character-Technical-Spec.md` and approved references. Cedar 175 cm; Mint 165 cm; body, clothing, hair, props remain modular where specified.
+- AM63-04.1 is an editable base/rig handoff, not final approved character art. Face, hands, hair, clothing, equipment and rig refinements plus UE validation remain subject to latest handoffs.
+- AM63-04 authoring/CI currently uses Blender 4.3.2. Do not silently upgrade to Blender 5.3.
+- Local Blender MCP + OpenAI Secure MCP Tunnel was cancelled 2026-12-27. Do not install/configure it or incur extra charges.
+
+## Active tasks (verify latest shared page before acting)
+| Task | Owner | Gate |
+|---|---|---|
+| AM63-04.1 | Astra Medium | Character refinement and art/UE validation |
+| AL-ANIM01 | Astra Light | Rig adaptation and recorded acceptance |
+| SH01 | Sol High | Real UE collision/camera/IK validation |
+| AL01/AL02 | Astra Light | First-chapter integration and real UE validation |
+| SM-QA01 | Sol Medium | Asset QA and evidence |
+| UE-VERIFY | Coordinator / Sol Medium | Actual UE5 environment/build/import/runtime evidence |
+
+## Blender pipeline and asset gap
+- Read-only audit exists under `.github/workflows/blender-pipeline-audit.yml` and `tools/blender_pipeline/`, pinned to Blender 4.3.2.
+- Existing GitHub pipeline is cloud/GitHub Actions, not local Blender control.
+- Documented blocker: AM63-04 .blend, Cedar/Mint GLB, FBX and approved PNG ZIP binary inputs are not present in the repository checkout. Library attachments are not automatically available in Actions/Codex Cloud. Do not claim these assets are accessible until uploaded to an authorized repository/workflow location and verified.
+
+## Branch safety
+- `main` remains stable; do not modify without explicit authorization.
+- Use assigned work branches; check current branch heads.
+- Preserve original archives and models; no destructive replacement.
+- Record commit, paths, test logs/artifacts, unverified checks and next owner.
