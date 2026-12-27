@@ -1,6 +1,6 @@
-blender_version: "4.5.18"
+blender_version: "4.3.2"
 mode: "read_only_audit"
-source_roots: ["Assets", "Content", "Characters"]
+source_roots: ["Assets", "Content", "Characters", "AM63-04"]
 supported_extensions: [".blend", ".fbx", ".glb", ".gltf", ".obj", ".abc", ".usd", ".usda", ".usdc"]
 safety:
   modify_source_assets: false
