@@ -6,6 +6,7 @@ const run=new Function('terrain','obstacles','T','assert',src.slice(src.indexOf(
 function go(p,x,y){
  for(let i=0;i<500&&dist(p.x,p.y,[x,y])>.13;i++){
   const d=dist(p.x,p.y,[x,y])
+  advanceBridges(.02)
   move(p,(x-p.x)/d,(y-p.y)/d,.02)
  }
  assert(dist(p.x,p.y,[x,y])<.15,JSON.stringify([p.x,p.y,x,y]))
@@ -19,6 +20,9 @@ for(const p of pair){
  }
 }
 assert(bridge)
+assert(!walkable(0,0))
+advanceBridges(1.21)
+assert(walkable(0,0))
 for(const p of pair){
  for(const pt of paths[2].slice(0,7)){
   go(p,...pt)
@@ -43,6 +47,11 @@ for(const p of pair){
  for(const pt of paths[2].slice(9)){
   go(p,...pt)
   if(pt[1]===61||pt[1]===94)interact(p)
+  if(pt[1]===61&&p.id===0){
+   assert(sky&&!walkable(30,82))
+   advanceBridges(3)
+   assert(walkable(30,82)&&!walkable(30,89))
+  }
  }
 }
 assert(sky&&finished&&dust.size===2)

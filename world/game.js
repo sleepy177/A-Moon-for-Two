@@ -44,10 +44,19 @@ function onTrail(x,y){
 }
 const pair=terrain.paths.slice(0,2).map(([[x,y]],id)=>({id,x,y,jump:0,velocity:0,step:0,stage:0}))
 let focus=0,bridge=false,sky=false,stars=false,ring=0,finished=false
+// Both collision and the visible deck use the same simulation clock.
+let repairProgress=0,skyProgress=0
+function advanceBridges(dt){
+ if(bridge)repairProgress=Math.min(1,repairProgress+dt/1.2)
+ if(sky)skyProgress=Math.min(1,skyProgress+dt/6)
+}
+function skyLimit(){
+ return skyProgress===1?97:77+14.9*skyProgress
+}
 const dust=new Set()
 function walkable(x,y){
- if(y>97||y>77&&(!sky||Math.abs(x-30)>1.63))return false
- if(Math.abs(x)<5.85&&(Math.abs(y)>1.35||!bridge&&Math.abs(x)<2.45))return false
+ if(y>skyLimit()||y>77&&Math.abs(x-30)>1.63)return false
+ if(Math.abs(x)<5.85&&(Math.abs(y)>1.35||repairProgress<1&&Math.abs(x)<2.45))return false
  if(dist(x,y,[11,51])<1.16||dist(x,y,[31,96])<1.16)return false
  return onTrail(x,y)&&!obstacles.some(([a,b,r])=>hypot(x-a,y-b)<r+.23)
 }
@@ -182,6 +191,7 @@ async function main(){
  function frame(now){
   const dt=Math.min((now-last)/1000,.08)
   last=now
+  advanceBridges(dt)
   for(const p of pair){
    const [l,r,u,d]=p.id===focus?['KeyA','KeyD','KeyW','KeyS']:['ArrowLeft','ArrowRight','ArrowUp','ArrowDown']
    const dx=keys.has(r)-keys.has(l),dy=keys.has(u)-keys.has(d)
@@ -192,8 +202,13 @@ async function main(){
    p.legs.forEach(([leg,q],i)=>{leg.quaternion.copy(q);if(dx||dy)leg.rotateX((i?-1:1)*.44*Math.sin(p.step))})
   }
   part('Repair').visible=bridge
-  part('Skyway').visible=sky
-  part('Moon').position.y=.11*Math.sin(now*.002)+(bridge?3:0)
+  part('Repair').position.y=-4*(1-repairProgress)**2
+  const deck=part('Skyway')
+  deck.visible=skyProgress>0
+  // Blender authored the near edge at north 78.135 m, or -Z in glTF.
+  deck.scale.z=skyProgress
+  deck.position.z=-78.135*(1-skyProgress)
+  part('Moon').position.y=.11*Math.sin(now*.002)+3*repairProgress
   dial.rotation.z=-ring*2*Math.PI/5
   for(const q of pair){
    const l=lines[q.id]
