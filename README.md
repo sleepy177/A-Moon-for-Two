@@ -1,19 +1,28 @@
 # A Moon for Two
 
-This repository contains the game project documentation and the Blender automation bootstrap.
+Game project documentation and Blender automation for the character pipeline.
 
 ## Branches
-- `main`: protected-by-process stable baseline; do not use for experimental pipeline work.
-- `work/blender-pipeline`: isolated Blender automation and character asset validation.
+- `main`: stable baseline; experimental work stays off this branch.
+- `work/blender-pipeline`: isolated character pipeline and documentation.
 
-## Character source-of-truth
-Read `docs/characters/Character-Technical-Spec.md` before any character task. It reconciles the complete 2026-12-27 project documentation with the approved modular 4K PNG reference package and Cedar.glb / Mint.glb. Do not revive deprecated outfit designs. Current base characters do **not** wear a cape/shawl; the later chapter wind cape is a separate future costume.
+## Current source of truth
+Before any character work, read:
+- `docs/characters/Character-Technical-Spec.md`
+- the approved 17-file `A_Moon_for_Two_Modular_Assets_4K_PNG.zip`
+- `Cedar.glb` and `Mint.glb` as unrigged 3D shape references
+- `AM63-04.zip` / `Travelers.blend` as the editable full-body work master
 
-## Current automation status
-The Blender 4.5.18 headless GitHub Actions workflow is a read-only audit bootstrap. It has successfully run, but the repository does not yet contain the binary character source files or approved image archive. A successful environment check is not a character audit or a completed model.
+The current first-chapter outfits are Cedar's shirt + deep-green vest + travel trousers + boots, and Mint's blouse + eucalyptus vest + charcoal shorts + khaki jacket tied at the waist + boots. The current base characters do not have a cape/shawl. Later chapter costumes remain separate assets.
+
+## Actual AM63-04 status
+The body cages, base weights and Blender FBX round-trip have passing logs. AM63-04 is not final art: face, neck/shoulders, hands, hair, garment tailoring, props, cloth/hair simulation, final UV/LOD and UE5 import remain incomplete. The current Mint lower-body outfit is still trousers and must be rebuilt to match the approved shorts + tied jacket reference.
+
+## Automation
+The read-only audit workflow uses Blender 4.3.2, matching the AM63-04 authoring version. It inventories source assets and inspects .blend and GLB metadata. A successful workflow run does not equal visual approval or UE5 validation.
 
 ## Safety
-- Never modify `main` for pipeline experiments.
-- Never overwrite source .blend, GLB, FBX, or approved reference assets.
-- Keep all edits non-destructive and record input hashes, output hashes, Blender version, logs, and validation results.
+- Do not modify `main` for pipeline experiments.
+- Preserve all source .blend, GLB, FBX and approved reference assets.
+- Make edits on versioned copies; record hashes, Blender version, logs, renders and validation.
 - Do not claim UE5 import validation unless performed in the actual UE5 project/editor.
