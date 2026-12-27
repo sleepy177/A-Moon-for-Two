@@ -71,3 +71,29 @@ This index is metadata, not a copy of the binary files. ChatGPT Library attachme
 
 ## Current blocker
 The available GitHub write integration can create/update text files, but no supported binary upload path has been verified in this workflow. Consequently the files listed above remain Library-only until a supported, no-extra-cost binary transfer route is established. Do not claim full asset synchronization yet.
+
+## Verified Google Drive staging area (2026-12-27)
+Folder: https://drive.google.com/drive/folders/1HgLv5FQXkgB30CoTkeEo6lYzlC1O84wC
+Codex must use the connected Google Drive app/connector to read this folder. A URL alone does not grant access. If Drive is not connected in the Codex environment, report that blocker; do not claim these binaries are available in the cloud workspace.
+
+### Uploaded / already present in the folder
+- `01_AM63-04_Work_Master.zip` — existing in Drive.
+- `02_Body_4View_References.zip` — existing in Drive.
+- `03_Outfit_4View_References.zip` — existing in Drive.
+- `04_Props_and_Tripo_SingleViews.zip` — existing in Drive.
+- `05_GLbs_and_Project_Docs.zip` — existing in Drive.
+- `UE5-M1-Recovery/` — existing folder containing A5d portable UE5 source, M1 authoring, texture, preparation, geometry, core and restore packages.
+- `Cedar.glb`, `Mint.glb` — uploaded.
+- `Cedar_three_view.png`, `Mint_three_view.png` — uploaded.
+- Cedar/Mint 4K turnaround WEBP and front/side/back WEBP references — uploaded.
+- `Character-Technical-Spec.md` — uploaded.
+- `A-Moon-for-Two-A3c-Character-Source-Private.zip` — uploaded.
+- `Moon-Cedar-A13-OriginalFace-PBR-FinalR2-Private.zip` — uploaded.
+- `Moon-Mint-A15-OriginalFace-TrueGroom-MotionFinal-Private.zip` — uploaded.
+- `A-Moon-for-Two-Professional-Cedar-Mint-v21-Natural-private.zip` — uploaded.
+- `A Moon for Two — 最新剧本与角色设计 2026-12-27.pdf` — uploaded.
+- `A_Moon_for_Two_整合版_2026-12-27_清理修订.pdf` — uploaded.
+- `AM63-04.zip` — uploaded as a separate preserved source candidate; do not assume duplicate without hash comparison.
+
+### Transfer status
+These items are verified present in the connected Google Drive folder. They are not Git repository blobs. Codex Cloud visibility is conditional on the Google Drive connector being connected and authorized in that Codex environment. Do not change Drive sharing to public. Do not upload all historical Library files blindly: the Library contains hundreds of versions and approximately 13.4 GB of project-named files, including duplicates, superseded checkpoints and rejected/blocked studies. Continue only after deduplication and selecting authoritative inputs; do not incur paid storage.
