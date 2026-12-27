@@ -1,0 +1,48 @@
+# Coordination State — 2026-12-27
+
+This file is the Codex-visible operational mirror of the ChatGPT shared page. Update it when tasks, ownership, decisions, or handoffs change. Do not copy the full historical page into this file.
+
+Canonical shared page: https://chatgpt.com/space/page_fb1132ce75448191a96cce507fcaf1fa
+
+## Synchronization contract
+- ChatGPT/GPT reads and updates the canonical shared page.
+- Codex reads this repository's `AGENTS.md`, this file, the Master document, and the authoritative character technical spec.
+- The shared page is not automatically synchronized into Codex. Changes made in either surface must be deliberately mirrored into the other.
+- At task start, compare this file's date/status with the shared page's latest MASTER/task entries. If the page is newer, update this file before implementation; if GitHub contains newer verified evidence, report and mirror it back to the shared page.
+- Do not assume Codex can access ChatGPT Library attachments from a page link. Required binary assets must be committed to an authorized repository path or otherwise explicitly made available to the cloud environment.
+
+## Current project decisions
+- Goal: first-chapter 5–10 minute release-quality vertical slice as the next milestone; final scope remains a complete commercial game.
+- Actual game production only. No unrelated demo/prototype work.
+- Character authority: `docs/characters/Character-Technical-Spec.md` plus approved current references. Cedar 175 cm; Mint 165 cm. Preserve modular body, clothing, hair, props and interactive sub-parts.
+- AM63-04.1 is an editable base/rig handoff, not final approved production character art. Current known remaining art work includes shoulder/neck, face, hands, hair, clothing and equipment refinement; Mint's current base outfit mismatch (long trousers vs approved shorts + tied khaki jacket) remains unresolved unless a newer verified handoff supersedes it.
+- AM63-04 source authoring/CI currently targets Blender 4.3.2. Do not silently upgrade to Blender 5.3; user's local Blender 5.3 is a separate installation and no local GUI control is available to Codex Cloud.
+
+## Active work from shared MASTER (verify against newest page entry before starting)
+| Task | Owner | Status / gate |
+|---|---|---|
+| AM63-04 / AM63-04.1 | Astra Medium | Continue full character base refinement, face/hair/clothing/equipment and rig; preserve approved base; pending art and UE validation |
+| AL-ANIM01 | Astra Light | Adapt idle/walk/run/start-stop/turn/jump-land to rig interface; receipt/acceptance must be recorded |
+| SH01 | Sol High | Offline candidate exists; merge/compile and real UE collision/camera/IK validation still required |
+| AL01/AL02 | Astra Light | First-chapter level/story integration; real UE validation required |
+| SM-QA01 | Sol Medium | Asset QA, import/material/collision checks, candidate assembly and test evidence |
+| UE-VERIFY | Coordinator / Sol Medium | Confirm actual UE5 environment; never report verified without build/import/runtime evidence |
+
+## Blender automation already present on this branch
+- `.github/workflows/blender-pipeline-audit.yml`
+- `tools/blender_pipeline/audit_assets.py`
+- `tools/blender_pipeline/pipeline.yml`
+- `tools/blender_pipeline/README.md`
+- The workflow is read-only and pins Blender 4.3.2.
+- It can inventory and inspect assets that are present in the checked-out repository.
+- Current documented blocker: the repository does not contain the AM63-04 .blend, Cedar/Mint GLB, FBX or approved PNG archive binary inputs. ChatGPT Library attachments do not automatically appear in GitHub Actions. Until those files are securely placed in the repo/workflow input location, the audit can return NO_SOURCE_ASSETS and cannot validate or modify the production character master.
+- Existing pipeline is a cloud/GitHub workflow, not a local Blender MCP connection.
+
+## Cancelled / prohibited route
+On 2026-12-27 the user cancelled the proposed local Blender MCP + OpenAI Secure MCP Tunnel route. Do not configure it, do not install its client/add-on as part of this project, and do not incur API, tunnel, VPS, Business-plan or other additional charges. No Tunnel cleanup action is recorded here; the user may remove the already-created empty Tunnel manually if desired.
+
+## Branch and asset safety
+- `main` is stable and must not be changed without explicit authorization.
+- Use `work/blender-pipeline` for Blender pipeline work and `work/world-environment` for environment work, after checking current branch heads.
+- Keep each task isolated. Preserve source archives and original GLB/BLEND files. No destructive replacement without explicit approval.
+- Required evidence: exact commit SHA, changed paths, actual commands, test logs, artifacts, failed/unverified checks, next owner.
