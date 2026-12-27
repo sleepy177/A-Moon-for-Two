@@ -1,19 +1,22 @@
-# Blender Pipeline Bootstrap
+# Blender Pipeline
 
-This branch contains a read-only Blender audit bootstrap for A Moon for Two.
+Read-only validation tools for the A Moon for Two character pipeline.
 
-## First run
-1. Open Actions → Blender Read-only Asset Audit.
-2. Select Run workflow on branch work/blender-pipeline.
-3. Download the blender-read-only-audit artifact.
+## Runtime
+- Blender version: **4.3.2**, matching the AM63-04 source authoring version.
+- Workflow: Actions → Blender Read-only Asset Audit → select `work/blender-pipeline`.
+- The workflow verifies the official Blender release checksum, then runs the read-only inventory.
 
-The workflow downloads pinned Blender 4.5.18, verifies SHA-256 against the official Blender release checksum file, then runs Blender headlessly.
+## Audit coverage
+- Inventories .blend, .fbx, .glb, .gltf, .obj, .abc and USD files.
+- Inspects .blend object, mesh, armature, UV, material-slot, vertex-group and image metadata.
+- Parses GLB container metadata: nodes, meshes, materials, skins, animations and accessors.
+- Does not repair, export, delete or overwrite source assets.
 
-## Safety boundary
-- No source asset is modified, repaired, exported, deleted, or overwritten.
-- No character mesh is generated.
-- The audit inventories supported 3D formats and inspects object, mesh, armature, UV, material-slot, vertex-group, and image metadata in .blend files.
-- An empty inventory is reported as NO_SOURCE_ASSETS; it is not a successful character audit.
+## Current blocker
+The repository currently contains documentation and scripts but not the binary AM63-04 source, GLB files, FBX files or approved PNG archive. Library attachments do not automatically appear in GitHub Actions. Until those binary inputs are available in the runner, the workflow correctly reports `NO_SOURCE_ASSETS`; it cannot modify or validate the production character master.
 
-## Current limitation
-The repository was empty at bootstrap. Upload/sync approved character source files and Character-Technical-Spec.md before detailed character validation or UE5 integration.
+## Safety
+- Preserve source files and hashes.
+- Perform edits only on versioned copies.
+- A passing audit does not equal visual approval, full animation QA or UE5 import validation.
