@@ -1,0 +1,73 @@
+# A Moon for Two — Shared Asset Index
+
+Updated: 2026-12-27
+Purpose: single Codex-visible inventory of project files currently held in ChatGPT Library and their synchronization status.
+
+## Access rule
+This index is metadata, not a copy of the binary files. ChatGPT Library attachments do NOT automatically exist in Codex Cloud. A file is Codex-accessible only after it is committed to this repository, attached to a Codex task, or made available through an explicitly supported cloud input. Do not claim access based on this list alone.
+
+## Authoritative character source candidates (verify before use)
+| Library filename | Type | Size | Intended role | Sync status |
+|---|---:|---:|---|---|
+| 01_AM63-04_Work_Master.zip | ZIP | 19,611,230 B | AM63-04 editable work master | Library only; not yet staged |
+| AM63-04.zip | ZIP | 19,611,230 B | Earlier/same-size AM63-04 archive; compare SHA-256 before treating as duplicate | Library only; not yet staged |
+| AM2-character-source-handoff.zip | ZIP | 39,666,293 B | Character source handoff | Library only; not yet staged |
+| Cedar.glb | GLB | 3,788,228 B | Cedar model reference | Library only; not yet staged |
+| Mint.glb | GLB | 3,778,708 B | Mint model reference | Library only; not yet staged |
+| Cedar_three_view.png | PNG | 558,319 B | Cedar approved view reference | Library only; not yet staged |
+| Mint_three_view.png | PNG | 534,194 B | Mint approved view reference | Library only; not yet staged |
+| Cedar_Zelda_Turnaround_4K_3840x2160.webp | WEBP | 77,282 B | Cedar turnaround reference | Library only; not yet staged |
+| Mint_Zelda_Turnaround_4K_3840x2160.webp | WEBP | 72,514 B | Mint turnaround reference | Library only; not yet staged |
+| Cedar_Zelda_Front_2048x2048.webp | WEBP | 58,990 B | Cedar front view | Library only; not yet staged |
+| Cedar_Zelda_Side_2048x2048.webp | WEBP | 42,076 B | Cedar side view | Library only; not yet staged |
+| Cedar_Zelda_Back_2048x2048.webp | WEBP | 53,154 B | Cedar back view | Library only; not yet staged |
+| Mint_Zelda_Front_2048x2048.webp | WEBP | 56,470 B | Mint front view | Library only; not yet staged |
+| Mint_Zelda_Side_2048x2048.webp | WEBP | 44,676 B | Mint side view | Library only; not yet staged |
+| Mint_Zelda_Back_2048x2048.webp | WEBP | 51,802 B | Mint back view | Library only; not yet staged |
+| 02_Body_4View_References.zip | ZIP | 7,746,560 B | Body reference set | Library only; not yet staged |
+| 03_Outfit_4View_References.zip | ZIP | 15,430,210 B | Outfit reference set | Library only; not yet staged |
+| 04_Props_and_Tripo_SingleViews.zip | ZIP | 16,168,414 B | Props and equipment references | Library only; not yet staged |
+| 05_GLbs_and_Project_Docs.zip | ZIP | 2,241,175 B | GLB and project docs pack | Library only; not yet staged |
+
+## Additional project packages
+| Library filename | Type | Size | Sync status |
+|---|---:|---:|---|
+| A_Moon_for_Two_Codex_Upload_Pack.zip | ZIP | 66,802,462 B | Library only; inspect manifest before upload |
+| A-Moon-for-Two-UE5-M1-Codex-01-Core-Geometry-Preparation.zip | ZIP | 121,422,907 B | Library only; not yet staged |
+| A-Moon-for-Two-UE5-M1-Codex-02-Textures-Authoring.zip | ZIP | 140,195,965 B | Library only; not yet staged |
+| A-Moon-for-Two-UE5-M1-Codex-03-Character.zip | ZIP | 82,248,513 B | Library only; not yet staged |
+| A-Moon-for-Two-A5d-Portable-UE5-Source-private(1).zip | ZIP | 82,247,949 B | Library only; compare with M1-03 before use |
+| A-Moon-for-Two-UE5-M1-Authoring-01-private(1).zip | ZIP | 28,970,731 B | Library only; inspect before upload |
+| A-Moon-for-Two-UE5-M1-Textures-02-private(1).zip | ZIP | 32,839,848 B | Library only; inspect before upload |
+| A-Moon-for-Two-UE5-M1-Textures-01-private(1).zip | ZIP | 78,384,080 B | Library only; inspect before upload |
+| A-Moon-for-Two-UE5-M1-Preparation-01-private(1).zip | ZIP | 36,074,738 B | Library only; inspect before upload |
+| A-Moon-for-Two-UE5-M1-Geometry-03-private(1).zip | ZIP | 21,347,111 B | Library only; inspect before upload |
+| A-Moon-for-Two-UE5-M1-Geometry-02-private(1).zip | ZIP | 30,548,196 B | Library only; inspect before upload |
+| A-Moon-for-Two-UE5-M1-Geometry-01-private(1).zip | ZIP | 32,455,177 B | Library only; inspect before upload |
+| A-Moon-for-Two-UE5-M1-Core-01-private(1).zip | ZIP | 864,845 B | Library only; inspect before upload |
+| A-Moon-for-Two-UE5-M1-Restore-private(1).json | JSON | 130,422 B | Library only; inspect before upload |
+| A_Moon_for_Two_整合版_2026-12-27_清理修订.pdf | PDF | 302,869 B | Library only; verify against Markdown source |
+| A_Moon_for_Two_Master.md | MD | 248,729 B | Library only; GitHub Master is the Codex working mirror |
+| A Moon for Two — 最新剧本与角色设计 2026-12-27.pdf | PDF | 6,064,948 B | Library only; authoritative content must be mirrored as text/spec |
+
+## Environment and level packages
+| Library filename | Type | Size | Sync status |
+|---|---:|---:|---|
+| MoonEnv_UE5_Source_Integration_Delta.zip | ZIP | 65,323,979 B | Library only; not yet staged |
+| MoonEnv_Claude_v1.zip | ZIP | 67,002,053 B | Library only; compare against Delta before selecting |
+| MoonEnv_Expansion_v2_Builder.zip | ZIP | 9,241 B | Library only; inspect |
+| Moon-AL01.zip | ZIP | 20,133 B | Library only; not yet staged |
+| Moon-AL02.zip | ZIP | 12,835 B | Library only; not yet staged |
+| Moon-SH01.zip | ZIP | 19,899 B | Library only; not yet staged |
+| README_CN.md | MD | 2,517 B | Library only; check against repository docs |
+
+## Synchronization policy
+1. Keep `main` stable. Use assigned work branches only.
+2. Never upload every archive blindly. First inspect archive contents, compare duplicate candidates by SHA-256, select authoritative versions, and preserve all originals.
+3. Upload only required source inputs to a dedicated path such as `project_assets/source/` on the assigned branch. Keep large binary files out of Git history if the repository has no approved LFS/artifact-storage route; do not silently introduce paid storage.
+4. For each staged asset record: original filename, selected version, SHA-256, byte size, destination path, commit SHA, and consuming task.
+5. Keep obsolete/duplicate candidates marked as such; do not delete Library originals without explicit user approval.
+6. Codex tasks must verify file existence and hash before processing. A manifest row alone is not proof of availability.
+
+## Current blocker
+The available GitHub write integration can create/update text files, but no supported binary upload path has been verified in this workflow. Consequently the files listed above remain Library-only until a supported, no-extra-cost binary transfer route is established. Do not claim full asset synchronization yet.
