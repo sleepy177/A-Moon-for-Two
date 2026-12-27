@@ -118,4 +118,8 @@ def main():
           "do not treat authoring actors as final optimized instances.")
 
 if __name__ == "__main__":
-    main()
+    if os.environ.get("MOON_GARDEN_V4_DIR"):
+        from runpy import run_path
+        run_path(str(HERE / "asset_layer_v4.py"), run_name="__main__")
+    else:
+        main()
