@@ -11,6 +11,11 @@ Canonical shared page: https://chatgpt.com/space/page_fb1132ce75448191a96cce507f
 - At task start, compare this file's date/status with the shared page's latest MASTER/task entries. If the page is newer, update this file before implementation; if GitHub contains newer verified evidence, report and mirror it back to the shared page.
 - Do not assume Codex can access ChatGPT Library attachments from a page link. Required binary assets must be committed to an authorized repository path or otherwise explicitly made available to the cloud environment.
 
+## User-wide output rule
+- Do not generate, render, attach, embed, or send images, screenshots, illustrations, or visual mockups unless the user explicitly asks for an image or image output.
+- Default deliverables are text, source code, Markdown, logs, and actual project files.
+- Internal renders may be used only when necessary for internal QA; do not send them to the user unless explicitly requested.
+
 ## Current project decisions
 - Goal: first-chapter 5–10 minute release-quality vertical slice as the next milestone; final scope remains a complete commercial game.
 - Actual game production only. No unrelated demo/prototype work.
