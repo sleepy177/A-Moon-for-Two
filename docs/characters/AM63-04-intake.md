@@ -1,9 +1,9 @@
 # AM63-04 双角色接管与生产计划
 
 任务 AM63-04-INTAKE · 负责人 Codex · 工作分支 work/blender-pipeline · 基线 b71d320709f58f48e01061d4eb68e42b34b4a273
-独占写入 docs/characters/AM63-04-intake.md。依赖五个正式归档。阶段 A 阻塞，B–G 待执行。未写入母版或修改设计。
+独占写入 docs/characters/AM63-04-intake.md。依赖五个正式归档。阶段 A 已完成首轮复核，B 已建立对照工程，C–G 待执行。未写入母版或修改设计。
 
-## 本轮证据与资产清单
+## 首轮记录（访问阻塞已解除，详见末节）
 
 已通读仓库 README、docs/A_Moon_for_Two_Master.md（2890 行，重复剧本按相同正文去重）、角色目录的 Character-Technical-Spec.md、PROJECT-DOCS-AND-REPO-CROSSCHECK-2026-12-27.md、AM63-04-current-master-audit-2026-12-27.md 和两份 A5d 历史记录。已核对工具 README、脚本、配置与 Actions 工作流。最近提交 b71d320 记录清理与审计，e07df0c、13e92c7、b15c0db 更新主文档，322bcde 调整旧版审查定位。
 
@@ -47,4 +47,27 @@ Blender 4.3.2 返回 NO_SOURCE_ASSETS，三维文件 0，Blend 0，GLB 0。脚�
 6. **F · 变形与动作**。验证全身、手指、表情、IK 和次级物理。测试待机呼吸、跑跳制动、攀爬、骑乘、牵手、双手触月、第一人称调镜、强风及实体取放。逐帧检查脚底、肩袖、辫子、腰结、背带和手指接触。
 7. **G · UE5**。实际工程导入 FBX、骨架、表情、动画和材质，验证重定向、状态机、LOD、碰撞、Socket 和双人中断重连后的唯一持有状态。RX580 8GB、Ryzen 5 5500、16GB 的 1080p 中高 60 FPS 目标待实测。
 
-历史记录中的双人各 7316 顶点、7314 四边面、31/34 骨、Blink.L/R 和 Smile，以及 GLB 单网格无绑定，只是待复核基线。每阶段保留可回滚工程、哈希、拓扑报告、正背左右、三分之四透视和关键近景，逐图标记差异与返工结果。本轮没有模型、渲染或 UE5 验收输出。下一负责人 Codex，取得五包后从 A 继续。
+历史记录中的双人各 7316 顶点、7314 四边面、31/34 骨、Blink.L/R 和 Smile，以及 GLB 单网格无绑定，只是待复核基线。每阶段保留可回滚工程、哈希、拓扑报告、正背左右、三分之四透视和关键近景，逐图标记差异与返工结果。首次接管时没有模型、渲染或 UE5 验收输出。下一负责人 Codex，取得五包后从 A 继续。
+
+
+## AM63-04-A02 实物复核与 B01 交接
+
+负责人 Codex，基线 fe3943c。五个直链均返回 HTTP 200 application/octet-stream，ZIP 格式确认，全部 unzip -t 通过后解压。共 48 个文件。下表哈希为本次下载实测，未提供独立发布方校验表。
+
+| 文件 | 字节 | SHA-256 |
+|---|---:|---|
+| 01_AM63-04_Work_Master.zip | 19611230 | 6a3d467d1b552963e3264fb70856ec5f8b31688ad5a7486b51bda120e6978cca |
+| 02_Body_4View_References.zip | 7746560 | 7418945135f09bb16b91eeb5c7b1b6c4cf2f564efe2dcff1a8104cf122ce5b2e |
+| 03_Outfit_4View_References.zip | 15430210 | b10fdf53beccad84626d309f071b12010c5b8dd0014574d423bba39a333e0715 |
+| 04_Props_and_Tripo_SingleViews.zip | 16168414 | dac09b213f610979085e9c39d0909c7bd3fd621a2ecd0ffa8914f3143bfc9297 |
+| 05_GLbs_and_Project_Docs.zip | 2241175 | 8e9f38de5eee9c54394dea7be345f3fc05a03821d7a37d89edac81fa352a79d1 |
+
+原 ZIP 与 original 目录只读。Travelers.blend 的 SHA-256 为 744c7ec65ebf4693d4ba45b78a7040cfece96c50cda7296068acdca2879932d3，和 Rig.json 及审计副本一致。05 中技术规范字节一致，主文档仅多三个换行，另有 UPLOAD_README.md。已检查 16 图，未见旧模块包独立 README。八张 Tripo 图中正背面裁切，侧面混入邻幅，建议从完整四视图重新分离，保留原图。母版 README 指明旧 PDF 三视图来源，故只复用验证过的结构。
+
+Blender 4.3.2 实测 199 对象，197 网格，31/34 骨，0 Action。8 个图像数据块均打包或路径存在。14 个网格有 UV，22 个含非流形边（含开放衣边，需逐件检查厚度）。两人身体各 7316 点、14628 边、7314 四边面，单连通、无边界、无异常绕序、无退化、无 UV。175/165 cm，未绑定和未归一均 0，最大影响数 2。身体姿势、衣物对身体抽样与临时 FBX 往返已运行。未覆盖全动作碰撞或 UE5。
+
+GLB 分场景导入各一网格，无 UV、材质、骨架和动作。Cedar 73396 点、146800 面，Mint 76949 点、153902 面。局部尺寸 Z 均约 1.957，不能直接当净高。面积低于 1e-12 的面分别 3/8 个。仅供参考。
+
+实渲正背左右、三分之四和面部显示肩颈过渡生硬、手指僵直、发束块状、薄荷辫根突起，薄荷仍有 Mint.Trousers，缺短裤和腰系外套。两人靴筒、背心扣件和衣褶与批准图差异明显。暂不通过美术验收。
+
+工作区 A_Moon_for_Two_Assets/production/Travelers_B01.blend 已嵌入素体图并建立八台正交相机，重开身体 QA 通过。叠图为初始估算，侧面需隔离另一角色。下一步按颅顶、下颌、肩峰、髋膝踝重新对齐，整体修形并回测形态键与动作。尚未更改人体网格。
