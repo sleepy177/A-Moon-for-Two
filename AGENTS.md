@@ -13,6 +13,7 @@ Canonical cross-window source: [A Moon for Two · 跨窗口开发同步](https:/
 - Preserve `main`; do not modify it unless explicitly authorized. Work only on the assigned isolated branch and paths.
 - Never overwrite or delete source assets. Keep originals and create versioned working copies.
 - Do not use greybox, procedural primitive assemblies, or generated images as substitutes for approved production character sculpts.
+- **Image rule:** Do not generate, render, attach, embed, or send images/screenshots/illustrations unless the user explicitly asks for an image or image output. Default to text, code, Markdown, logs, and actual project files. A necessary automated render for internal validation must remain internal and must not be sent to the user unless requested.
 - Character design is governed by `docs/characters/Character-Technical-Spec.md`, approved current references, and the latest user direction. Cedar and Mint clothing, hair, equipment and interactive prop parts must remain modular where required.
 - Blender authoring version for AM63-04 assets is 4.3.2 unless a compatibility test explicitly approves a newer version. The user's separately installed Blender 5.3 is not permission to upgrade source assets or CI.
 - Blender remote MCP / Secure MCP Tunnel was cancelled by the user on 2026-12-27. Do not install, configure, invoke, or incur costs for it. No API top-up, VPS, paid tunnel, or paid service without explicit approval.
