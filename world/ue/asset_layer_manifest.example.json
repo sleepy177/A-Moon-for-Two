@@ -1,0 +1,23 @@
+{
+  "tree": [
+    {
+      "mesh": "/Game/ApprovedAssets/SM_Tree",
+      "source": "https://quaternius.com/packs/ultimatenature.html",
+      "license": "CC0"
+    }
+  ],
+  "rock": [
+    {
+      "mesh": "/Game/ApprovedAssets/SM_MossRock",
+      "source": "https://polyhaven.com/a/rock_moss_set_01",
+      "license": "CC0"
+    }
+  ],
+  "flower": [
+    {
+      "mesh": "/Game/ApprovedAssets/SM_Flower",
+      "source": "https://quaternius.com/packs/ultimatenature.html",
+      "license": "CC0"
+    }
+  ]
+}
