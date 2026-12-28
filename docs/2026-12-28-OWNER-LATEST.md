@@ -27,3 +27,7 @@ The independent review must cover the actual visible frame, not just numerical r
  2026-12-28 新增战斗与危险交互规范：[Combat-UI-Development-Spec.md](https://drive.google.com/file/d/1EC8yFTorFce9Q6dGdCSyv2fcLSwp61yG/view)。第一章真实UE可玩优先；第二章起非致伤铜扣追捕、轻量战斗、双人合击、机械Boss；无常驻血条、刷怪等级或掉装，保留救援与原终章。
 Full specification: https://drive.google.com/file/d/1EC8yFTorFce9Q6dGdCSyv2fcLSwp61yG/view
 Status: design only; do not interrupt CH01 native playable delivery. Read full specification before implementation; preserve original story, use native UE systems and verify actual runtime, networking, rescue and performance.
+
+
+## Combat/UI/VFX V2
+2026-12-28 V2 强制制作基线：AMFT-Combat-UI-VFX-Spec-v2.md https://drive.google.com/file/d/1l0WiI8BY77b4v3BvtjNvuXGm94AEzQAk/view 。完整定义8项技能、合击、颜色/形状/时序/范围/动作/音效/物理、生命100与动态血条216×10、体力环、HUD坐标、菜单、敌人、Boss、网络及验收。数值为可调初版，原剧本优先，第一章真实可玩优先。
