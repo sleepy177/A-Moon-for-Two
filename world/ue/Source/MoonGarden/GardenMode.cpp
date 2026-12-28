@@ -1,4 +1,6 @@
 #include "GardenMode.h"
+#include "GardenSave.h"
+#include "DawnCheckpoint.h"
 #include "Animation/AnimSequence.h"
 #include "Camera/CameraComponent.h"
 #include "Camera/CameraActor.h"
@@ -10,6 +12,109 @@
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/SpringArmComponent.h"
 #include "Kismet/GameplayStatics.h"
+
+namespace
+{
+const FString ManualSlot=TEXT("MoonGarden_Dawn_Manual");
+const FString AutoSlot=TEXT("MoonGarden_Dawn_Auto");
+
+bool FindLanding(AGardenTraveler* Hero,const FVector& FloorHint,AGardenTraveler* MovingPartner,
+                 const FVector* Reserved,FVector& Out)
+{
+    const auto* Capsule=Hero->GetCapsuleComponent();
+    const float Half=Capsule->GetScaledCapsuleHalfHeight();
+    const FCollisionShape Shape=Capsule->GetCollisionShape();
+    FCollisionQueryParams Query;
+    Query.AddIgnoredActor(Hero);
+    if(MovingPartner) Query.AddIgnoredActor(MovingPartner);
+    const FVector Offsets[]={FVector::ZeroVector,{90,0,0},{-90,0,0},{0,90,0},{0,-90,0}};
+    for(const FVector& Offset:Offsets)
+    {
+        const FVector Base=FloorHint+Offset+FVector(0,0,Half);
+        FHitResult Ground;
+        if(!Hero->GetWorld()->SweepSingleByChannel(Ground,Base+FVector(0,0,60),
+            Base-FVector(0,0,60),FQuat::Identity,ECC_Pawn,Shape,Query)) continue;
+        if(Ground.bStartPenetrating || !Hero->GetCharacterMovement()->IsWalkable(Ground)) continue;
+        const AActor* Surface=Ground.GetActor();
+        if(!Surface || !(Surface->ActorHasTag(TEXT("Meadow")) || Surface->ActorHasTag(TEXT("Bridge")))) continue;
+        const FVector Candidate=Ground.Location+FVector(0,0,3);
+        if(Reserved && FVector::Dist2D(*Reserved,Candidate)<72) continue;
+        if(Dawn::NeedsRescue(Candidate.X,-Candidate.Y,Candidate.Z,Half)) continue;
+        if(Hero->GetWorld()->OverlapBlockingTestByChannel(Candidate,FQuat::Identity,ECC_Pawn,Shape,Query)) continue;
+        Out=Candidate;
+        return true;
+    }
+    return false;
+}
+
+void PlaceTraveler(AGardenTraveler* Hero,const FVector& Destination)
+{
+    Hero->StopJumping();
+    Hero->ConsumeMovementInput();
+    Hero->GetCharacterMovement()->StopMovementImmediately();
+    Hero->SetActorLocation(Destination,false,nullptr,ETeleportType::TeleportPhysics);
+    Hero->GetCharacterMovement()->SetMovementMode(MOVE_Falling);
+}
+}
+
+bool AGardenController::WriteCheckpoint(const FString& Slot)
+{
+    auto* Save=Cast<UGardenSave>(UGameplayStatics::CreateSaveGameObject(UGardenSave::StaticClass()));
+    if(!Save) return false;
+    Save->Payload.SetNumUninitialized(Dawn::Checkpoint::Size);
+    if(!Dawn::Checkpoint::Encode(Chapter,Active,Save->Payload.GetData())) return false;
+    return UGameplayStatics::SaveGameToSlot(Save,Slot,0);
+}
+
+bool AGardenController::ReadCheckpoint(const FString& Slot)
+{
+    if(!UGameplayStatics::DoesSaveGameExist(Slot,0)) return false;
+    auto* Save=Cast<UGardenSave>(UGameplayStatics::LoadGameFromSlot(Slot,0));
+    Dawn::Flow Restored;
+    int Selected=0;
+    if(!Save || !Dawn::Checkpoint::Decode(Save->Payload.GetData(),Save->Payload.Num(),Restored,Selected))
+        return false;
+    FVector Positions[2];
+    // Reject both placements before changing the live level if either fails.
+    for(int I=0;I<2;I++)
+    {
+        const auto P=Dawn::Anchor(Restored,I);
+        if(!FindLanding(Team[I],FVector(P.X,P.Y,P.Z),Team[1-I],I?&Positions[0]:nullptr,Positions[I]))
+            return false;
+    }
+    Inspecting=false;
+    Chapter=Restored;
+    ApplyBridges();
+    OpticalRing->SetActorRotation(FQuat(FVector::RightVector,FMath::DegreesToRadians(Chapter.Ring*72.f)));
+    for(int I=0;I<2;I++) PlaceTraveler(Team[I],Positions[I]);
+    UpdateRescuePoints();
+    Active=Selected;
+    if(GetPawn()!=Team[Active].Get()) Possess(Team[Active]);
+    SetViewTarget(Team[Active]);
+    SetControlRotation(FRotator(-17,-90,0));
+    return true;
+}
+
+void AGardenController::UpdateRescuePoints()
+{
+    for(int I=0;I<2;I++)
+    {
+        const auto P=Dawn::Anchor(Chapter,I);
+        Team[I]->RescuePoint=FVector(P.X,P.Y,P.Z);
+    }
+}
+
+void AGardenController::ApplyBridges()
+{
+    Repair->SetActorEnableCollision(Chapter.Stone>=1);
+    Repair->SetActorHiddenInGame(Chapter.Stone<=0);
+    Repair->SetActorLocation(FVector(0,0,-400*(1-Chapter.Stone)));
+    Moon->SetActorLocation(FVector(0,0,300*Chapter.Stone));
+    Skyway->SetActorEnableCollision(Chapter.Light>=1);
+    Skyway->SetActorHiddenInGame(Chapter.Light<=0);
+    Skyway->SetActorScale3D(FVector(1,FMath::Max(.001f,Chapter.Light),1));
+    Skyway->SetActorLocation(FVector(0,-7813.5*(1-Chapter.Light),0));
+}
 
 AGardenMode::AGardenMode()
 {
@@ -54,7 +159,7 @@ void AGardenTraveler::Fit(int32 Index)
     if(!ensure(Body)) return;
     GetMesh()->SetSkeletalMesh(Body);
     GetMesh()->SetRelativeLocationAndRotation(FVector(0,0,-Half),FRotator(0,-90,0));
-    RescuePoint=GetActorLocation();
+
 }
 
 void AGardenTraveler::Tick(float Seconds)
@@ -72,8 +177,9 @@ void AGardenTraveler::Tick(float Seconds)
     const FVector Here=GetActorLocation();
     if(Dawn::NeedsRescue(Here.X,-Here.Y,Here.Z,GetCapsuleComponent()->GetScaledCapsuleHalfHeight()))
     {
-        GetCharacterMovement()->StopMovementImmediately();
-        TeleportTo(RescuePoint,GetActorRotation());
+        FVector Landing;
+        if(FindLanding(this,RescuePoint,nullptr,nullptr,Landing))
+            PlaceTraveler(this,Landing);
     }
 }
 
@@ -128,6 +234,8 @@ void AGardenController::EnterGarden(TSubclassOf<AGardenTraveler> Body)
         Hero->Fit(I);
         Team.Add(Hero);
     }
+    UpdateRescuePoints();
+    ApplyBridges();
     Possess(Team[0]);
     SetControlRotation(FRotator(-17,-90,0));
 }
@@ -143,6 +251,20 @@ void AGardenController::PlayerTick(float Seconds)
 {
     Super::PlayerTick(Seconds);
     if(Team.Num()!=2 || !IsLocalController()) return;
+    FeedbackTime-=Seconds;
+    const bool ManualLoad=WasInputKeyJustPressed(EKeys::F9);
+    if(ManualLoad || WasInputKeyJustPressed(EKeys::F8))
+    {
+        Feedback=ReadCheckpoint(ManualLoad?ManualSlot:AutoSlot)?
+            TEXT("已返回双人检查点"):TEXT("无法恢复存档，保留当前进度");
+        FeedbackTime=3;
+        return;
+    }
+    if(WasInputKeyJustPressed(EKeys::F5))
+    {
+        Feedback=WriteCheckpoint(ManualSlot)?TEXT("已手动保存双人检查点"):TEXT("手动保存失败");
+        FeedbackTime=3;
+    }
     if(WasInputKeyJustPressed(EKeys::Tab))
     {
         Inspecting=false;
@@ -173,9 +295,9 @@ void AGardenController::PlayerTick(float Seconds)
     if(WasInputKeyJustPressed(EKeys::SpaceBar)) Hero->Jump();
     if(WasInputKeyJustReleased(EKeys::SpaceBar)) Hero->StopJumping();
     if(WasInputKeyJustPressed(EKeys::F)) Hero->Climb();
+    const Dawn::Flow Before=Chapter;
     if(WasInputKeyJustPressed(EKeys::E) && Near(Active) && Hero->GetCharacterMovement()->IsMovingOnGround())
     {
-        Hero->RescuePoint=Hero->GetActorLocation()+FVector(0,0,5);
         if(!Active && Chapter.Stage[0]==Dawn::Step::Lens)
         {
             Inspecting=true;
@@ -187,21 +309,18 @@ void AGardenController::PlayerTick(float Seconds)
     }
     const FQuat Target(FVector::RightVector, FMath::DegreesToRadians(Chapter.Ring*72.f));
     OpticalRing->SetActorRotation(FMath::QInterpConstantTo(OpticalRing->GetActorQuat(),Target,Seconds,PI));
-    const float PreviousStone=Chapter.Stone, PreviousLight=Chapter.Light;
     Chapter.Advance(Seconds,Near(0),Near(1));
-    if(PreviousStone!=Chapter.Stone)
+    if(Before.Stone!=Chapter.Stone || Before.Light!=Chapter.Light) ApplyBridges();
+    if(Before.Stage[0]!=Chapter.Stage[0] || Before.Stage[1]!=Chapter.Stage[1] ||
+       Before.Ready[Active]!=Chapter.Ready[Active] || Before.ReadStars!=Chapter.ReadStars ||
+       Before.Ring!=Chapter.Ring || (Before.Light<1 && Chapter.Light>=1))
     {
-        Repair->SetActorHiddenInGame(false);
-        Repair->SetActorLocation(FVector(0,0,-400*(1-Chapter.Stone)));
-        Repair->SetActorEnableCollision(Chapter.Stone>=1);
-        Moon->SetActorLocation(FVector(0,0,300*Chapter.Stone));
-    }
-    if(PreviousLight!=Chapter.Light)
-    {
-        Skyway->SetActorHiddenInGame(false);
-        Skyway->SetActorScale3D(FVector(1,Chapter.Light,1));
-        Skyway->SetActorLocation(FVector(0,-7813.5*(1-Chapter.Light),0));
-        Skyway->SetActorEnableCollision(Chapter.Light>=1);
+        UpdateRescuePoints();
+        if(!WriteCheckpoint(AutoSlot))
+        {
+            Feedback=TEXT("自动保存失败，请按 F5 手动保存");
+            FeedbackTime=4;
+        }
     }
 }
 
@@ -209,6 +328,7 @@ FString AGardenController::Objective() const
 {
     if(Team.Num()!=2) return TEXT("Missing garden actors");
     if(Inspecting) return TEXT("观察星刻  ·  E 离开目镜    Tab 切换到薄荷");
+    if(FeedbackTime>0) return Feedback;
     if(Chapter.Complete()) return TEXT("航帆已升 · 风之海传来了求救讯号");
     const auto Goal=Chapter.Goal(Active);
     const FVector D=FVector(Goal.X,Goal.Y,Goal.Z)-Team[Active]->GetActorLocation();
@@ -238,6 +358,6 @@ void AGardenHUD::DrawHUD()
     if(auto* PC=Cast<AGardenController>(GetOwningPlayerController()))
     {
         DrawText(PC->Objective(),FLinearColor::White,40,40,GEngine->GetLargeFont(),1.2f);
-        DrawText(TEXT("WASD   Space 跳跃   F 攀上   E 互动   Tab 换人"),FLinearColor::White,40,85);
+        DrawText(TEXT("WASD   Space 跳跃   F 攀上   E 互动   Tab 换人    F5 保存    F9 读档    F8 读自动档"),FLinearColor::White,40,85);
     }
 }

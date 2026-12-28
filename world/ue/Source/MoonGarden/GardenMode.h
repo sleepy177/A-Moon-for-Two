@@ -31,6 +31,12 @@ public:
     void EnterGarden(TSubclassOf<AGardenTraveler> Body);
     FString Objective() const;
 private:
+    bool WriteCheckpoint(const FString& Slot);
+    bool ReadCheckpoint(const FString& Slot);
+    void ApplyBridges();
+    void UpdateRescuePoints();
+    FString Feedback;
+    float FeedbackTime=0;
     bool Near(int32 Index) const;
     UPROPERTY() TArray<TObjectPtr<AGardenTraveler>> Team;
     UPROPERTY() TObjectPtr<AActor> Repair;

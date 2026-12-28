@@ -8,3 +8,21 @@ Use the isolated MoonGarden source bundle for this revision. Git excludes the 16
 4. ASSET-LAYER.md remains a separate optional V4 copy workflow. No V4 import is implied. Do not use it on the runtime level.
 
 Source-only evidence in Tests. Flow.cpp exercises the actual chapter rules with no Unreal runtime. check_fbx.py uses Blender 4.3.2 to re-import the source meshes. The animated first frame differs from rest-pose stature. B05 fitting colors and stride are interim. No release-quality character, artwork, collision, water physics, native asset, game build or performance acceptance yet.
+
+## SH01-SAVE · Dawn Garden
+
+F5 writes a manual checkpoint, F9 loads it. F8 restores the separate automatic slot updated at objective changes, optical adjustments and completed bridges. Each slot keeps its latest checkpoint. Load places both travelers on milestone anchors, not arbitrary last-frame positions. The active traveler, locked/unlocked states, partial bridge progress (rounded down to 1/255), ring and story progression are recorded. Camera inspection exits on restore. Includes no cross-chapter inventory or online synchronization.
+
+Offline reproduction from world/ue with private inputs staged:
+
+```sh
+set -e
+python verify_inputs.py
+for t in Flow Checkpoint; do
+  g++ -std=c++20 -Wall -Wextra -Werror -fsanitize=undefined -fno-sanitize-recover=all Tests/$t.cpp -o /tmp/$t
+  /tmp/$t > /tmp/$t.log
+done
+blender -b --python-exit-code 1 -P Tests/landings.py -- /tmp/Checkpoint.log
+```
+
+UE-VERIFY must run Automation Test MoonGarden.Dawn.CheckpointRoundTrip, then test F5, F8 and F9 across a process restart in an isolated save profile. Verify simultaneous anchors and forced obstruction, invalid slot feedback, switch from the eyepiece, water recovery with partner at the fallback, and both bridge collision states after rolling back. The Blender BVH checks center support and sampled clearance against selected static mesh geometry only. Engine capsule sweeps, SaveGame disk persistence and input bindings remain unverified.
