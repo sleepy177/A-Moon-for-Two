@@ -49,3 +49,5 @@ All 24 scene reference images in docs/ASSET-INDEX.md are scene/layout/compositio
 
 ## AL01-OPTICS · Codex · baseline 724c241
 In progress in world/ue/Source, Tests, SourceArt and assembly/config. Reuse the existing Dawn Garden and B05 handoff, keep V4 placement files and private originals untouched. Requires UE-VERIFY for actual build, optical camera, collision and dual-character traversal.
+
+AL01-OPTICS handoff 88ac5f2 · 待验证. Codex updated world/ue, including Source, Tests, two independent optical FBXs, water texture, assembly and source-art.json. 16 DawnGarden-01 meshes verified against the earlier SHA256SUMS and 2 B05 fitting exports retained only in the private source bundle. All 21 inputs checked. Missing and altered input rejected. Blender 4.3.2 re-imported 20 FBXs (Tests/fbx-results.json). g++ C++20 Flow.cpp with UBSan passed. No native UE build, import or runtime evidence. UE-VERIFY / Sol Medium next, then AL01/AL02 for traversal. Space body, Drive connector and private V4 transfer unavailable. No visual match claimed.
