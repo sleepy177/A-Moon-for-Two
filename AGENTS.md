@@ -1,6 +1,6 @@
 # A Moon for Two — Codex entry point
 
-Read `docs/COORDINATION-STATE.md` first, then `docs/A_Moon_for_Two_Master.md`, `docs/characters/Character-Technical-Spec.md`, and the task-specific audit/spec before every task.
+Read `docs/2026-12-28-OWNER-LATEST.md` and `docs/COORDINATION-STATE.md` first, then `docs/A_Moon_for_Two_Master.md`, `docs/characters/Character-Technical-Spec.md`, and the task-specific audit/spec before every task.
 
 Canonical GPT coordination page: https://chatgpt.com/space/page_fb1132ce75448191a96cce507fcaf1fa . It is not automatically injected into Codex. Mirror new decisions and handoffs into repository docs; do not assume Library attachments are available in Codex Cloud.
 
