@@ -1,3 +1,6 @@
+# 美术规范
+以本分支 AGENTS.md 最新强制美术基线为准；冲突旧条款废止。
+
 # Coordination State — 2026-12-27
 
 Canonical GPT coordination page: https://chatgpt.com/space/page_fb1132ce75448191a96cce507fcaf1fa
