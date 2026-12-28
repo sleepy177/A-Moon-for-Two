@@ -46,3 +46,6 @@ Use the reusable resource links in docs/ASSET-INDEX.md proactively for relevant 
 
 ## Art direction precedence — 2026-12-28
 All 24 scene reference images in docs/ASSET-INDEX.md are scene/layout/composition references only, not visual art style targets. Follow the previously locked Zelda and other approved game references and formal art specification for visual style, cinematic quality and performance. Do not copy reference-image rendering style or change narrative. Integrate the new chapter 1 observatory per script.
+
+## AL01-OPTICS · Codex · baseline 724c241
+In progress in world/ue/Source, Tests, SourceArt and assembly/config. Reuse the existing Dawn Garden and B05 handoff, keep V4 placement files and private originals untouched. Requires UE-VERIFY for actual build, optical camera, collision and dual-character traversal.

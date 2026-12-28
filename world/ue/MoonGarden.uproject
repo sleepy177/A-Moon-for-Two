@@ -1,9 +1,22 @@
 {
   "FileVersion": 3,
   "EngineAssociation": "5.9",
-  "Description": "Dawn Garden standalone environment authoring",
+  "Description": "A Moon for Two",
   "Plugins": [
-    {"Name":"PythonScriptPlugin","Enabled":true},
-    {"Name":"EditorScriptingUtilities","Enabled":true}
+    {
+      "Name": "PythonScriptPlugin",
+      "Enabled": true
+    },
+    {
+      "Name": "EditorScriptingUtilities",
+      "Enabled": true
+    }
+  ],
+  "Modules": [
+    {
+      "Name": "MoonGarden",
+      "Type": "Runtime",
+      "LoadingPhase": "Default"
+    }
   ]
 }

@@ -1,0 +1,184 @@
+{
+  "Beacon": {
+    "size_m": [
+      61.0,
+      117.932,
+      14.2516
+    ],
+    "vertices": 5904
+  },
+  "Bridge": {
+    "size_m": [
+      12.587,
+      3.94,
+      1.48
+    ],
+    "vertices": 400
+  },
+  "DewTower": {
+    "size_m": [
+      15.6882,
+      20.7,
+      20.6031
+    ],
+    "vertices": 3248
+  },
+  "Forest": {
+    "size_m": [
+      104.9979,
+      151.5106,
+      28.7978
+    ],
+    "vertices": 83664
+  },
+  "Meadow": {
+    "size_m": [
+      128.0,
+      160.0,
+      46.051
+    ],
+    "vertices": 20769
+  },
+  "Moon": {
+    "size_m": [
+      1.7119,
+      1.18,
+      1.8547
+    ],
+    "vertices": 796
+  },
+  "MoonGate": {
+    "size_m": [
+      20.35,
+      64.985,
+      16.31
+    ],
+    "vertices": 968
+  },
+  "OpticalRing": {
+    "size_m": [
+      0.886,
+      0.1578,
+      0.886
+    ],
+    "vertices": 1570
+  },
+  "Orrery": {
+    "size_m": [
+      22.386,
+      48.1188,
+      7.2043
+    ],
+    "vertices": 4016
+  },
+  "PaleSpines": {
+    "size_m": [
+      660.1672,
+      469.0659,
+      150.8637
+    ],
+    "vertices": 46935
+  },
+  "Paving": {
+    "size_m": [
+      64.6706,
+      125.811,
+      9.805
+    ],
+    "vertices": 2584
+  },
+  "Repair": {
+    "size_m": [
+      4.19,
+      3.8,
+      0.455
+    ],
+    "vertices": 48
+  },
+  "Rill": {
+    "size_m": [
+      8.0,
+      129.6838,
+      15.8685
+    ],
+    "vertices": 4952
+  },
+  "Sail": {
+    "size_m": [
+      8.17,
+      0.67,
+      6.7
+    ],
+    "vertices": 54
+  },
+  "Skyway": {
+    "size_m": [
+      4.0,
+      14.23,
+      0.28
+    ],
+    "vertices": 152
+  },
+  "StarPlate": {
+    "size_m": [
+      1.06,
+      0.4592,
+      1.06
+    ],
+    "vertices": 1712
+  },
+  "Stone": {
+    "size_m": [
+      96.946,
+      114.7909,
+      17.9583
+    ],
+    "vertices": 8604
+  },
+  "Wildflowers": {
+    "size_m": [
+      72.4007,
+      111.5522,
+      14.5985
+    ],
+    "vertices": 213516
+  },
+  "Cedar": {
+    "size_m": [
+      0.8033,
+      0.958,
+      1.7312
+    ],
+    "vertices": 7316,
+    "bones": 31,
+    "frames": [
+      2.0,
+      32.0
+    ],
+    "shapes": [
+      "Basis",
+      "Blink.L",
+      "Blink.R",
+      "Smile"
+    ]
+  },
+  "Mint": {
+    "size_m": [
+      0.7104,
+      0.8965,
+      1.633
+    ],
+    "vertices": 7316,
+    "bones": 34,
+    "frames": [
+      2.0,
+      32.0
+    ],
+    "shapes": [
+      "Basis",
+      "Blink.L",
+      "Blink.R",
+      "Smile"
+    ]
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "task": "AL01-OPTICS",
+  "base": "724c241",
+  "B05": "e1ed70e753c83b9d0a770683d125a71ff1e258dfdd25f75a68f7538b3ad8c048",
+  "assets": [
+    {
+      "file": "SourceArt/Garden/Beacon.fbx",
+      "source": "DawnGarden-01 / ue/Beacon.fbx",
+      "bytes": 152860,
+      "sha256": "c78a8764ba22808ec4e139fdfc809afd9a6d2962045c9e4d2d7c545f2e26926e"
+    },
+    {
+      "file": "SourceArt/Garden/Bridge.fbx",
+      "source": "DawnGarden-01 / ue/Bridge.fbx",
+      "bytes": 22236,
+      "sha256": "48ef25b9308c2258c766e8a9cb50c11de7b123ef1d9bf0e945e8bba944df9f5a"
+    },
+    {
+      "file": "SourceArt/Garden/DewTower.fbx",
+      "source": "DawnGarden-01 / ue/DewTower.fbx",
+      "bytes": 87132,
+      "sha256": "b2cf6f9e60b4c801e4080d1dd140c1af57b8824acca649bb4b7cc11ef0681feb"
+    },
+    {
+      "file": "SourceArt/Garden/Forest.fbx",
+      "source": "DawnGarden-01 / ue/Forest.fbx",
+      "bytes": 2723772,
+      "sha256": "9202f57f9dee52e5fb42afc408af238613d94440afdf1eb955b4d62f9be7bd88"
+    },
+    {
+      "file": "SourceArt/Garden/Meadow.fbx",
+      "source": "DawnGarden-01 / ue/Meadow.fbx",
+      "bytes": 745276,
+      "sha256": "bde18b87e51ac678507e6d2bb9fab3e941d932f465ce14cb916eb9681bc72887"
+    },
+    {
+      "file": "SourceArt/Garden/Moon.fbx",
+      "source": "DawnGarden-01 / ue/Moon.fbx",
+      "bytes": 36796,
+      "sha256": "16aaf1067a940d088b0ae0c87c85ef4a6fa44b96b7c181588ecf80785343d318"
+    },
+    {
+      "file": "SourceArt/Garden/MoonGate.fbx",
+      "source": "DawnGarden-01 / ue/MoonGate.fbx",
+      "bytes": 37740,
+      "sha256": "573f9ec955c6772871127c2e1c392ba8f01708e2c671472b56bc3c27d15e4da6"
+    },
+    {
+      "file": "SourceArt/Garden/OpticalRing.fbx",
+      "source": "AL01-OPTICS / optics.py",
+      "bytes": 54076,
+      "sha256": "a38a36e4a7618011662efaecc903b0f856a5b085fc5fe5e5d8d3ff11419d2083"
+    },
+    {
+      "file": "SourceArt/Garden/Orrery.fbx",
+      "source": "DawnGarden-01 / ue/Orrery.fbx",
+      "bytes": 120780,
+      "sha256": "c463ea81be7b43e363be651f922cadb57e5c358e5bc1131b4b671f4e96c3d98b"
+    },
+    {
+      "file": "SourceArt/Garden/PaleSpines.fbx",
+      "source": "DawnGarden-01 / ue/PaleSpines.fbx",
+      "bytes": 1710636,
+      "sha256": "43043148be460227dbd469d66eeffc3411223c065ca4adac108f4aca9851960e"
+    },
+    {
+      "file": "SourceArt/Garden/Paving.fbx",
+      "source": "DawnGarden-01 / ue/Paving.fbx",
+      "bytes": 70204,
+      "sha256": "2bcaca333b2dd6e1fe7fbcd0f35c5920ccc39a418f5e4d67589b5db9d494f818"
+    },
+    {
+      "file": "SourceArt/Garden/Repair.fbx",
+      "source": "DawnGarden-01 / ue/Repair.fbx",
+      "bytes": 15020,
+      "sha256": "57e465dee024e88a3495b5bb4dca1dcfdead6d7bae44b44edade58965501e070"
+    },
+    {
+      "file": "SourceArt/Garden/Rill.fbx",
+      "source": "DawnGarden-01 / ue/Rill.fbx",
+      "bytes": 82636,
+      "sha256": "3a77b4018a8f0a38b84ac31e1b48850562da969f0743a84f125f3f9f68ee3a24"
+    },
+    {
+      "file": "SourceArt/Garden/Sail.fbx",
+      "source": "DawnGarden-01 / ue/Sail.fbx",
+      "bytes": 16636,
+      "sha256": "def236245f576089ca11214f2dac3f5c5e75154ed974545c457de3c16006ab2d"
+    },
+    {
+      "file": "SourceArt/Garden/Skyway.fbx",
+      "source": "DawnGarden-01 / ue/Skyway.fbx",
+      "bytes": 16076,
+      "sha256": "7e58fd7102add12a46d3ceacc8752cfceab10e5b97f25c04500f5175c111b15f"
+    },
+    {
+      "file": "SourceArt/Garden/StarPlate.fbx",
+      "source": "AL01-OPTICS / optics.py",
+      "bytes": 55196,
+      "sha256": "c5c7ad6ceabc747da568bdc1dd1bac79101ffa7909591bfe34225bb571a1e87b"
+    },
+    {
+      "file": "SourceArt/Garden/Stone.fbx",
+      "source": "DawnGarden-01 / ue/Stone.fbx",
+      "bytes": 296124,
+      "sha256": "fe074cc996910b50065c6f8d28f49865cc438196e80d9a83c50930ad03a3c8ab"
+    },
+    {
+      "file": "SourceArt/Garden/Wildflowers.fbx",
+      "source": "DawnGarden-01 / ue/Wildflowers.fbx",
+      "bytes": 3472764,
+      "sha256": "27fc351f2426067956890401fb57e6d008f350169d153ee69685b1b71b0ee5ac"
+    },
+    {
+      "file": "SourceArt/Travelers/Cedar.fbx",
+      "source": "Travelers_B05.blend / export_travelers.py",
+      "bytes": 599628,
+      "sha256": "41a0567a2c80d87f8d43bc478c4cb8167cf2ac3ed3d1784f39724b0932a4c907"
+    },
+    {
+      "file": "SourceArt/Travelers/Mint.fbx",
+      "source": "Travelers_B05.blend / export_travelers.py",
+      "bytes": 629164,
+      "sha256": "8c0a14716f7355c2f148ef5a40e89ff1f1d8c96503c2439e648d6047a4d1ed18"
+    },
+    {
+      "file": "SourceArt/Water/T_Current.png",
+      "source": "MoonGarden / authored current mask",
+      "bytes": 267078,
+      "sha256": "069bf7aa4326504f506651edb5859a90cc71025130afed692b7e855d09a43c11"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+Binaries/
+DerivedDataCache/
+Intermediate/
+Saved/
+.vs/
+*.sln
+__pycache__/
+SourceArt/Travelers/*.fbx
+SourceArt/Garden/*.fbx
+!SourceArt/Garden/StarPlate.fbx
+!SourceArt/Garden/OpticalRing.fbx
