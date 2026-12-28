@@ -145,3 +145,7 @@ Asset First：所有开发岗位及 Codex 在相关任务中主动检索、下�
 - Private Codex Upload Drive folder was listable by the owner's authorized connector: 50 files and 1 subfolder, including AM63-04, the two structure-reference GLBs, reference ZIPs and previous recovery files. This does not prove the separate Codex workspace can download them. B05 editable source and the newest private game checkout remain unlocated; do not replace them with outdated or placeholder models.
 - Prefer verified existing compliant project assets, then free CC0 source assets: [Poly Haven license](https://polyhaven.com/license), [ambientCG license](https://docs.ambientcg.com/license/). Fetch only what the current actual game task needs; record legal source, file/version/hash, license and import/test result.
 - Both linked Fab listings (Stylized Nature Pack and FREE Stylized Forest Sample) currently show `Allows usage with AI: No` on their official listing pages. Exclude them from automated agent asset processing; retain links solely for human evaluation. For every other source inspect the exact asset's current commercial license, AI restrictions, format, access and compatibility. Free does not automatically mean unrestricted. No unapproved purchases or public upload of private project assets.
+
+
+## Combat/UI/VFX V2
+2026-12-28 V2 强制制作基线：AMFT-Combat-UI-VFX-Spec-v2.md https://drive.google.com/file/d/1l0WiI8BY77b4v3BvtjNvuXGm94AEzQAk/view 。完整定义8项技能、合击、颜色/形状/时序/范围/动作/音效/物理、生命100与动态血条216×10、体力环、HUD坐标、菜单、敌人、Boss、网络及验收。数值为可调初版，原剧本优先，第一章真实可玩优先。
