@@ -1,3 +1,6 @@
+# 美术规范
+以本分支 AGENTS.md 最新强制美术基线为准；冲突旧条款废止。
+
 # A Moon for Two — Shared Asset Index
 
 Updated: 2026-12-27
