@@ -1,3 +1,6 @@
+# 美术规范
+以本分支 AGENTS.md 最新强制美术基线为准；冲突旧条款废止。
+
 # Coordination State — 2026-12-27
 
 This file is the Codex-visible operational mirror of the ChatGPT shared page. Update it when tasks, ownership, decisions, or handoffs change. Do not copy the full historical page into this file.
