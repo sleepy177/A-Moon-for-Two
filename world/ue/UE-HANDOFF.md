@@ -26,3 +26,11 @@ blender -b --python-exit-code 1 -P Tests/landings.py -- /tmp/Checkpoint.log
 ```
 
 UE-VERIFY must run Automation Test MoonGarden.Dawn.CheckpointRoundTrip, then test F5, F8 and F9 across a process restart in an isolated save profile. Verify simultaneous anchors and forced obstruction, invalid slot feedback, switch from the eyepiece, water recovery with partner at the fallback, and both bridge collision states after rolling back. The Blender BVH checks center support and sampled clearance against selected static mesh geometry only. Engine capsule sweeps, SaveGame disk persistence and input bindings remain unverified.
+
+## AL01-BLOOM · Flower beds
+
+The private bundle carries original FBXs in SourceArt and Z-up import copies in ImportArt. The editor consumes the latter. stage_meshes.py converts retained scenery with Blender 4.3.2. export_travelers.py makes both private ImportArt/Travelers copies from the verified B05 file. source-art.json locks this delivery's bytes. A new export requires validating the changed files and updating the inventory.
+
+Run Tests/check_fbx.py and Tests/branches.py in Blender with --background --python-exit-code 1 -P. The two side loops start beyond MoonGate. Clear the arch before turning west. When walking abreast, the western test goes through (15,15) metres and returns via (17,16) to avoid the post and stone. Validation uses the original meadow and listed blocking meshes. Repeat on any replacement scenery in PIE.
+
+J saves, K loads the manual slot and L loads the automatic slot alongside the earlier function keys. Either traveler can take either fragment on foot. Check that the chime spatializes, that each appears once on its side of the observatory, and that loading a previous slot returns the correct items. Pre-collection format v1 loads with empty beds in the inventory. Confirm completion with zero, either or both fragments. In PIE test the Cable Component plugin, hand attachments, cooperation paused on leaving the bridge, camera steering and dialogue timing.

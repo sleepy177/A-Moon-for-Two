@@ -9,3 +9,5 @@ SourceArt/Travelers/*.fbx
 SourceArt/Garden/*.fbx
 !SourceArt/Garden/StarPlate.fbx
 !SourceArt/Garden/OpticalRing.fbx
+!SourceArt/Garden/StarMote.fbx
+ImportArt/

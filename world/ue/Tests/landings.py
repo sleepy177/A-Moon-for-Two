@@ -4,7 +4,7 @@ from pathlib import Path
 import bpy
 from mathutils.bvhtree import BVHTree
 
-root=Path(__file__).resolve().parents[1]/'SourceArt/Garden'
+root=Path(__file__).resolve().parents[1]/'ImportArt/Garden'
 bpy.ops.wm.read_factory_settings(use_empty=True)
 trees={}
 for name in ('Meadow','Bridge','Forest','Stone','MoonGate','DewTower','Orrery'):

@@ -5,5 +5,6 @@ public class MoonGarden : ModuleRules
     {
         PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
         PublicDependencyModuleNames.AddRange(new[] {"Core","CoreUObject","Engine","InputCore","PhysicsCore"});
+        PrivateDependencyModuleNames.Add("CableComponent");
     }
 }

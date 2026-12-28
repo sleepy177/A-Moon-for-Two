@@ -19,11 +19,25 @@ struct Flow
 {
     Step Stage[2]{};
     bool Ready[2]{}, ReadStars=false, Recall=false;
+    static constexpr int MoteCount=2;
+    bool Collected[MoteCount]{};
     int Ring=0;
     float Stone=0, Light=0;
 
     bool Aligned() const { return ReadStars && Ring==3; }
     bool Complete() const { return Stage[0]==Step::Aboard && Stage[1]==Step::Aboard; }
+    int StarCount() const { return int(Collected[0])+int(Collected[1]); }
+
+    // A shared reward. Use the unswayed collection point even while the mesh floats.
+    bool Gather(int Index, Point Relative)
+    {
+        if(Index<0 || Index>=MoteCount || Collected[Index] || Stone<1 || Complete()) return false;
+        const float RadialSquared=Relative.X*Relative.X+Relative.Y*Relative.Y;
+        if(!(RadialSquared<=135.f*135.f && Relative.Z>=-85 && Relative.Z<=85)) return false;
+        Collected[Index]=true;
+        return true;
+    }
+
     Point Goal(int I) const
     {
         switch(Stage[I])

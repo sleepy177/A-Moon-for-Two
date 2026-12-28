@@ -1,6 +1,6 @@
 {
-  "task": "AL01-OPTICS",
-  "base": "724c241",
+  "task": "AL01-BLOOM",
+  "base": "155c1c0",
   "B05": "e1ed70e753c83b9d0a770683d125a71ff1e258dfdd25f75a68f7538b3ad8c048",
   "assets": [
     {
@@ -128,6 +128,146 @@
       "source": "MoonGarden / authored current mask",
       "bytes": 267078,
       "sha256": "069bf7aa4326504f506651edb5859a90cc71025130afed692b7e855d09a43c11"
+    },
+    {
+      "file": "SourceArt/Garden/StarMote.fbx",
+      "source": "AL01-BLOOM / star_mote.py",
+      "bytes": 192764,
+      "sha256": "6e8cd71217f6f6b93e495044ba40bea8e2afb686fb5e12b51cf356eadb2072b5"
+    },
+    {
+      "file": "SourceArt/Audio/GardenChime.wav",
+      "source": "AL01-BLOOM / chime.py, original one-shot sound effect",
+      "bytes": 288044,
+      "sha256": "40d87c4e00567552380b22c55b737793f5fee30ff632b115b4a6752472ff2530"
+    }
+  ],
+  "imports": [
+    {
+      "file": "ImportArt/Garden/Beacon.fbx",
+      "source": "stage_meshes.py / Garden/Beacon.fbx",
+      "bytes": 154236,
+      "sha256": "4ad7e5d9e2cea79a3870b3fcdc2712394bf0a40a1c7df996d426683cc56b8349"
+    },
+    {
+      "file": "ImportArt/Garden/Bridge.fbx",
+      "source": "stage_meshes.py / Garden/Bridge.fbx",
+      "bytes": 23244,
+      "sha256": "28319a227c0d4a12bd630177b888adf350758e53a5d4c99095a4e1b119e4c26b"
+    },
+    {
+      "file": "ImportArt/Garden/DewTower.fbx",
+      "source": "stage_meshes.py / Garden/DewTower.fbx",
+      "bytes": 88252,
+      "sha256": "5741b27512dd3096c57788830800bc68c73a87f9c060a1e711188eb1b9d13fbf"
+    },
+    {
+      "file": "ImportArt/Garden/Forest.fbx",
+      "source": "stage_meshes.py / Garden/Forest.fbx",
+      "bytes": 2732620,
+      "sha256": "9e6677e2ff1b5e37f963ff98609e3769f51b1bc2b0b7d611b5b015b0dbe7f435"
+    },
+    {
+      "file": "ImportArt/Garden/Meadow.fbx",
+      "source": "stage_meshes.py / Garden/Meadow.fbx",
+      "bytes": 869068,
+      "sha256": "fb62715548f9d7c07bfae504f7fe480b55bf72dbdddc97602587ac15c9579b49"
+    },
+    {
+      "file": "ImportArt/Garden/Moon.fbx",
+      "source": "stage_meshes.py / Garden/Moon.fbx",
+      "bytes": 37420,
+      "sha256": "c98941754fea3a2431e7c686ec5e44c85627ab9697b4d66312b75ab2963583ba"
+    },
+    {
+      "file": "ImportArt/Garden/MoonGate.fbx",
+      "source": "stage_meshes.py / Garden/MoonGate.fbx",
+      "bytes": 38556,
+      "sha256": "730e2b8aa5b411d24e5a2b52ed106179ad1fb158513ef0470c514550a4c941df"
+    },
+    {
+      "file": "ImportArt/Garden/OpticalRing.fbx",
+      "source": "stage_meshes.py / Garden/OpticalRing.fbx",
+      "bytes": 60108,
+      "sha256": "7d410ff3458fd052d637d13a1d40ab724bbcace3c942ceed79f1df1b1bc99aed"
+    },
+    {
+      "file": "ImportArt/Garden/Orrery.fbx",
+      "source": "stage_meshes.py / Garden/Orrery.fbx",
+      "bytes": 121260,
+      "sha256": "63d01e26121b21bb83f418fd546e5e91dfe5331d867c8ad2eec786ca67ae113f"
+    },
+    {
+      "file": "ImportArt/Garden/PaleSpines.fbx",
+      "source": "stage_meshes.py / Garden/PaleSpines.fbx",
+      "bytes": 1730252,
+      "sha256": "227fe2c252949881fbeb07c94041838a8135fb16d8df7413753ee9faa9ae409f"
+    },
+    {
+      "file": "ImportArt/Garden/Paving.fbx",
+      "source": "stage_meshes.py / Garden/Paving.fbx",
+      "bytes": 70540,
+      "sha256": "73d6d68665908533fc6650684b1d5b72ef747a86fad687b89027831b017a6efd"
+    },
+    {
+      "file": "ImportArt/Garden/Repair.fbx",
+      "source": "stage_meshes.py / Garden/Repair.fbx",
+      "bytes": 15468,
+      "sha256": "865f8da8145466a0de41afef0f52987277f337e0ee5fabc986e48dffb68cb51a"
+    },
+    {
+      "file": "ImportArt/Garden/Rill.fbx",
+      "source": "stage_meshes.py / Garden/Rill.fbx",
+      "bytes": 86044,
+      "sha256": "726ee8e98db7a5f3dbe23908292d49ed37e3784f37277f80469e392813612d39"
+    },
+    {
+      "file": "ImportArt/Garden/Sail.fbx",
+      "source": "stage_meshes.py / Garden/Sail.fbx",
+      "bytes": 17020,
+      "sha256": "8bce4eab95a4eb73cb69ee1ca0de5e99325e65869108e8c1ee6316d373a4426f"
+    },
+    {
+      "file": "ImportArt/Garden/Skyway.fbx",
+      "source": "stage_meshes.py / Garden/Skyway.fbx",
+      "bytes": 16348,
+      "sha256": "1dc84b1650f47dbf6859af5837d2c0765e3cd5d1969d500d7d85104e365a3cfc"
+    },
+    {
+      "file": "ImportArt/Garden/StarMote.fbx",
+      "source": "stage_meshes.py / Garden/StarMote.fbx",
+      "bytes": 192764,
+      "sha256": "5fad7b80e1e4406d58a69a60c028528463c6a813d7f5ea10ed6fe90b1de387bb"
+    },
+    {
+      "file": "ImportArt/Garden/StarPlate.fbx",
+      "source": "stage_meshes.py / Garden/StarPlate.fbx",
+      "bytes": 62732,
+      "sha256": "b23c222902a98f7703ad906f430dc3650142ca1ec97ab5e234ada8eda0aa1a59"
+    },
+    {
+      "file": "ImportArt/Garden/Stone.fbx",
+      "source": "stage_meshes.py / Garden/Stone.fbx",
+      "bytes": 296700,
+      "sha256": "7c03e85a7b69fca492768354a092d6ccd91b688290c1f380e7f5ea3e46e1e22a"
+    },
+    {
+      "file": "ImportArt/Garden/Wildflowers.fbx",
+      "source": "stage_meshes.py / Garden/Wildflowers.fbx",
+      "bytes": 3478396,
+      "sha256": "8bf6d15df7364790d5abd70c3ef586e1449a5ecb0541861a95e729c1e647e90b"
+    },
+    {
+      "file": "ImportArt/Travelers/Cedar.fbx",
+      "source": "Travelers_B05.blend / export_travelers.py",
+      "bytes": 599548,
+      "sha256": "d97629510e75d7a7ce2d2b5235106f92b414b973a0683513b936957fe8ca3763"
+    },
+    {
+      "file": "ImportArt/Travelers/Mint.fbx",
+      "source": "Travelers_B05.blend / export_travelers.py",
+      "bytes": 629084,
+      "sha256": "b6143f7bb61b94d59b83be47f563a255599745c7c688c183f1baca8cfd0e4c30"
     }
   ]
 }

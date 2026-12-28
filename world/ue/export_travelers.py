@@ -2,7 +2,8 @@
 import bpy
 from pathlib import Path
 from math import sin, cos, tau
-out = Path(__file__).resolve().parent / 'SourceArt/Travelers'
+out = Path(__file__).resolve().parent / 'ImportArt/Travelers'
+out.mkdir(parents=True,exist_ok=True)
 scene = bpy.context.scene
 scene.render.fps = 30
 scene.frame_start, scene.frame_end = 1, 31
@@ -35,6 +36,6 @@ for name in ('Cedar','Mint'):
     rig.animation_data.action.name=name+'Stride'
     scene.frame_set(1)
     bpy.ops.export_scene.fbx(filepath=str(out/(name+'.fbx')),use_selection=True,
-        use_mesh_modifiers=False,add_leaf_bones=False,bake_anim=True,
+        axis_forward='Y',axis_up='Z',use_mesh_modifiers=False,add_leaf_bones=False,bake_anim=True,
         bake_anim_use_nla_strips=False,bake_anim_use_all_actions=False,
         bake_anim_simplify_factor=0,mesh_smooth_type='FACE')

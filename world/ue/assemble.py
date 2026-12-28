@@ -3,6 +3,9 @@ import unreal as u
 import runpy
 from pathlib import Path
 
+# Crescent pivots about one metre above the existing flower garden beacons (cm).
+MOTE_POSITIONS = {'StarWest': (700, -2500, 404), 'StarEast': (4000, -3200, 498)}
+
 root = Path(__file__).resolve().parent
 if Path(u.Paths.convert_relative_path_to_full(u.Paths.project_dir())).resolve() != root:
     raise RuntimeError('Only run in the standalone MoonGarden project')
@@ -14,9 +17,9 @@ level = dest + '/Maps/L_FirstLight_GroveV5'
 assets = u.EditorAssetLibrary
 if assets.does_directory_exist(dest):
     raise RuntimeError('Refusing to replace an existing rebuild folder')
-files = sorted((root/'SourceArt/Garden').glob('*.fbx'))
-if len(files) != 18:
-    raise RuntimeError('Expected 18 FBX groups under SourceArt/Garden')
+files = sorted((root/'ImportArt/Garden').glob('*.fbx'))
+if len(files) != 19:
+    raise RuntimeError('Expected 19 FBX groups under ImportArt/Garden')
 editor = u.get_editor_subsystem(u.LevelEditorSubsystem)
 actors = u.get_editor_subsystem(u.EditorActorSubsystem)
 if not editor.new_level(level):
@@ -81,6 +84,60 @@ def water_material():
     assets.save_loaded_asset(mat,False)
     return mat
 
+def mote_materials():
+    # Author the same finishes as the mesh. FBX material import drops emissive intensity.
+    specs = {
+        'MoteCore': ((.98, .76, .29), .16, .12, 1.7),
+        'MoteFacet': ((.49, .79, .85), .12, .19, .55),
+        'MoteBronze': ((.33, .195, .055), .92, .39, 0),
+        'MotePatina': ((.018, .064, .076), .50, .53, 0),
+    }
+    edit=u.MaterialEditingLibrary
+    prop=u.MaterialProperty
+    materials={}
+    for name,(rgb,metal,rough,glow) in specs.items():
+        material=tools.create_asset('M_'+name,dest+'/Garden',u.Material,u.MaterialFactoryNew())
+        values=[(prop.MP_BASE_COLOR,rgb),(prop.MP_METALLIC,metal),(prop.MP_ROUGHNESS,rough)]
+        if glow:
+            values.append((prop.MP_EMISSIVE_COLOR,tuple(channel*glow for channel in rgb)))
+        for i,(channel,value) in enumerate(values):
+            if isinstance(value,tuple):
+                node=edit.create_material_expression(material,u.MaterialExpressionConstant3Vector,-340,i*160)
+                node.set_editor_property('constant',u.LinearColor(*value,1))
+            else:
+                node=edit.create_material_expression(material,u.MaterialExpressionConstant,-340,i*160)
+                node.set_editor_property('r',value)
+            if not edit.connect_material_property(node,'',channel):
+                raise RuntimeError(f'Cannot wire {name} material channel {channel}')
+        edit.recompile_material(material)
+        if not assets.save_loaded_asset(material,False):
+            raise RuntimeError(f'Cannot save {name}')
+        materials[name]=material
+    return materials
+
+def place_stars(mesh):
+    slots=mesh.get_editor_property('static_materials')
+    names=[str(slot.get_editor_property('material_slot_name')) for slot in slots]
+    finishes=mote_materials()
+    if sorted(names)!=sorted(finishes):
+        raise RuntimeError(f'Check star material slots: {names}')
+    for index,name in enumerate(names):
+        mesh.set_material(index,finishes[name])
+    if not assets.save_loaded_asset(mesh,False):
+        raise RuntimeError('Cannot save StarMote')
+    audio=import_one(root/'SourceArt/Audio/GardenChime.wav',dest+'/Garden')
+    chime=find_one(audio,u.SoundWave)
+    star_class=u.load_class(None,'/Script/MoonGarden.GardenStar')
+    for tag,xyz in MOTE_POSITIONS.items():
+        actor=actors.spawn_actor_from_class(star_class,u.Vector(*xyz))
+        actor.set_actor_label(tag)
+        actor.set_editor_property('tags',[u.Name(tag)])
+        actor.set_editor_property('chime',chime)
+        actor.get_editor_property('gem').set_static_mesh(mesh)
+        center,extent=actor.get_actor_bounds(False)
+        if abs(extent.z-27.5)>1 or extent.y>9 or abs(center.z-xyz[2])>1:
+            raise RuntimeError('Check pickup axes, scale and pivot')
+
 water=water_material()
 for name in ['Cedar','Mint']:
     folder=dest+'/Travelers/'+name
@@ -93,7 +150,10 @@ for name in ['Cedar','Mint']:
     options.skeletal_mesh_import_data.import_morph_targets=True
     options.skeletal_mesh_import_data.convert_scene=False
     options.anim_sequence_import_data.convert_scene=False
-    loaded=import_one(root/'SourceArt/Travelers'/(name+'.fbx'),folder,options)
+    loaded=import_one(root/'ImportArt/Travelers'/(name+'.fbx'),folder,options)
+    # The animation may be returned as a secondary asset by the importer.
+    if not any(isinstance(o,u.AnimSequence) for o in loaded):
+        loaded=[assets.load_asset(path) for path in assets.list_assets(folder,recursive=False)]
     for kind,label in [(u.SkeletalMesh,'SK_'+name),(u.AnimSequence,'A_Stride')]:
         obj=find_one(loaded,kind)
         target=folder+'/'+label
@@ -109,28 +169,21 @@ if not blueprint:
 assets.save_loaded_asset(blueprint,False)
 
 for f in files:
-    task = u.AssetImportTask()
     opts = u.FbxImportUI()
     opts.import_mesh = True
     opts.import_as_skeletal = False
-    opts.import_materials = True
+    opts.import_materials = f.stem != 'StarMote'
     opts.import_textures = False
     data = opts.static_mesh_import_data
     data.combine_meshes = True
     data.auto_generate_collision = False
     data.convert_scene = False
     data.convert_scene_unit = True
-    task.filename = str(f)
-    task.destination_path = dest + '/Geometry'
-    task.automated = True
-    task.replace_existing = False
-    task.options = opts
-    task.save = True
-    tools.import_asset_tasks([task])
-    meshes = [obj for obj in task.get_objects() if isinstance(obj,u.StaticMesh)]
-    if len(meshes) != 1:
-        raise RuntimeError('Inspect import settings for ' + f.name)
-    mesh = meshes[0]
+    data.transform_vertex_to_absolute = True
+    mesh = find_one(import_one(f,dest+'/Geometry',opts),u.StaticMesh)
+    if f.stem == 'StarMote':
+        place_stars(mesh)
+        continue
     if f.stem in {'Bridge','Repair','Skyway','Meadow','Stone','MoonGate','DewTower','Orrery','Forest'}:
         mesh.get_editor_property('body_setup').set_editor_property(
             'collision_trace_flag', u.CollisionTraceFlag.CTF_USE_COMPLEX_AS_SIMPLE)
@@ -144,24 +197,27 @@ for f in files:
         if not applied:
             raise RuntimeError('Rill lost its water material slot')
         assets.save_loaded_asset(mesh,False)
-    if mesh:
-        position = u.Vector(1100,-4937,835) if f.stem in {'OpticalRing','StarPlate'} else origin
-        actor = actors.spawn_actor_from_object(mesh,position)
-        actor.set_actor_label(f.stem)
-        actor.set_editor_property('tags',[u.Name(f.stem)])
-        if f.stem in {'Repair','Skyway','Moon','OpticalRing'}:
-            actor.static_mesh_component.set_mobility(u.ComponentMobility.MOVABLE)
-        if f.stem in {'Repair','Skyway'}:
-            actor.set_actor_hidden_in_game(True)
-            actor.set_actor_enable_collision(False)
-        if f.stem == 'Skyway':
-            center,extent=actor.get_actor_bounds(False)
-            if abs(center.x-3000)>10 or abs(center.y+8525)>10:
-                raise RuntimeError('Skyway FBX axis or scale mismatch, check import settings')
-        if f.stem == 'Meadow':
-            center,extent = actor.get_actor_bounds(False)
-            if abs(extent.x-6400)>5 or abs(extent.y-8000)>5:
-                raise RuntimeError('Expected 128 x 160 m terrain')
+    position = u.Vector(1100,-4937,835) if f.stem in {'OpticalRing','StarPlate'} else origin
+    actor = actors.spawn_actor_from_object(mesh,position)
+    actor.set_actor_label(f.stem)
+    actor.set_editor_property('tags',[u.Name(f.stem)])
+    if f.stem in {'Repair','Skyway','Moon','OpticalRing'}:
+        actor.static_mesh_component.set_mobility(u.ComponentMobility.MOVABLE)
+    if f.stem in {'Repair','Skyway'}:
+        actor.set_actor_hidden_in_game(True)
+        actor.set_actor_enable_collision(False)
+    if f.stem == 'Skyway':
+        center,extent=actor.get_actor_bounds(False)
+        if abs(center.x-3000)>10 or abs(center.y+8525)>10:
+            raise RuntimeError('Skyway FBX axis or scale mismatch, check import settings')
+    if f.stem == 'Meadow':
+        center,extent = actor.get_actor_bounds(False)
+        if abs(extent.x-6400)>5 or abs(extent.y-8000)>5:
+            raise RuntimeError('Expected 128 x 160 m terrain')
+    if f.stem in {'OpticalRing','StarPlate'}:
+        center,extent = actor.get_actor_bounds(False)
+        if extent.z<43 or extent.z>54 or extent.y>25:
+            raise RuntimeError(f'Optics FBX orientation mismatch: {f.stem}')
 for cls in (u.SkyAtmosphere,u.SkyLight,u.ExponentialHeightFog):
     actors.spawn_actor_from_class(cls,origin)
 light = actors.spawn_actor_from_class(u.DirectionalLight, u.Vector(0,0,3000),u.Rotator(roll=0,pitch=-37,yaw=32))

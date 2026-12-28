@@ -16,9 +16,14 @@ public:
     void Fit(int32 Index);
     virtual void Tick(float Seconds) override;
     void Climb();
+    void LinkMoon(AActor* Moon, bool Holding);
+
     FVector RescuePoint;
 private:
     UPROPERTY() TObjectPtr<class UAnimSequence> Stride;
+    UPROPERTY() TObjectPtr<class UCableComponent> MoonThread;
+    UPROPERTY() TObjectPtr<class UMaterialInterface> MoonSilk;
+    FName Hand;
     bool Walking=false;
 };
 
@@ -28,12 +33,18 @@ class MOONGARDEN_API AGardenController : public APlayerController
     GENERATED_BODY()
 public:
     virtual void PlayerTick(float Seconds) override;
+    virtual void UpdateRotation(float DeltaTime) override;
     void EnterGarden(TSubclassOf<AGardenTraveler> Body);
     FString Objective() const;
+    FString Dialogue() const;
 private:
     bool WriteCheckpoint(const FString& Slot);
     bool ReadCheckpoint(const FString& Slot);
     void ApplyBridges();
+    void SyncThreads();
+    float DialogueTime=0;
+    void UpdateStars(bool AllowGather);
+    UPROPERTY() TArray<TObjectPtr<class AGardenStar>> Stars;
     void UpdateRescuePoints();
     FString Feedback;
     float FeedbackTime=0;

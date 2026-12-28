@@ -33,6 +33,19 @@ bool FGardenSaveRoundTrip::RunTest(const FString&)
     TestTrue(TEXT("Unfinished deck remains closed"),Restored.Stone>.49f && Restored.Stone<1);
     Restored.Advance(1,true,true);
     TestTrue(TEXT("Both ready travelers can finish the repair"),Restored.Stone==1);
+    Restored.Gather(1,{0,0,-32});
+    auto& Payload=Loaded->Payload;
+    if(!TestTrue(TEXT("Encode found eastern fragment"),
+        Dawn::Checkpoint::Encode(Restored,0,Payload.GetData()))) return false;
+    Bytes.Reset();
+    if(!TestTrue(TEXT("Save new collection"),UGameplayStatics::SaveGameToMemory(Loaded,Bytes))) return false;
+    const auto* Again=Cast<UGardenSave>(UGameplayStatics::LoadGameFromMemory(Bytes));
+    if(!TestNotNull(TEXT("Load collection"),Again)) return false;
+    Dawn::Flow Recovered;
+    if(!TestTrue(TEXT("Decode collection"), Dawn::Checkpoint::Decode(
+        Again->Payload.GetData(),Again->Payload.Num(),Recovered,Active))) return false;
+    TestTrue(TEXT("One shared eastern fragment"), Recovered.Collected[1] && Recovered.StarCount()==1);
+    TestFalse(TEXT("Cedar cannot claim Mint's fragment twice"),Recovered.Gather(1,{0,0,-32}));
     return true;
 }
 #endif

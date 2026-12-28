@@ -10,6 +10,10 @@
     {
       "Name": "EditorScriptingUtilities",
       "Enabled": true
+    },
+    {
+      "Name": "CableComponent",
+      "Enabled": true
     }
   ],
   "Modules": [

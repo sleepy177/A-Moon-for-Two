@@ -119,6 +119,14 @@
     ],
     "vertices": 152
   },
+  "StarMote": {
+    "size_m": [
+      0.5134,
+      0.142,
+      0.55
+    ],
+    "vertices": 2782
+  },
   "StarPlate": {
     "size_m": [
       1.06,

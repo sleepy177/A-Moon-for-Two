@@ -23,6 +23,7 @@ void Visit(Flow F)
         assert(Checkpoint::Decode(B.data(),B.size(),Copy,Index));
         assert(Index==I && Copy.Stage[I]==F.Stage[I] && Copy.Complete()==F.Complete());
         assert(Copy.Ring==F.Ring && Copy.ReadStars==F.ReadStars && Copy.Ready[I]==F.Ready[I]);
+        assert(Copy.Collected[I]==F.Collected[I] && Copy.StarCount()==F.StarCount());
         assert(Copy.Stone<=F.Stone && F.Stone-Copy.Stone<.004f);
         assert(Copy.Light<=F.Light && F.Light-Copy.Light<.004f);
         const auto P=Anchor(Copy,I),Q=Anchor(Copy,1-I);
@@ -32,6 +33,12 @@ void Visit(Flow F)
         Flow Next=F;
         Next.Use(I);
         Visit(Next);
+        Next=F;
+        if(Next.Gather(I,{0,0,-32}))
+        {
+            assert(!Next.Gather(I,{0,0,-32}));
+            Visit(Next);
+        }
     }
     F.Advance(.6f,true,true);
     Visit(F);
@@ -40,13 +47,24 @@ void Visit(Flow F)
 int main()
 {
     Visit({});
-    bool Won=false;
+    unsigned CompletedMasks=0;
     for(auto B:Seen)
     {
         Flow F;
         int I=-1;
         assert(Checkpoint::Decode(B.data(),B.size(),F,I));
-        Won|=F.Complete();
+        if(F.Complete()) CompletedMasks|=1u<<(F.Collected[0]+2*F.Collected[1]);
+        if(!F.StarCount())
+        {
+            auto Legacy=B;
+            Legacy[0]=1;
+            Legacy.back()=Checkpoint::Check(Legacy.data());
+            Flow Migrated;
+            Migrated.Collected[0]=true;
+            assert(Checkpoint::Decode(Legacy.data(),Legacy.size(),Migrated,I));
+            Bytes Saved{};
+            assert(Checkpoint::Encode(Migrated,I,Saved.data()) && Saved==B);
+        }
         for(int K=0;K<Checkpoint::Size*8;++K)
         {
             auto Corrupt=B;
@@ -56,10 +74,10 @@ int main()
         for(int N=0;N<Checkpoint::Size;N++)
             assert(!Checkpoint::Decode(B.data(),N,F,I));
     }
-    assert(Won);
+    assert(CompletedMasks==15);
     Flow F;
     int I=1;
-    for(Bytes B : {Bytes{2},Bytes{1,2},Bytes{1,0,255},Bytes{1,0,7,7},Bytes{1,0,0,0,16},
+    for(Bytes B : {Bytes{3},Bytes{2,0,0,0,64},Bytes{2,0,0,0,16},Bytes{1,2},Bytes{1,0,255},Bytes{1,0,7,7},Bytes{1,0,0,0,16},
                    Bytes{1,0,0,0,0,1},Bytes{1,0,0,0,0,0,255},Bytes{1,0,0,0,0,0,0,1}})
     {
         B.back()=Checkpoint::Check(B.data());

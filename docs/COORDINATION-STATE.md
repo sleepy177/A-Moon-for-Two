@@ -56,3 +56,8 @@ AL01-OPTICS handoff 88ac5f2 · 待验证. Codex updated world/ue, including Sour
 In progress in world/ue/Source and Tests. First chapter checkpoint persistence and safe recovery for the current UE pair. Depends on AL01-OPTICS and native UE verification. No replacement of private SH01 sources.
 
 SH01-SAVE · 待验证. Codex added UE SaveGame, automatic/manual slots, paired landing checks, bridge and optics restore under world/ue/Source. Tests/Checkpoint.cpp and Flow.cpp passed GCC UBSan. 39 sampled chapter states, both active characters, 2,808 single-bit mutations rejected. Tests/landings.py detected a slab seam at 350 cm, corrected to 315 cm; all 16 anchors passed offline Blender FBX checks. Next owner UE-VERIFY / Sol Medium for native build, automation and PIE per UE-HANDOFF.md. No native runtime evidence.
+
+## AL01-BLOOM · Codex · baseline 155c1c0
+In progress in world/ue. Optional Dawn Garden star fragments, joint persistence and route verification. SourceArt additions and gameplay consume the existing chapter FBXs and first-chapter interaction rules.
+
+AL01-BLOOM · 待验证. Added two shared pickups, a custom crescent jewel, original chime, observatory display, subtitles and Cable Component hand links under world/ue. Z-up import copies are included in the private source bundle. C++ GCC UBSan tests passed 126 chapter snapshots including legacy migration and all four ending collection masks. Blender 4.3.2 sampled 16 checkpoint landings, two flower loops and four offset lanes. A corner at the western gate requires the wider turn described in UE-HANDOFF.md. UE-VERIFY / Sol Medium to test actual assets, input, physics, sound and saved state in engine.

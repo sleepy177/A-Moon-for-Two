@@ -31,6 +31,7 @@ inline bool Consistent(const Flow& F)
     if(A>Step::Aboard || B>Step::Aboard || F.Ring<0 || F.Ring>3) return false;
     if(!(F.Stone>=0 && F.Stone<=1 && F.Light>=0 && F.Light<=1)) return false;
     if((A==Step::Training && F.Ready[0]) || (B==Step::Training && F.Ready[1])) return false;
+    if(F.StarCount() && F.Stone<1) return false;
     if(F.Stone>0 && !(F.Ready[0] && F.Ready[1])) return false;
     if((A>=Step::Gate)!=(F.Stone==1) || (B>=Step::Gate)!=(F.Stone==1)) return false;
     if(F.ReadStars && A<Step::Lens) return false;
@@ -44,6 +45,7 @@ inline bool Consistent(const Flow& F)
 struct Checkpoint
 {
     static constexpr int Size=9;
+    static constexpr unsigned char CurrentVersion=2;
     // CRC-8 catches accidental corruption of otherwise valid stage values.
     static unsigned char Check(const unsigned char* Data)
     {
@@ -59,11 +61,12 @@ struct Checkpoint
     static bool Encode(const Flow& F,int Active,unsigned char* Data)
     {
         if(!Data || !Consistent(F) || Active<0 || Active>1) return false;
-        Data[0]=1;
+        Data[0]=CurrentVersion;
         Data[1]=Active;
         Data[2]=static_cast<unsigned char>(F.Stage[0]);
         Data[3]=static_cast<unsigned char>(F.Stage[1]);
-        Data[4]=F.Ready[0]+2*F.Ready[1]+4*F.ReadStars+8*F.Recall;
+        Data[4]=F.Ready[0]+2*F.Ready[1]+4*F.ReadStars+8*F.Recall
+               +16*F.Collected[0]+32*F.Collected[1];
         Data[5]=F.Ring;
         // Round down to avoid granting collision on an unfinished bridge.
         Data[6]=static_cast<unsigned char>(F.Stone*255);
@@ -73,7 +76,10 @@ struct Checkpoint
     }
     static bool Decode(const unsigned char* Data,int Count,Flow& Out,int& Active)
     {
-        if(!Data || Count!=Size || Data[0]!=1 || Data[1]>1 || Data[4]>15 || Data[8]!=Check(Data)) return false;
+        if(!Data || Count!=Size || Data[1]>1 || Data[8]!=Check(Data)) return false;
+        // v1 reserved the upper four flag bits. Its two flower beds are untouched.
+        if(Data[0]!=1 && Data[0]!=CurrentVersion) return false;
+        if(Data[4]>(Data[0]==1 ? 15 : 63)) return false;
         Flow F;
         F.Stage[0]=static_cast<Step>(Data[2]);
         F.Stage[1]=static_cast<Step>(Data[3]);
@@ -81,10 +87,12 @@ struct Checkpoint
         F.Ready[1]=Data[4]&2;
         F.ReadStars=Data[4]&4;
         F.Recall=Data[4]&8;
+        F.Collected[0]=Data[4]&16;
+        F.Collected[1]=Data[4]&32;
         F.Ring=Data[5];
         F.Stone=Data[6]/255.f;
         F.Light=Data[7]/255.f;
-        if(!Data || !Consistent(F)) return false;
+        if(!Consistent(F)) return false;
         Out=F;
         Active=Data[1];
         return true;
