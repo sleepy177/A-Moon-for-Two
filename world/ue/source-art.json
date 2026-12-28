@@ -1,6 +1,6 @@
 {
-  "task": "AL01-BLOOM",
-  "base": "155c1c0",
+  "task": "AL01-RELAY",
+  "base": "c81ede3",
   "B05": "e1ed70e753c83b9d0a770683d125a71ff1e258dfdd25f75a68f7538b3ad8c048",
   "assets": [
     {
@@ -140,6 +140,18 @@
       "source": "AL01-BLOOM / chime.py, original one-shot sound effect",
       "bytes": 288044,
       "sha256": "40d87c4e00567552380b22c55b737793f5fee30ff632b115b4a6752472ff2530"
+    },
+    {
+      "file": "SourceArt/Garden/Messenger.fbx",
+      "source": "AL01-RELAY / messenger.py",
+      "bytes": 413900,
+      "sha256": "4cde6c6d0e3e5d5cb24b96fe42a7f2381a8dcede5d9773624bbf010ce5654404"
+    },
+    {
+      "file": "SourceArt/Audio/RelayTransport.wav",
+      "source": "AL01-RELAY / transport.py, mechanical sound effect",
+      "bytes": 288044,
+      "sha256": "aa6e19a4b111a67018c2422111c4309b3a7aef1f6a05a7c5cf3eecbea6808aba"
     }
   ],
   "imports": [
@@ -268,6 +280,12 @@
       "source": "Travelers_B05.blend / export_travelers.py",
       "bytes": 629084,
       "sha256": "b6143f7bb61b94d59b83be47f563a255599745c7c688c183f1baca8cfd0e4c30"
+    },
+    {
+      "file": "ImportArt/Garden/Messenger.fbx",
+      "source": "Z-up original / Messenger.fbx",
+      "bytes": 413900,
+      "sha256": "4cde6c6d0e3e5d5cb24b96fe42a7f2381a8dcede5d9773624bbf010ce5654404"
     }
   ]
 }

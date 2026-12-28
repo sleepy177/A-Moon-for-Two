@@ -17,8 +17,8 @@ def check_set(root, folder, rows, count):
 
 def verify(root):
     manifest=json.loads((root/'source-art.json').read_text())
-    sources=check_set(root,'SourceArt',manifest['assets'],23)
-    imports=check_set(root,'ImportArt',manifest['imports'],21)
+    sources=check_set(root,'SourceArt',manifest['assets'],25)
+    imports=check_set(root,'ImportArt',manifest['imports'],22)
     if imports!={p.replace('SourceArt/','ImportArt/',1) for p in sources if p.endswith('.fbx')}:
         raise RuntimeError('Import copies must match the FBX inventory')
 

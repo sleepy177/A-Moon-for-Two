@@ -4,6 +4,7 @@ Coordinates use Blender metres. The 1.76 m capsule covers both travelers.
 Samples test static floor and clearance. UE movement still needs PIE verification.
 """
 import ast
+import sys
 from math import ceil, dist
 from pathlib import Path
 
@@ -55,19 +56,37 @@ def samples(route):
     yield Vector(route[-1])
 
 
-def check_loop(label, route):
+def surface_at(x,y):
+    foot,normal,_,_=meadow.ray_cast((x,y,15),(0,0,-1),15)
+    if 78<=y<=93:
+        # A capsule spans the 2 cm gaps between the individual light-bridge planks.
+        for offset in (0,.03,-.03):
+            hit,up,_,_=skyway.ray_cast((x,y+offset,15),(0,0,-1),15)
+            if hit is not None:
+                if foot is None or hit.z>foot.z:
+                    return Vector((x,y,hit.z)),up
+                break
+    return foot,normal
+
+
+def check_walk(label, route):
     length = 0
     steepest = 0
+    bridge_step = 0
     closest = (float('inf'), '', None)
     previous = None
-    assert route[0] == route[-1]
     for x, y in samples(route):
-        foot, normal, _, _ = meadow.ray_cast((x, y, 15), (0, 0, -1), 15)
+        foot, normal = surface_at(x,y)
+        assert dist((x,y),relay) > .42+RADIUS+.05, ('relay collision',x,y)
         assert foot is not None and normal.z > .72, ('unsafe floor', x, y, normal)
         if previous is not None:
             delta = foot - previous
             length += delta.length
-            steepest = max(steepest, abs(delta.z) / delta.xy.length)
+            if 78<=y<=93:
+                # The last bridge meets the meadow at a discrete step.
+                bridge_step = max(bridge_step, abs(delta.z))
+            else:
+                steepest = max(steepest, abs(delta.z) / delta.xy.length)
         previous = foot
         # The taller body has 32 cm hemispheres and 112 cm of cylindrical core.
         for height in range(32, 145, 8):
@@ -76,6 +95,8 @@ def check_loop(label, route):
                 gap = tree.find_nearest(point, min(closest[0], 3))[3]
                 if gap is not None and gap < closest[0]:
                     closest = (gap, name, point)
+    assert bridge_step < .05, ('bridge lip',bridge_step)
+    if bridge_step: print('Maximum deck step %.1f cm' % (bridge_step * 100))
     assert steepest < .95, ('grade', steepest)
     assert closest[0] > RADIUS + .08, ('blocked', closest)
     print('%s %.2f m, max grade %.1f%%, nearest axis clearance %.3f m to %s at %s'
@@ -83,6 +104,7 @@ def check_loop(label, route):
 
 
 def paired_loop(label, route):
+    assert route[0]==route[-1]
     # Two lanes offset by 45 cm, with corners cut back so each stays on the route.
     points = [Vector(p) for p in route[:-1]]
     offsets = []
@@ -92,7 +114,7 @@ def paired_loop(label, route):
         offsets.append((before + after).orthogonal() * (.45 / (1 + before.dot(after))))
     for sign in (-1, 1):
         lane = [point + sign * offset for point, offset in zip(points, offsets)]
-        check_loop(f'{label} lane {sign}', lane + lane[:1])
+        check_walk(f'{label} lane {sign}', lane + lane[:1])
 
 
 authoring = PROJECT.parent / 'tools/terrain.py'
@@ -103,13 +125,37 @@ placements = literal(PROJECT / 'assemble.py', 'MOTE_POSITIONS')
 bpy.ops.wm.read_factory_settings(use_empty=True)
 meadow = load('Meadow')
 beacon = load('Beacon')
+skyway = load('Skyway')
+rx,ry,_ = literal(PROJECT / 'assemble.py','RELAY_BASE')
+relay=(rx/100,-ry/100)
 blockers = {name: load(name) for name in ('Forest', 'Stone', 'MoonGate', 'DewTower', 'Orrery')}
 check_pad('StarEast', EAST[2])
 check_pad('StarWest', WEST[2])
 east_loop = EAST + [ROAD[3], ROAD[2]]
 west_loop = WEST + [ROAD[2], ROAD[1], ROAD[0]]
-check_loop('East', east_loop)
-check_loop('West', west_loop)
+check_walk('East', east_loop)
+check_walk('West', west_loop)
 paired_loop('East', east_loop)
 # Stay north of the flag and approach the stone gate head on when walking abreast.
 paired_loop('West', [ROAD[0], (15, 15)] + west_loop[1:-1] + [(17, 16), ROAD[0]])
+
+
+# Start beside the eyepiece, turn around the fixed dial, pass the relay on either
+# side at the actual save anchors, then cross the fully extended light bridge.
+for side in (-1,1):
+    lane=[(11+side*1.1,48.3),(11+side*1.90,49.6),(11+side*1.90,52.6),
+          (15+side*.6,56),(21+side*.95,59.8),(21+side*.95,61),
+          (21+side*.95,62.3),(27+side*.5,69),(30+side*.5,75),(30+side*.5,94)]
+    check_walk(f'Relay to sail {side}',lane)
+
+# Optional path stream from the compiled production compass in Tests/Flow.cpp.
+if '--' in sys.argv:
+    paths = {}
+    for row in Path(sys.argv[-1]).read_text().splitlines():
+        if row.startswith('guide '):
+            _, traveler, caller, x, y = row.split()
+            paths.setdefault((traveler,caller), []).append((float(x),float(y)))
+    assert len(paths)==4
+    for key, path in paths.items():
+        assert path[0][1]==48.3 and path[-1][1]>93.4
+        check_walk('Compass ' + str(key), path)

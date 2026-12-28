@@ -38,14 +38,21 @@ for f in sorted((root/'ImportArt').glob('*/*.fbx')):
     dims=list(map(lambda d:round(d,4),m.dimensions))
     data=dict(size_m=dims,vertices=len(m.data.vertices))
     report[f.stem]=data
-    if f.stem=='StarMote':
-        assert abs(dims[2]-.55)<.001 and len(m.data.uv_layers)>0
+    if f.stem in ('StarMote','Messenger'):
+        height=.55 if f.stem=='StarMote' else 1.4487
+        assert abs(dims[2]-height)<.001 and len(m.data.uv_layers)>0
+        if f.stem=='Messenger':
+            v=positions(m)
+            assert abs(v[:,2].min())<.001
+            assert np.linalg.norm(v[:,:2],axis=1).max()<.42
+            assert np.linalg.norm(v-[0,-.316,.815],axis=1).min()<.002
         assert [mat.name for mat in m.data.materials]==['MoteCore','MoteFacet','MoteBronze','MotePatina']
         assert all(poly.area>0 for poly in m.data.polygons)
     if f.parent.name=='Travelers':
         rig=m.find_armature()
         action=rig.animation_data.action
         data.update(bones=len(rig.data.bones),frames=list(action.frame_range),shapes=list(m.data.shape_keys.key_blocks.keys()))
+        assert all(rig.data.bones.get(bone) for bone in ('hand.L','hand.R'))
         assert data['bones']>=31 and len(data['shapes'])>=4
         assert action.frame_range[1]-action.frame_range[0]>=29
         assert all(v.groups for v in m.data.vertices)
@@ -67,5 +74,5 @@ for f in sorted((root/'ImportArt').glob('*/*.fbx')):
         assert names==[mat.name for mat in original.data.materials],f
         delta=np.abs(staged-positions(original)).max()
         assert delta<.0001,(f,delta)
-assert len(report)==21
+assert len(report)==22
 (root/'Tests/fbx-results.json').write_text(json.dumps(report,indent=2)+'\n')

@@ -4,6 +4,7 @@ namespace Dawn
 {
 enum class Step { Training, Moon, Gate, Tower, Lens, Message, Sail, Aboard };
 struct Point { float X,Y,Z; };
+inline constexpr Point RelayFloor{2100,-6100,769.5f};
 
 // Centimetres. FBX X east, -Y north.
 inline bool NeedsRescue(float East,float North,float Center,float Half)
@@ -38,6 +39,13 @@ struct Flow
         return true;
     }
 
+    bool CanReplay(int I,Point Here) const
+    {
+        if(!Recall || Stage[I]!=Step::Sail) return false;
+        const float DX=Here.X-RelayFloor.X;
+        const float DY=Here.Y-RelayFloor.Y;
+        return DX*DX+DY*DY<265.f*265.f && Here.Z>RelayFloor.Z && Here.Z<RelayFloor.Z+185;
+    }
     Point Goal(int I) const
     {
         switch(Stage[I])
@@ -47,10 +55,40 @@ struct Flow
         case Step::Gate: return {1600,-1300,122};
         case Step::Tower: return {1500,-3800,459};
         case Step::Lens: return {I?1210.f:990.f,-4830,598};
-        case Step::Message: return {2100,-6100,770};
+        case Step::Message: return RelayFloor;
         default: return {3000,-9400,976};
         }
     }
+    // Guide the bearing around the dial, the recorder and the gates. Only
+    // Goal controls interactions so either traveler can leave the path.
+    Point Guide(int I,Point Here) const
+    {
+        const float North=-Here.Y;
+        if(Stage[I]==Step::Gate)
+        {
+            if(Here.X<625 && North<200) return {680,0,8};
+            if(North<480) return {1200,-500,14};
+        }
+        if(Stage[I]==Step::Message || Stage[I]==Step::Sail)
+        {
+            const float DialSide=Here.X<1100 ? -1.f : 1.f;
+            if(North<4950) return {1100+190*DialSide,-4960,616};
+            if(North<(DialSide<0 ? 5250 : 5340)) return {1100+190*DialSide,-5350,666};
+            if(North<5570) return {1500+60*DialSide,-5600,702};
+            const float Lane=I ? 1.f : -1.f;
+            if(North<5960) return {2100+95*Lane,-5980,753};
+            if(Stage[I]==Step::Sail)
+            {
+                const float Side=Here.X<2100 ? -1.f : 1.f;
+                if(North<6210) return {2100+95*Side,-6230,787};
+                if(North<6880) return {2700+50*Lane,-6900,878};
+                if(North<7480) return {3000+50*Lane,-7500,959};
+                if(North<9200) return {3000+50*Lane,-9400,976};
+            }
+        }
+        return Goal(I);
+    }
+
     void Use(int I)
     {
         switch(Stage[I])

@@ -20,7 +20,7 @@ inline Point Anchor(const Flow& F,int I)
         if(I==1 && F.Ring!=0) return {1210,-4830,598};
         return {1500+Side*85,-3800,459};
     case Step::Message: return {1100+Side*110,-4830,598};
-    case Step::Sail: return {2100+Side*85,-6100,770};
+    case Step::Sail: return {RelayFloor.X+Side*95,RelayFloor.Y,RelayFloor.Z};
     default: return {3000+Side*85,-9400,972};
     }
 }

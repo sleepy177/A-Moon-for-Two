@@ -42,6 +42,8 @@ private:
     bool ReadCheckpoint(const FString& Slot);
     void ApplyBridges();
     void SyncThreads();
+    bool AtRecording() const;
+    UPROPERTY() TObjectPtr<class AGardenRelay> Relay;
     float DialogueTime=0;
     void UpdateStars(bool AllowGather);
     UPROPERTY() TArray<TObjectPtr<class AGardenStar>> Stars;

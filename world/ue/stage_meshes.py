@@ -1,5 +1,6 @@
 """Make Z-up FBX copies with identity root rotation for UE import without scene conversion."""
 import hashlib
+import shutil
 import json
 from pathlib import Path
 
@@ -14,6 +15,9 @@ for item in json.loads((root/'source-art.json').read_text())['assets']:
         continue
     if hashlib.sha256(source.read_bytes()).hexdigest() != item['sha256']:
         raise ValueError(f'Changed input: {source.name}')
+    if source.stem == 'Messenger':
+        shutil.copyfile(source,output/source.name)
+        continue
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.ops.import_scene.fbx(filepath=str(source))
     mesh, = [o for o in bpy.context.selected_objects if o.type == 'MESH']

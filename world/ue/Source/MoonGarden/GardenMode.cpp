@@ -1,6 +1,7 @@
 #include "GardenMode.h"
 #include "GardenSave.h"
 #include "GardenStar.h"
+#include "GardenRelay.h"
 #include "CableComponent.h"
 #include "Materials/MaterialInterface.h"
 #include "DawnCheckpoint.h"
@@ -89,6 +90,7 @@ bool AGardenController::ReadCheckpoint(const FString& Slot)
     Inspecting=false;
     DialogueTime=0;
     Chapter=Restored;
+    if(Relay) Relay->SetSignal(Chapter.Aligned(),Chapter.Recall,false);
     ApplyBridges();
     OpticalRing->SetActorRotation(FQuat(FVector::RightVector,FMath::DegreesToRadians(Chapter.Ring*72.f)));
     for(int I=0;I<2;I++) PlaceTraveler(Team[I],Positions[I]);
@@ -290,6 +292,7 @@ void AGardenController::EnterGarden(TSubclassOf<AGardenTraveler> Body)
     Repair=Tagged(TEXT("Repair"));
     Skyway=Tagged(TEXT("Skyway"));
     Moon=Tagged(TEXT("Moon"));
+    Relay=Cast<AGardenRelay>(Tagged(TEXT("Messenger")));
     OpticalRing=Tagged(TEXT("OpticalRing"));
     if(!ensure(Repair && Skyway && Moon && OpticalRing)) return;
     // The two stars decorate the outer rim, outside the eyepiece puzzle.
@@ -330,6 +333,12 @@ bool AGardenController::Near(int32 Index) const
     const auto P=Chapter.Goal(Index);
     const FVector D=Team[Index]->GetActorLocation()-FVector(P.X,P.Y,P.Z);
     return D.Size2D()<265 && FMath::Abs(D.Z)<185;
+}
+
+bool AGardenController::AtRecording() const
+{
+    const FVector P=Team[Active]->GetActorLocation();
+    return Chapter.CanReplay(Active,{float(P.X),float(P.Y),float(P.Z)});
 }
 
 void AGardenController::UpdateRotation(float DeltaTime)
@@ -390,7 +399,13 @@ void AGardenController::PlayerTick(float Seconds)
     if(WasInputKeyJustReleased(EKeys::SpaceBar)) Hero->StopJumping();
     if(WasInputKeyJustPressed(EKeys::F)) Hero->Climb();
     const Dawn::Flow Before=Chapter;
-    if(WasInputKeyJustPressed(EKeys::E) && Near(Active) && Hero->GetCharacterMovement()->IsMovingOnGround())
+    const bool UsePressed=WasInputKeyJustPressed(EKeys::E) && Hero->GetCharacterMovement()->IsMovingOnGround();
+    if(UsePressed && AtRecording() && DialogueTime<=0)
+    {
+        DialogueTime=16;
+        if(Relay) Relay->SetSignal(true,true,true);
+    }
+    else if(UsePressed && Near(Active))
     {
         if(!Active && Chapter.Stage[0]==Dawn::Step::Lens)
         {
@@ -407,7 +422,12 @@ void AGardenController::PlayerTick(float Seconds)
     Chapter.Advance(Seconds,Near(0) && Team[0]->GetCharacterMovement()->IsMovingOnGround(),
                            Near(1) && Team[1]->GetCharacterMovement()->IsMovingOnGround());
     if(Before.Stone==0 && Chapter.Stone>0) DialogueTime=12;
-    if(!Before.Recall && Chapter.Recall) DialogueTime=16;
+    if(!Before.Aligned() && Chapter.Aligned() && Relay) Relay->SetSignal(true,false,false);
+    if(!Before.Recall && Chapter.Recall)
+    {
+        DialogueTime=16;
+        if(Relay) Relay->SetSignal(true,true,true);
+    }
     if(Before.Stone!=Chapter.Stone || Before.Light!=Chapter.Light) ApplyBridges();
     if(Before.Stone<1) SyncThreads();
     if(Before.Stage[0]!=Chapter.Stage[0] || Before.Stage[1]!=Chapter.Stage[1] ||
@@ -447,7 +467,10 @@ FString AGardenController::Objective() const
     if(Chapter.Complete())
         return FString::Printf(TEXT("航帆已升 · 风之海传来了求救讯号    星屑 %d/2"),Chapter.StarCount());
     const auto Goal=Chapter.Goal(Active);
-    const FVector D=FVector(Goal.X,Goal.Y,Goal.Z)-Team[Active]->GetActorLocation();
+    const FVector Position=Team[Active]->GetActorLocation();
+    const auto Waypoint=Chapter.Guide(Active,{float(Position.X),float(Position.Y),float(Position.Z)});
+    const FVector Bearing=FVector(Waypoint.X,Waypoint.Y,Waypoint.Z)-Position;
+    const FVector D=FVector(Goal.X,Goal.Y,Goal.Z)-Position;
     FString Task;
     switch(Chapter.Stage[Active])
     {
@@ -475,16 +498,17 @@ FString AGardenController::Objective() const
         else if(!Chapter.ReadStars) Task=TEXT("等待雪松观察星刻");
         else Task=FString::Printf(TEXT("调整光学环 · %d 格"),Chapter.Ring);
         break;
-    case Dawn::Step::Message: Task=TEXT("唤醒北侧信使"); break;
+    case Dawn::Step::Message: Task=TEXT("循灯光唤醒北侧信使"); break;
     case Dawn::Step::Sail: Task=Chapter.Light<1?TEXT("前往北门，等待光桥合拢"):TEXT("越过光桥，登帆"); break;
     default: Task=TEXT("等待另一位旅人"); break;
     }
+    if(AtRecording() && DialogueTime<=0) Task+=TEXT("    [E] 重听留言");
     const bool Latched=Chapter.Stage[Active]==Dawn::Step::Moon && Chapter.Ready[Active];
     const bool Waiting=Latched || Chapter.Stage[Active]==Dawn::Step::Aboard ||
         (Chapter.Stage[Active]==Dawn::Step::Lens && Active && !Chapter.ReadStars);
     if(Near(Active) && Waiting) return Task;
     const FString Guide=Near(Active) ? FString(TEXT("[E]")) :
-        FString::Printf(TEXT("%+.0f°"),FRotator::NormalizeAxis(D.Rotation().Yaw-GetControlRotation().Yaw));
+        FString::Printf(TEXT("%+.0f°"),FRotator::NormalizeAxis(Bearing.Rotation().Yaw-GetControlRotation().Yaw));
     return FString::Printf(TEXT("%s   %s   %.0f m   %s"),Active?TEXT("薄荷"):TEXT("雪松"),*Task,D.Size2D()/100,*Guide);
 }
 

@@ -34,3 +34,15 @@ The private bundle carries original FBXs in SourceArt and Z-up import copies in 
 Run Tests/check_fbx.py and Tests/branches.py in Blender with --background --python-exit-code 1 -P. The two side loops start beyond MoonGate. Clear the arch before turning west. When walking abreast, the western test goes through (15,15) metres and returns via (17,16) to avoid the post and stone. Validation uses the original meadow and listed blocking meshes. Repeat on any replacement scenery in PIE.
 
 J saves, K loads the manual slot and L loads the automatic slot alongside the earlier function keys. Either traveler can take either fragment on foot. Check that the chime spatializes, that each appears once on its side of the observatory, and that loading a previous slot returns the correct items. Pre-collection format v1 loads with empty beds in the inventory. Confirm completion with zero, either or both fragments. In PIE test the Cable Component plugin, hand attachments, cooperation paused on leaving the bridge, camera steering and dialogue timing.
+
+## AL01-RELAY · Northern signal
+
+The assembled map uses the original northern pad, a separate bronze messenger with independent collision, a pulsing lens, and a mechanical transport effect. Calibrate the dial, approach the signal and press E. Return within 2.65 metres after the subtitle sequence to replay it before boarding. Check the idle, calling and recalled states on a save reload. The script lines use timed subtitles. Voice recording remains open.
+
+The release contains 25 retained source assets and 22 aligned FBX import copies with recorded hashes. For the actual compass paths use the Flow.log output above with this invocation.
+
+```sh
+blender -b --python-exit-code 1 -P Tests/branches.py -- /tmp/Flow.log
+```
+
+The test samples static surfaces on the open bridge. Confirm both traveler paths, a 4 cm bridge lip, capsule contacts with the messenger and pillar, lantern visibility, Chinese text and two audio cues in UE. The original V4 files still require separate authorized transfer.

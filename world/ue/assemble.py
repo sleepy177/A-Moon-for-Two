@@ -4,13 +4,15 @@ import runpy
 from pathlib import Path
 
 # Crescent pivots about one metre above the existing flower garden beacons (cm).
+RELAY_BASE = (2100,-6100,788.5)
 MOTE_POSITIONS = {'StarWest': (700, -2500, 404), 'StarEast': (4000, -3200, 498)}
 
 root = Path(__file__).resolve().parent
 if Path(u.Paths.convert_relative_path_to_full(u.Paths.project_dir())).resolve() != root:
     raise RuntimeError('Only run in the standalone MoonGarden project')
 runpy.run_path(str(root/'verify_inputs.py'))['verify'](root)
-if not u.load_class(None,'/Script/MoonGarden.GardenTraveler'):
+if not all(u.load_class(None,'/Script/MoonGarden.'+name)
+           for name in ('GardenTraveler','GardenStar','GardenRelay')):
     raise RuntimeError('Build the MoonGardenEditor target before assembly')
 dest = '/Game/MoonPort'
 level = dest + '/Maps/L_FirstLight_GroveV5'
@@ -18,8 +20,8 @@ assets = u.EditorAssetLibrary
 if assets.does_directory_exist(dest):
     raise RuntimeError('Refusing to replace an existing rebuild folder')
 files = sorted((root/'ImportArt/Garden').glob('*.fbx'))
-if len(files) != 19:
-    raise RuntimeError('Expected 19 FBX groups under ImportArt/Garden')
+if len(files) != 20:
+    raise RuntimeError('Expected 20 FBX groups under ImportArt/Garden')
 editor = u.get_editor_subsystem(u.LevelEditorSubsystem)
 actors = u.get_editor_subsystem(u.EditorActorSubsystem)
 if not editor.new_level(level):
@@ -102,8 +104,13 @@ def mote_materials():
             values.append((prop.MP_EMISSIVE_COLOR,tuple(channel*glow for channel in rgb)))
         for i,(channel,value) in enumerate(values):
             if isinstance(value,tuple):
-                node=edit.create_material_expression(material,u.MaterialExpressionConstant3Vector,-340,i*160)
-                node.set_editor_property('constant',u.LinearColor(*value,1))
+                if channel==prop.MP_EMISSIVE_COLOR:
+                    node=edit.create_material_expression(material,u.MaterialExpressionVectorParameter,-340,i*160)
+                    node.set_editor_property('parameter_name','Glow')
+                    node.set_editor_property('default_value',u.LinearColor(*value,1))
+                else:
+                    node=edit.create_material_expression(material,u.MaterialExpressionConstant3Vector,-340,i*160)
+                    node.set_editor_property('constant',u.LinearColor(*value,1))
             else:
                 node=edit.create_material_expression(material,u.MaterialExpressionConstant,-340,i*160)
                 node.set_editor_property('r',value)
@@ -115,16 +122,29 @@ def mote_materials():
         materials[name]=material
     return materials
 
-def place_stars(mesh):
+def assign_finishes(mesh,finishes):
     slots=mesh.get_editor_property('static_materials')
     names=[str(slot.get_editor_property('material_slot_name')) for slot in slots]
-    finishes=mote_materials()
     if sorted(names)!=sorted(finishes):
-        raise RuntimeError(f'Check star material slots: {names}')
+        raise RuntimeError(f'Check garden material slots: {names}')
     for index,name in enumerate(names):
         mesh.set_material(index,finishes[name])
     if not assets.save_loaded_asset(mesh,False):
-        raise RuntimeError('Cannot save StarMote')
+        raise RuntimeError('Cannot save '+mesh.get_name())
+
+def place_relay(mesh):
+    x,y,z=RELAY_BASE
+    relay=actors.spawn_actor_from_class(u.load_class(None,'/Script/MoonGarden.GardenRelay'),u.Vector(x,y,z+76))
+    relay.set_actor_label('Messenger')
+    relay.set_editor_property('tags',[u.Name('Messenger')])
+    relay.get_editor_property('recorder').set_static_mesh(mesh)
+    sound=find_one(import_one(root/'SourceArt/Audio/RelayTransport.wav',dest+'/Garden'),u.SoundWave)
+    relay.get_editor_property('transport').set_sound(sound)
+    _,extent,_=u.SystemLibrary.get_component_bounds(relay.get_editor_property("recorder"))
+    if abs(extent.z-72.44)>1 or extent.x>40 or extent.y>40:
+        raise RuntimeError('Messenger dimensions mismatch')
+
+def place_stars(mesh):
     audio=import_one(root/'SourceArt/Audio/GardenChime.wav',dest+'/Garden')
     chime=find_one(audio,u.SoundWave)
     star_class=u.load_class(None,'/Script/MoonGarden.GardenStar')
@@ -138,6 +158,7 @@ def place_stars(mesh):
         if abs(extent.z-27.5)>1 or extent.y>9 or abs(center.z-xyz[2])>1:
             raise RuntimeError('Check pickup axes, scale and pivot')
 
+finishes=mote_materials()
 water=water_material()
 for name in ['Cedar','Mint']:
     folder=dest+'/Travelers/'+name
@@ -172,7 +193,7 @@ for f in files:
     opts = u.FbxImportUI()
     opts.import_mesh = True
     opts.import_as_skeletal = False
-    opts.import_materials = f.stem != 'StarMote'
+    opts.import_materials = f.stem not in {'StarMote','Messenger'}
     opts.import_textures = False
     data = opts.static_mesh_import_data
     data.combine_meshes = True
@@ -181,8 +202,12 @@ for f in files:
     data.convert_scene_unit = True
     data.transform_vertex_to_absolute = True
     mesh = find_one(import_one(f,dest+'/Geometry',opts),u.StaticMesh)
-    if f.stem == 'StarMote':
-        place_stars(mesh)
+    if f.stem in {'StarMote','Messenger'}:
+        assign_finishes(mesh,finishes)
+        if f.stem=='StarMote':
+            place_stars(mesh)
+        else:
+            place_relay(mesh)
         continue
     if f.stem in {'Bridge','Repair','Skyway','Meadow','Stone','MoonGate','DewTower','Orrery','Forest'}:
         mesh.get_editor_property('body_setup').set_editor_property(

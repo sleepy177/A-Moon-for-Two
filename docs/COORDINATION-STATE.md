@@ -61,3 +61,8 @@ SH01-SAVE · 待验证. Codex added UE SaveGame, automatic/manual slots, paired 
 In progress in world/ue. Optional Dawn Garden star fragments, joint persistence and route verification. SourceArt additions and gameplay consume the existing chapter FBXs and first-chapter interaction rules.
 
 AL01-BLOOM · 待验证. Added two shared pickups, a custom crescent jewel, original chime, observatory display, subtitles and Cable Component hand links under world/ue. Z-up import copies are included in the private source bundle. C++ GCC UBSan tests passed 126 chapter snapshots including legacy migration and all four ending collection masks. Blender 4.3.2 sampled 16 checkpoint landings, two flower loops and four offset lanes. A corner at the western gate requires the wider turn described in UE-HANDOFF.md. UE-VERIFY / Sol Medium to test actual assets, input, physics, sound and saved state in engine.
+
+## AL01-RELAY · Codex · baseline c81ede3
+In progress in world/ue. Integrate the retired messenger at the northern pedestal and recover the recorded message on return. Depends on the observatory signal and existing traveler save format.
+
+AL01-RELAY · 待验证. Added Messenger.fbx, RelayTransport.wav, UE actor, lens and repeatable subtitle interaction. Offline regression against imported meshes found narrow turns at the stone and dew tower. Adjusted compass bearings and checked four routes from the observatory through the signal to the sail. The largest observed light bridge step was 4 cm. Both C++ rule tests and the 22-file Blender reimport passed. UE-VERIFY / Sol Medium owns the editor build, native map and PIE tests. The online Space page returned its shell only. Working authority for this change was the repository mirror.
