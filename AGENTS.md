@@ -1,18 +1,12 @@
 ## R2 最新规范入口（2026-12-28）
-完整规范通过已授权私有共享目录获取。每次启动/恢复/创建子代理先核验 AGENTS、ART-SPEC、GAMEPLAY、DEVELOPMENT 版本与实际 HEAD；记录读取路径、版本/哈希、时间、任务ID。不可访问标 BLOCKED，不用旧冲突规范。R2 增补昼夜天气云海边界水体、HUD菜单、八项候选技能动作特效音效环境反馈、双人战斗验收。候选技能须核对剧本，不擅自改变正式设定。
+完整规范通过已授权私有共享目录获取。每次启动/恢复/创建子代理按下方 R3 定向读取规则核验实际 HEAD 与相关规范版本；记录读取路径、版本/哈希、时间、任务ID。不可访问标 BLOCKED，不用旧冲突规范。R2 增补昼夜天气云海边界水体、HUD菜单、八项候选技能动作特效音效环境反馈、双人战斗验收。候选技能须核对剧本，不擅自改变正式设定。
 
 ## 现行开发架构
 Codex GPT-6.3 Astra Persistent 为唯一主力工程开发窗口；Zoou（Dot）动态调度子代理并行其他任务；Instant 仅负责文档、协调及证据审查。旧五窗口固定分工及固定额度比例废止。保留历史交付证据，不作为当前分配。
 
-# 最新强制美术基线
-吉卜力动画电影的手绘色彩、自然生命力、光影与幻想氛围为画面标准；塞尔达旷野之息/王国之泪为三维模型、道具、材质精度及实时渲染标准，达到相近效果即交付，不再追求照片级写实或电影特写级微观细节。天空之城参考浮岛云海、幽灵公主参考森林、哈尔参考浪漫建筑、千与千寻参考夜景。保持原创设计。
-地形自然侵蚀与起伏，草花覆盖裸坡、道路岩岸自然过渡，桥石错缝苔藓，植被疏密变化、风场波动及局部交互；云海有体积与空气透视，昼夜连续，夜间可辨；水清浅深色渐变、流向反射波纹泡沫与必要物理交互，远景可用动画。建筑有可信结构和风化，不机械排列。角色保持批准三视图、比例、模块化服装道具、骨骼与动作；简洁五官发束、柔和皮肤、合理衣褶，无毛孔逐根毛发要求。道具轮廓清晰、结构可信，木石金属布皮材质可辨，适量磨损，交互物保握持/碰撞/动画接口。生物轮廓及动作自然；技能特效明确蓄力释放结束、形状方向时序可读，禁止满屏光污染；UI简洁，保原战斗机制及动态血条规范。风格化PBR、手绘纹理、柔和阴影、自然环境光，非强制描边。主角2–4K、普通角色1–2K、关键道具1–2K必要时4K、普通道具512–2K、建筑共享2–4K、植被共享512–2K，按屏幕占比调整，非硬下限。Asset First、Native First、合法复用、LOD/实例化/流送；不强制Nanite或光追，保低配门禁。实际UE正常游戏与剧情机位验收，达标停止精修，推进正式本体；不以灰模/生成图冒充成品。旧写实电影级画质要求、过度精度要求撤销；史诗构图与性能目标保留。现有剧本、玩法、角色参考、地图及物理安全门禁不变。
-
-# A Moon for Two — Codex entry point
-
-Read `docs/2026-12-28-OWNER-LATEST.md` and `docs/COORDINATION-STATE.md` first, then `docs/A_Moon_for_Two_Master.md`, `docs/characters/Character-Technical-Spec.md`, and the task-specific audit/spec before every task.
-
-Canonical GPT coordination page: https://chatgpt.com/space/page_fb1132ce75448191a96cce507fcaf1fa . It is not automatically injected into Codex. Mirror new decisions and handoffs into repository docs; do not assume Library attachments are available in Codex Cloud.
+# R3 定向读取入口（2026-12-29）
+每次恢复仅先读本 AGENTS.md、核对 HEAD，并查看共享总控最新 MASTER 状态一次：https://chatgpt.com/space/page_fb1132ce75448191a96cce507fcaf1fa 。正式规范目录：https://drive.google.com/drive/folders/1AqS6EpReNJ7pRVj7Fq4QAuskqvYL76qv 。按任务只读相关章节：ART-SPEC.md（吉卜力画面、塞尔达精度）、DEVELOPMENT.md（工程/角色/性能）、GAMEPLAY.md（战斗/UI）、STORY.md（剧情）、环境专项 AM-ENV-DRAGONVALLEY V1.0（共享总控同名章节或 Drive 文件 https://drive.google.com/open?id=1g9N6SJdpick2ZIy5oYhq6J2ynOjs6wMK，二选一）。剧情锁定时间优先，不强制昼夜循环。旧写实精度要求废止，史诗构图、低配和物理安全门禁保留。
+仅在任务需要时读取仓库 docs/COORDINATION-STATE.md、docs/ASSET-INDEX.md、docs/A_Moon_for_Two_Master.md、docs/characters/Character-Technical-Spec.md 或专项记录；它们是工作镜像/历史证据，不覆盖最新正式规范。已有相同版本不重复读取；子代理只接收相关段落、版本和验收条件。不可访问必要规范则标 BLOCKED，不猜测。保留正式剧本、玩法、角色参考及原始资产。
 
 ## Mandatory rules
 - Actual commercial game production; no throwaway demos.
@@ -41,4 +35,4 @@ All 24 scene reference images in docs/ASSET-INDEX.md are scene/layout/compositio
 
 
 ## AM-ENV-DRAGONVALLEY V1.0 (2026-12-29)
-Before environment work, read the authorized shared development master and its AM-ENV-DRAGONVALLEY section. Apply stylized natural terrain, layered vistas, vegetation, water, lighting and safe cooperative traversal to the existing game; preserve approved story, art baseline and low-spec gates. Codex owns final integration; Zoou supplies isolated increments. Reuse licensed assets, verify actual engine results, and do not replace the game with a demo. If the private specification is inaccessible, mark BLOCKED rather than inventing requirements.
+Before environment work, read AM-ENV-DRAGONVALLEY once from either authorized source listed above. Apply stylized natural terrain, layered vistas, vegetation, water, lighting and safe cooperative traversal to the existing game; preserve approved story, art baseline and low-spec gates. Codex owns final integration; Zoou supplies isolated increments. Reuse licensed assets, verify actual engine results, and do not replace the game with a demo. If the private specification is inaccessible, mark BLOCKED rather than inventing requirements.
