@@ -1,3 +1,6 @@
+## AMFT-OPEN-TOOLS V1.0（2026-12-29）
+优先评估离线工具：FastNoise2 https://github.com/Auburn/FastNoise2 （确定性高度图、生态遮罩、云海密度；先用UE原生PCG，确有收益才引入）；Material Maker https://github.com/RodZill4/material-maker （生成岩石、植被、织物等PBR贴图，导出后导入UE）；meshoptimizer https://github.com/zeux/meshoptimizer （离线网格/LOD/glTF优化，保护蒙皮、Morph、UV、材质及碰撞）。原生PCG https://dev.epicgames.com/documentation/en-us/unreal-engine/procedural-content-generation-overview-for-unreal-engine ；Niagara https://dev.epicgames.com/documentation/en-us/unreal-engine/overview-of-niagara-effects-for-unreal-engine 。Effekseer https://github.com/effekseer/Effekseer 仅特效参考，Recast https://github.com/recastnavigation/recastnavigation 仅原生导航参考；Jolt、Terrain3D、Voxel Tools、ozz-animation、The Forge 不作为新增运行时依赖。保留Chaos、Landscape、原生导航、动画、RHI。先审计现有资产与工具，锁定版本/许可证及第三方资产条款，免费且兼容才复用；在隔离副本验证导入、视觉、联机与RX580性能，不覆盖原件、不强制Nanite、不新增付费依赖，不宣称未实测收益。Codex负责整合，Zoou可并行离线资产。
+
 # 美术规范
 以本分支 AGENTS.md 最新强制美术基线为准；冲突旧条款废止。
 
