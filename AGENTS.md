@@ -48,3 +48,7 @@ Use the reusable resource links in docs/ASSET-INDEX.md proactively for relevant 
 
 ## Art direction precedence — 2026-12-28
 All 24 scene reference images in docs/ASSET-INDEX.md are scene/layout/composition references only, not visual art style targets. Follow the previously locked Zelda and other approved game references and formal art specification for visual style, cinematic quality and performance. Do not copy reference-image rendering style or change narrative. Integrate the new chapter 1 observatory per script.
+
+
+## AM-ENV-DRAGONVALLEY V1.0 (2026-12-29)
+Before environment work, read the authorized shared development master and its AM-ENV-DRAGONVALLEY section. Apply stylized natural terrain, layered vistas, vegetation, water, lighting and safe cooperative traversal to the existing game; preserve approved story, art baseline and low-spec gates. Codex owns final integration; Zoou supplies isolated increments. Reuse licensed assets, verify actual engine results, and do not replace the game with a demo. If the private specification is inaccessible, mark BLOCKED rather than inventing requirements.
