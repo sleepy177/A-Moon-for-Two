@@ -1,3 +1,6 @@
+## 开源工具选型
+按需读取 docs/ASSET-INDEX.md 的 AMFT-OPEN-TOOLS V1.0；优先离线资产工具，不替换UE原生系统。
+
 ## AMFT-PCG-TERRAIN V1.0
 环境任务按需读取正式规范 https://drive.google.com/file/d/1b-Y3QwNx68JpVont9FjVSZK2YNuockky/view 。确定性PCG、编辑器预生成、运行时流送；保护正式地形与剧情地标。共享MASTER已读同版不重复读取摘要。
 
