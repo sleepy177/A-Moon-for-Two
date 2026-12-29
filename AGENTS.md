@@ -1,5 +1,6 @@
+<!-- Current entry: https://drive.google.com/file/d/1ehKsB7GM2lQmtCTqg0V_o_bEbIcgAlEg/view ; read before task-specific documents. -->
 # R4 当前专项（2026-12-29）
-Codex 本轮仅构建正式场景，禁止从零制作独立模型（含程序化树木）；允许地形生成、现有模块组合、材质、PCG、LOD、碰撞。优先复用 FirstLight V4 与 CC0 源包，主动寻找免费可商用且允许 AI 处理的资源。缺件登记，不阻塞。旧植物自建模规范暂停。旧衣装道具废止，角色任务以最新批准多面图为准。共享 MASTER 版本322为现行入口，历史仅作证据。
+Codex 本轮仅构建正式场景，禁止从零制作独立模型（含程序化树木）；允许地形生成、现有模块组合、材质、PCG、LOD、碰撞。优先复用 FirstLight V4 与 CC0 源包，主动寻找免费可商用且允许 AI 处理的资源。缺件登记，不阻塞。旧植物自建模规范暂停。旧衣装道具废止，角色任务以最新批准多面图为准。共享 MASTER 为现行入口，历史仅作证据。
 
 ## 开源工具选型
 按需读取 docs/ASSET-INDEX.md 的 AMFT-OPEN-TOOLS V1.0；优先离线资产工具，不替换UE原生系统。
