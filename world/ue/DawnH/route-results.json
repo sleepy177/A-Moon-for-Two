@@ -1,0 +1,73 @@
+{
+  "native": false,
+  "performance_measured": false,
+  "ordered": {
+    "scope": "C++ rules and real FBX support geometry, scripted waypoints only. No UE movement, runtime collisions, inputs or duration proof.",
+    "scenarios": 12,
+    "complete": 12,
+    "samples": 40164,
+    "unique_fits": 14566,
+    "bad_samples_and_events": 0,
+    "smallest_pair_cm": 89.27779078922228,
+    "largest_10cm_step_cm": 10.923822988516728
+  },
+  "simultaneous": {
+    "completed": 80,
+    "frames": 48376,
+    "probes": 96912,
+    "supports": {
+      "Bridge": 5504,
+      "Repair": 2040,
+      "Meadow": 89368
+    },
+    "min_centres_cm": 97.0984497,
+    "max_step_cm": 4.536970635945786,
+    "yields": 216,
+    "unique_queries": 30899,
+    "errors": {},
+    "first": {},
+    "return_code": 0,
+    "scope": "C++ chapter rules with simultaneous position snapshots. FBX support, unchanged save encoding. No UE movement or runtime."
+  },
+  "road": {
+    "walk": {
+      "pad_edge_samples": 12,
+      "unique_pad_edge_contacts": [
+        [
+          11.961964100000001,
+          13.2104285,
+          0.065369,
+          0.3192194998264313
+        ]
+      ],
+      "samples": 11745,
+      "feet_minus_surface_cm": {
+        "min": -2.5399567321777283,
+        "p50": 0.21752864685060658,
+        "p95": 0.21784957305908043,
+        "max": 6.536899999999999
+      },
+      "absolute_over_5cm": 12
+    },
+    "pair": {
+      "pad_edge_samples": 0,
+      "unique_pad_edge_contacts": [],
+      "samples": 26823,
+      "feet_minus_surface_cm": {
+        "min": -2.233755987298691,
+        "p50": 0.21755655466300095,
+        "p95": 0.21787841974478805,
+        "max": 2.7026367187499996
+      },
+      "absolute_over_5cm": 0
+    }
+  },
+  "clearance": {
+    "negative": {
+      "shafts/ArtSource/BeaconShafts/SM_Beacon_WoodShafts_Query.fbx": 92,
+      "environment/Beacon": 92
+    },
+    "ordered": {},
+    "simultaneous": {}
+  }
+}

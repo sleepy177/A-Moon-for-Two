@@ -100,7 +100,7 @@ def paving():
             length = rng.uniform(.62,.88)*(1-trial*.045)
             width = rng.uniform(.40,.64)*(1-trial*.029)
             m = frame([*p,z],n,angle+rng.uniform(-.26,.26),
-                      np.array([length,width,.096])/np.ptp(raw,axis=0))
+                      np.array([length,width,.080])/np.ptp(raw,axis=0))
             m[:3,3]-=m[:3,:3]@((raw.max(0)+raw.min(0))/2)
             points = raw@m[:3,:3].T+m[:3,3]
             if sample(obstacle,points[:,:2]).min()<.06 or roots.query(p)[0]<length*.44:
@@ -113,7 +113,7 @@ def paving():
                 reason='spacing'
                 continue
             gap = points[:,2]-g.project(points[:,:2])[:,0]
-            lift = rng.uniform(.032,.044)-gap.max()
+            lift = rng.uniform(.018,.029)-gap.max()
             if not -.081<gap.min()+lift<-.02:
                 reason='rough'
                 continue

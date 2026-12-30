@@ -10,7 +10,7 @@ import dawn_ground_data as ground
 
 DEST='/Game/MoonPort/DawnH'
 LEVEL=DEST+'/Maps/L_FirstLight_DawnH'
-PLAN='d6a04b553ab3f2451c00141b703d8533939bfea4edd730a58e35f32d0ee9e5e4'
+PLAN='96ee70f6615616c57f54bc2c40a9d7ae6f67bab73357de79837d98e4585349f0'
 need=v4.require
 
 def digest(p):
@@ -66,7 +66,7 @@ def native(catalog,placements):
     def receipt(p):
         r=ground.read(p)
         return (r.get('art_map_sha256')==original and r.get('map')==v4.MAP and
-                r.get('native_art_import_and_reload') and r.get('guarded_creek') and r.get('dawn_light'))
+                r.get('native_art_import_and_reload') and r.get('guarded_creek',{}).get('enabled') is True and r.get('dawn_light',{}).get('enabled') is True)
     need(any(receipt(p) for p in (ROOT/'Saved/NativeDelivery').glob('art-*.json')),'Require verified F art map')
     need(not assets.does_directory_exist(DEST),'Fresh DawnH destination required')
     need(not u.EditorLoadingAndSavingUtils.get_dirty_map_packages(),'Save or discard pending map edits first')
@@ -75,8 +75,17 @@ def native(catalog,placements):
         a,=[x for x in actors.get_all_level_actors() if x.get_actor_label()==label]
         need(a.get_level().get_path_name().split('.')[0]==LEVEL,label)
         return a
-    def check_game():
-        walk_support_native.verify_native(ROOT,actors.get_all_level_actors())
+    def check_game(converted=False):
+        if not converted:
+            walk_support_native.verify_native(ROOT,actors.get_all_level_actors())
+        else:
+            import beacon_shafts
+            beacon_shafts.verify(u,ROOT,actors.get_all_level_actors())
+            need(not actor('Paving').get_actor_enable_collision(),'Legacy collision still active')
+            for label in ('Meadow','WalkablePad','Bridge'):
+                a=actor(label)
+                need(a.get_actor_enable_collision() and a.static_mesh_component.get_collision_enabled()
+                     in (u.CollisionEnabled.QUERY_AND_PHYSICS,u.CollisionEnabled.QUERY_ONLY),label+' support lost')
         need(actor('Meadow').static_mesh_component.get_editor_property('static_mesh').get_name()=='SM_G421_GuardedMeadow','Wrong grade')
         for name in ('Repair','Bridge','Skyway','Messenger','DewTower','Orrery','Sail','MoonGate'):
             actor(name)
@@ -222,11 +231,13 @@ def native(catalog,placements):
             ids=c.add_instances(ts,True,True,False)
             need(list(ids)==list(range(len(cell))),label)
             expected[label]=(key,poses)
-    # Hide old visuals only. Keep pawn, camera, tags and step-up support untouched.
+    # Original boxes give invisible steps up to ~9 cm above the new surface.
+    # Only in this copy, use the existing continuous Meadow, piers and pad colliders.
+    actor('Paving').set_actor_enable_collision(False)
     actor('Paving').static_mesh_component.set_visibility(False,False)
     need(assets.save_directory(DEST,only_if_is_dirty=True,recursive=True) and editor.save_current_level(),'Save H')
     need(editor.load_level(v4.MAP) and editor.load_level(LEVEL),'Reopen H')
-    check_game()
+    check_game(converted=True)
     need(not actor('Paving').static_mesh_component.is_visible() and digest(source)==original,'Paving or base')
     for name,tile in tiles.items():
         c=actor(name).static_mesh_component
