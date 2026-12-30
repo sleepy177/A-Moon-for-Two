@@ -158,3 +158,7 @@ Asset First：所有开发岗位及 Codex 在相关任务中主动检索、下�
 
 ## Combat/UI/VFX V2
 2026-12-28 V2 强制制作基线：AMFT-Combat-UI-VFX-Spec-v2.md https://drive.google.com/file/d/1l0WiI8BY77b4v3BvtjNvuXGm94AEzQAk/view 。完整定义8项技能、合击、颜色/形状/时序/范围/动作/音效/物理、生命100与动态血条216×10、体力环、HUD坐标、菜单、敌人、Boss、网络及验收。数值为可调初版，原剧本优先，第一章真实可玩优先。
+
+
+## 2026-12-30 文明档案记录仪（Civilization Archive Recorder）
+用户确认：大型固定交互叙事地标，非手持道具。原始 [FBX](https://drive.google.com/file/d/1ogTc93dpj8C0eQlXfgqLn90XyBHLXLmL/view) 保留；优先复用、重拓扑、组件拆分、烘焙及LOD，不重复建模。建议LOD0 10–20万、LOD1 4–8万、LOD2 1–2.5万、LOD3 2000–5000三角面，按尺寸及RX580实测调整；主要4K、次要2K。基座、主体、机械、晶体及记录结构按实际模型拆分，简化碰撞，地形自然衔接。双人激活、档案展示、机械联动及光效为建议交互，须按剧本验证。原始模型未获UE5.9导入及视觉验收；不解除其他道具制作冻结。
