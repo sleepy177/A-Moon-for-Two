@@ -36,11 +36,11 @@ void APetalMode::Tick(float Dt){
         Joined+=FVector::Dist2D(P,FVector(1500,-3800,459))<340;
         for(auto F:Flowers){
             const FVector D=F->OffsetFromBed(P);
-            if(D.Size2D()<155 && FMath::Abs(D.Z)<210)
+            if(D.Size2D()<=135 && FMath::Abs(D.Z)<=85)
                 Slots|=F->ActorHasTag(TEXT("StarWest"))?1u:2u;
         }
     }
-    for(auto F:Flowers)Seen+=F->GetActorScale3D().X<.55;
+    for(auto F:Flowers)Seen+=F->IsOnDisplay();
     auto Previous=Glades.Stage;
     Glades.Step(Dt,Slots,Joined==2,Seen==2,Home==2);
     if(Previous!=Glades.Stage)

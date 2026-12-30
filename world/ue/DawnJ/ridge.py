@@ -28,7 +28,7 @@ def reshape(v):
  x,y=v[:,:2].T
  margin=np.maximum(abs(x)-64,abs(y-32)-80)
  protected=guard.query(v[:,:2])[0]
- weight=ease((margin+14)/13)*ease((26-margin)/20)*ease((protected-2)/6)*ease((abs(x)-9)/11)
+ weight=ease((margin+14)/13)*ease((26-margin)/20)*ease((protected-2)/6)*np.maximum(ease((abs(x)-9)/11),ease((-42-y)/4.7)+ease((y-90)/16))
  # Shift the crest out of alignment with the original rectangular cut.
  ex=x+5.4*np.sin(.082*y+.03*x)+2.8*np.cos(.169*y-.07*x)
  ey=y+4.9*np.cos(.073*x+.044*y)-2.6*np.sin(.136*x)
@@ -40,6 +40,21 @@ def reshape(v):
  q[:,2]+=shoulder*(4.6+3.7*np.sin(.066*y+.047*x)+2.7*np.cos(.124*x-.053*y))
  return q
 q=reshape(v);r=reshape(u);q[s]=r[idx]
+# Across the south cap, reconstruct a common tangent from two parallel contours.
+# All edits are outside the FL13 river and reserved shoulders.
+uin=field(r,f);uout=field(q,t)
+def south(w):
+ x,y=w[:,:2].T
+ d=y+48
+ take=(abs(x)<57)&(abs(d)<4.5)
+ xx=x[take];dy=d[take]
+ za=uin(xx,np.full_like(xx,-43.5));zb=uout(xx,np.full_like(xx,-52.5))
+ along=zb+(za-zb)*(dy+4.5)/9
+ blend=ease((4.5-abs(dy))/3.25)*ease((57-abs(xx))/9)
+ blend*=ease((guard.query(w[take,:2])[0]-1.5)/2)
+ return take,blend*(along-w[take,2])
+em,ed=south(q);im,idelta=south(r)
+q[em,2]+=ed;r[im,2]+=idelta;q[s]=r[idx]
 def normals(v,t):
  x,y,z=v[t].transpose(1,0,2)
  cross=np.cross(y-x,z-x);cross[cross[:,2]<0]*=-1
@@ -58,7 +73,7 @@ T=cKDTree(q[s,:2]);D,K=T.query(q[ring,:2],k=2)
 M=unit(normals(r,f))[idx[K]]
 height=q[s[K],2]-np.sum((q[ring,None,:2]-q[s[K],:2])*M[:,:,:2],2)/np.maximum(M[:,:,2],.35)
 fit=np.average(height,axis=1,weights=1/(D+.01)**3)
-q[ring,2]+=np.clip(fit-q[ring,2],-.15,.15)*.8*(abs(q[ring,0])>9)
+q[ring,2]+=np.clip(fit-q[ring,2],-.15,.15)*.8
 # Minimize the normal jump by matching the area-weighted incident fan at each boundary point.
 from scipy.sparse import coo_matrix
 from scipy.sparse.linalg import lsqr
@@ -70,12 +85,19 @@ coeff=coeff[:,:,[1,0]]*[-1,1]
 C=coo_matrix((coeff.ravel(),((rows[:,None,None]*2+np.arange(2)+np.zeros((1,3,1),int)).ravel(),np.repeat(A.ravel(),2))),shape=(2*len(s),len(q))).tocsr()
 fan=normals(q,t)[s];desired=N[:,:2]*fan[:,2,None]/np.maximum(N[:,2,None],.3)
 assert np.max(abs(C@q[:,2]-fan[:,:2].ravel()))<.001
-change=lsqr(C[:,ring],(desired-fan[:,:2]).ravel(),damp=.16)[0]
-q[ring,2]+=np.clip(change,-.12,.12)
+# Do not let a least-squares fit drive adjacent 4cm sliver vertices apart.
+from scipy.sparse import vstack
+pairs=np.array(sorted(cKDTree(q[ring,:2]).query_pairs(.25)))
+regularizer=coo_matrix((np.tile([1.,-1.],len(pairs)),(np.repeat(np.arange(len(pairs)),2),pairs.ravel())),shape=(len(pairs),len(ring))).tocsr()
+err=(desired-fan[:,:2]).ravel()
+offset=regularizer@q[ring,2]
+change=lsqr(vstack([C[:,ring],regularizer*.24]),np.r_[err,-offset*.24],damp=.06)[0]
+q[ring,2]+=np.clip(change,-.24,.24)
 _,_,old=stats(v,u);n,m,new=stats(q,r)
 print('angle',np.percentile(old,[50,90,99,100]),np.percentile(new,[50,90,99,100]))
 print('changed',sum(q[:,2]!=v[:,2]),sum(r[:,2]!=u[:,2]))
-assert np.all(r[np.abs(u[:,0])<9]==u[np.abs(u[:,0])<9])
+inside=(abs(u[:,0])<9)&(u[:,1]>=-42)&(u[:,1]<=90)
+assert np.array_equal(r[inside],u[inside])
 np.savez_compressed(o/'Outside.npz',v=q,t=t,n=n,c=d['c'])
 np.savez_compressed(o/'Inside.npz',v=r,t=f,n=m,c=g['linear_vertex_rgba'][:,:3])
 np.savetxt(o/'edges.csv',np.c_[q[s],old,new],delimiter=',',header='east,north,z,I_deg,J_deg',fmt='%.6f')

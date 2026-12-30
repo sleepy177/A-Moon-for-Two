@@ -31,3 +31,12 @@ for name,k in [('I',old),('J',new)]:report[name+'_slope_deg_curvature_rad_m_p50_
 np.savetxt(out/'Profiles.csv',np.c_[xy,old,new],delimiter=',',header='east,north,I_slope_deg,I_curve_rad_m,J_slope_deg,J_curve_rad_m',fmt='%.6f')
 print(report)
 (out/'seam.json').write_text(json.dumps(report,indent=2))
+# Diagnostic thresholds, not cutoffs for certification.
+edges=np.loadtxt(o/'edges.csv',delimiter=',')
+angles={tuple(np.rint(v[:2])):v[-1] for v in edges}
+with open(out/'Review.csv','w') as f:
+ print('east_m,north_m,I_slope_deg,J_slope_deg,J_curve_rad_m,J_fan_deg',file=f)
+ for loc,before,after in zip(xy,old,new):
+    angle=angles[tuple(loc)]
+    if after[0]>20 or after[1]>.35 or angle>5:
+        print(*loc,before[0],*after,angle,file=f,sep=',')

@@ -38,3 +38,8 @@ if not any(m['Name']=='DawnWaves' for m in d['Modules']):
 build=p/'Source/MoonGarden/MoonGarden.Build.cs'
 if '"DawnWaves"' not in build.read_text():
  build.write_text(build.read_text().replace('PrivateDependencyModuleNames.Add("SlateCore");','PrivateDependencyModuleNames.AddRange(new[]{"SlateCore","DawnWaves","RHI","RenderCore"});'))
+star=p/'Source/MoonGarden/GardenStar.h'
+code=star.read_text()
+if 'IsOnDisplay()' not in code:
+    assert '    AGardenStar();' in code
+    star.write_text(code.replace('    AGardenStar();','    AGardenStar();\n    bool IsOnDisplay() const { return OnDisplay; }'))

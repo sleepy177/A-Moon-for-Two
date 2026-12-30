@@ -8,7 +8,9 @@ assert np.array_equal(tri,g['triangles'])
 changed=(r['v'][:,2]!=g['vertices_m'][:,2])[tri].any(1)
 shore=np.loadtxt(p/'ArtSource/RillFL13/Rill_FL13_NativePhysShoreline_m.csv',delimiter=',',skiprows=1)
 assert abs(shore[:,1:]).max()<8
-dirty=(abs(r['v'][tri][:,:,0]).min(1)<=8)&changed
+xyz=r["v"][tri]
+dirty=(abs(xyz[:,:,0]).min(1)<=8)&(xyz[:,:,1].max(1)>=-41)&(xyz[:,:,1].min(1)<=83)&changed
+assert shore[:,0].min()>-41 and shore[:,0].max()<83
 assert not dirty.any()
 D=np.load(d/'Hydraulics.npz')
 w,b=np.load(p/'I_Rays.npy').transpose(2,0,1)
