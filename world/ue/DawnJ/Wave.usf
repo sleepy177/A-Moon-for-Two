@@ -1,0 +1,42 @@
+#ifndef STANDALONE
+#include "/Engine/Public/Platform.ush"
+#endif
+Texture2D<float4> Prev;
+RWTexture2D<float4> Next;
+StructuredBuffer<uint> Depth;
+float4 A,B,Boat,Heading;
+float4 Zones;
+float wet(int2 p){
+ if(any(p<0)||any(p>=int2(128,1024)))return 0;
+ uint i=p.y*128+p.x;
+ return float((Depth[i>>2]>>((i&3)*8))&255)*(.012);
+}
+float force(float2 m,float4 s){
+ float2 r=m-s.xy;
+ return s.z*exp(-dot(r,r)*9);
+}
+float flux(int2 p,float h,float d){
+ float k=min(d,wet(p));
+ return k>0?k*(Prev.Load(int3(p,0)).r-h):0;
+}
+[numthreads(8,8,1)]
+void MainCS(uint3 id:SV_DispatchThreadID){
+ int2 p=id.xy;
+ float d=wet(p);
+ float3 span=abs(float(p.y)-Zones.xyz);
+ float fade=saturate((104-min(min(span.x,span.y),span.z))*.10);
+ if(d==0||fade==0){Next[p]=0;return;}
+ float2 m=(float2(p)+.5)*.125-float2(8,82);
+ float2 last=Prev.Load(int3(p,0)).rg;
+ float h=last.x;
+ float lap=flux(p+int2(1,0),h,d)+flux(p-int2(1,0),h,d)+flux(p+int2(0,1),h,d)+flux(p-int2(0,1),h,d);
+ float2 delta=m-Boat.xy;
+ float along=dot(delta,Heading.xy);
+ float side=dot(delta,float2(-Heading.y,Heading.x));
+ float bow=exp(-5*(along-.85)*(along-.85)-7*side*side);
+ float wake=exp(-12*pow(abs(abs(side)+.38*along),2))*saturate(-along)*saturate(1+along*.24);
+ float drive=force(m,A)+force(m,B)+Boat.z*(bow-.52*wake);
+ // Conservative variable-depth shallow wave operator, CFL^2 <= .238 per axis.
+ float v=(last.y+lap*(9.81/90/.125/.125)+drive*.067-h*.06)*.984;
+ Next[p]=float4(clamp(h+v/90,-.17,.17),v,0,0)*fade;
+}

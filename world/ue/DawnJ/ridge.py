@@ -68,7 +68,7 @@ C=coo_matrix((coeff.ravel(),((rows[:,None,None]*2+np.arange(2)+np.zeros((1,3,1),
 fan=normals(q,t)[s];desired=N[:,:2]*fan[:,2,None]/np.maximum(N[:,2,None],.3)
 assert np.max(abs(C@q[:,2]-fan[:,:2].ravel()))<.001
 change=lsqr(C[:,ring],(desired-fan[:,:2]).ravel(),damp=.16)[0]
-q[ring,2]+=np.clip(change,-.12,.12)*(abs(q[ring,0])>9)
+q[ring,2]+=np.clip(change,-.12,.12)
 _,_,old=stats(v,u);n,m,new=stats(q,r)
 print('angle',np.percentile(old,[50,90,99,100]),np.percentile(new,[50,90,99,100]))
 print('changed',sum(q[:,2]!=v[:,2]),sum(r[:,2]!=u[:,2]))
