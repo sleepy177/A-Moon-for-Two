@@ -54,6 +54,16 @@ for _ in range(5):
  q[:,2]+=.36*weight*(w@q[:,2]-q[:,2])
  rgb+=.58*weight[:,None]*(w@rgb-rgb)
 # COLLAR
+# Break the extruded rectangular profile on the non-playable outer flanks.
+# Anchor the core seam, adjacent map perimeter and pond. Do not move inner routes.
+X,Y=q[:,:2].T
+margin=np.maximum(abs(X)-64,abs(Y-32)-80)
+def ease(a):
+ a=np.clip(a,0,1);return a*a*(3-2*a)
+blend=ease(margin/11)*ease((46-margin)/20)*ease((Y+103)/16)
+blend[boundary.ravel()]=0
+ridge=2.6*np.sin(.095*X+.053*Y)+1.7*np.cos(.141*Y-.059*X)+.65*np.sin(.26*X-.17*Y)
+q[:,2]+=ridge*blend
 original=v[keys];before=c[keys];oldtri=tri
 # Split triangles straddling the retained core once. Each crossing edge owns one
 # new sample. Extend the measured core tangent into the first 6% of the span.

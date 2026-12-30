@@ -21,7 +21,11 @@ save('Hydro',np.dstack([flow*.5+.5,depth/8,shore/6]))
 mu=np.linspace(0,1,1024);n=1.333;ct=np.sqrt(1-(1-mu*mu)/n**2)
 rs=((mu-n*ct)/(mu+n*ct))**2;rp=((n*mu-ct)/(n*mu+ct))**2
 F=(rs+rp)/2
-save('Interface',np.tile(np.stack([F,rs,rp],1)[None],(4,1,1)))
+fixed=np.rint(F*65535).astype('uint16')
+save('Interface',np.tile(np.stack([(fixed>>8)/255,(fixed&255)/255,rp],1)[None],(4,1,1)))
+stored=np.asarray(Image.open(o/'Interface.png'))[0].astype(float)
+lut_error=float(np.max(abs((stored[:,0]*256+stored[:,1])/65535-F)))
+assert lut_error<.000008
 # Periodic 4 m wave patch. Forward refracted rays, bilinear flux splat.
 N=512;Y,X=np.mgrid[:N,:N];z=np.zeros_like(X,float)
 rng=np.random.default_rng(298)
@@ -46,5 +50,5 @@ for d in [.25,.85,2.4]:
 save('Focus',np.stack(layers,2))
 np.savez_compressed(o/'Hydraulics.npz',depth=depth,shore=shore,flow=flow*wet[:,:,None],fresnel=F,s=rs,p=rp)
 assert np.all(np.diff(F)<=0) and np.allclose(np.linalg.norm(flow,axis=2),1)
-report=dict(wet=int(wet.sum()),max_depth_m=depth.max(),max_shore_m=shore.max(),F0=F[-1],grazing=F[0],uphill_rows=int(np.sum(np.diff(np.nanmedian(w[wet.any(axis=1)],axis=1))>0.01)),textures={k.name:hashlib.sha256(k.read_bytes()).hexdigest() for k in o.glob('*.png')})
+report=dict(lut_error=lut_error,wet=int(wet.sum()),max_depth_m=depth.max(),max_shore_m=shore.max(),F0=F[-1],grazing=F[0],uphill_rows=int(np.sum(np.diff(np.nanmedian(w[wet.any(axis=1)],axis=1))>0.01)),textures={k.name:hashlib.sha256(k.read_bytes()).hexdigest() for k in o.glob('*.png')})
 print(report);(o/'water.json').write_text(json.dumps(report,indent=2))
