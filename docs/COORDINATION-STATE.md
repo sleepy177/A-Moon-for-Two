@@ -1,3 +1,9 @@
+## 2026-12-30 执行覆盖
+
+现行入口：[共享总控](https://chatgpt.com/space/page_fb1132ce75448191a96cce507fcaf1fa) 与 [AMFT-MASTER](https://drive.google.com/open?id=1ehKsB7GM2lQmtCTqg0V_o_bEbIcgAlEg)。下方旧岗位、任务表及交接记录仅为历史证据，不是执行指令。Codex 为唯一正式 UE5.9 工程主力，Zoou 并行场景与合规资产，Instant 仅协调。暂停人物、服装、道具、肤色、骨骼制作；优先第一章正式场景，复用合规资产。环境参考仅采用 [ACTIVE R2](https://drive.google.com/file/d/1r1-UNe8hJJx3dm-lgTIWKLxonKcHtH1W/view)。启动仅阅读 AGENTS.md、共享总控及任务相关细则，不重复读取历史全文。未经原生验证不得宣称通过。
+
+---
+
 ## 现行开发架构
 Codex GPT-6.3 Astra Persistent 为唯一主力工程开发窗口；Zoou（Dot）动态调度子代理并行其他任务；Instant 仅负责文档、协调及证据审查。旧五窗口固定分工及固定额度比例废止。保留历史交付证据，不作为当前分配。
 
