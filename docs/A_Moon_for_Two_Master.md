@@ -1,5 +1,10 @@
 # A Moon for Two · 剧本与玩法历史镜像
 
+## 2026-12-30 阅读与执行边界
+
+本文件仅为剧本与玩法历史镜像，按章节读取，不是日常任务入口。现行指令以 [共享总控](https://chatgpt.com/space/page_fb1132ce75448191a96cce507fcaf1fa)、[Drive MASTER](https://drive.google.com/open?id=1ehKsB7GM2lQmtCTqg0V_o_bEbIcgAlEg) 和本分支 AGENTS.md 为准。人物、服装、道具、肤色、骨骼制作暂停；下文旧外观及建模要求仅保留历史。环境参考仅采用 [ACTIVE R2](https://drive.google.com/file/d/1r1-UNe8hJJx3dm-lgTIWKLxonKcHtH1W/view)，赤海为地名，水体自然蓝绿，中央露出可走海床。旧红色水体描述不作为美术指令。历史剧情原文不改写。
+
+
 2026-12-29：现行执行入口为本分支 AGENTS.md 与 [共享 MASTER](https://chatgpt.com/space/page_fb1132ce75448191a96cce507fcaf1fa)。旧五窗口分工、固定额度和第117版任务队列不再执行。原始剧本保留；世界地理按 AMFT-WORLD-LOOP，战斗/UI 按 MASTER 的 V2，角色外观按最新批准参考。历史交付证据见 Git 历史与协调状态文档。
 
 ## 原始资料正文
