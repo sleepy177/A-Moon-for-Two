@@ -1,3 +1,6 @@
+# ACTIVE R2 环境参考优先级（2026-12-30）
+现行环境参考：[ACTIVE R2](https://drive.google.com/file/d/1r1-UNe8hJJx3dm-lgTIWKLxonKcHtH1W/view)。下文旧场景图片索引仅作历史证据；旧赤海门不得用于制作。其他资产索引仍按实际许可及验收状态使用。
+
 ## AMFT-OPEN-TOOLS V1.0（2026-12-29）
 优先评估离线工具：FastNoise2 https://github.com/Auburn/FastNoise2 （确定性高度图、生态遮罩、云海密度；先用UE原生PCG，确有收益才引入）；Material Maker https://github.com/RodZill4/material-maker （生成岩石、植被、织物等PBR贴图，导出后导入UE）；meshoptimizer https://github.com/zeux/meshoptimizer （离线网格/LOD/glTF优化，保护蒙皮、Morph、UV、材质及碰撞）。原生PCG https://dev.epicgames.com/documentation/en-us/unreal-engine/procedural-content-generation-overview-for-unreal-engine ；Niagara https://dev.epicgames.com/documentation/en-us/unreal-engine/overview-of-niagara-effects-for-unreal-engine 。Effekseer https://github.com/effekseer/Effekseer 仅特效参考，Recast https://github.com/recastnavigation/recastnavigation 仅原生导航参考；Jolt、Terrain3D、Voxel Tools、ozz-animation、The Forge 不作为新增运行时依赖。保留Chaos、Landscape、原生导航、动画、RHI。先审计现有资产与工具，锁定版本/许可证及第三方资产条款，免费且兼容才复用；在隔离副本验证导入、视觉、联机与RX580性能，不覆盖原件、不强制Nanite、不新增付费依赖，不宣称未实测收益。Codex负责整合，Zoou可并行离线资产。
 
@@ -111,7 +114,7 @@ These assets are verified in Google Drive, not Git repository blobs. Codex Cloud
 - [Bonus_SkyWhale.jpg](https://drive.google.com/file/d/1iQ90ZJ3Pd8ayRTihixzy6UKU-9uq04WV/view?usp=drivesdk)
 - [Ch01_DawnGarden_BridgeMoon.jpg](https://drive.google.com/file/d/1vDixa4MIqWdhazhTqlKsloUcoVKc42dM/view?usp=drivesdk)
 - [Ch01_DawnGarden_Overview.jpg](https://drive.google.com/file/d/1Vp01VD5dKQFVdfWKB_Sn6Pm9SooBsIE0/view?usp=drivesdk)
-- [Ch02_CrimsonSeaGate.jpg](https://drive.google.com/file/d/1ibrAnwrtAhb8X_rxXMyAT9B2LKol5_M7/view?usp=drivesdk)
+- 已废止：Ch02_CrimsonSeaGate.jpg；使用 ACTIVE R2。
 - [Ch02_WhiteCliffsLighthouse.jpg](https://drive.google.com/file/d/10BpupBjIsmmhqWkz9l4urG137IX45JxR/view?usp=drivesdk)
 - [Ch03_SilentIsland.jpg](https://drive.google.com/file/d/1gom7bka2VhnuUUb_PAg_lS5LQfptGEaw/view?usp=drivesdk)
 - [Ch04_AmazonFloodedForest.jpg](https://drive.google.com/file/d/1o-lKze6KAg8JN3SN7gZ-WBcl_SZvig4i/view?usp=drivesdk)
