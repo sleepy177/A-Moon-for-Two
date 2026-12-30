@@ -1,6 +1,6 @@
 <!-- Current entry: https://drive.google.com/file/d/1ehKsB7GM2lQmtCTqg0V_o_bEbIcgAlEg/view ; read before task-specific documents. -->
 # R4 当前专项（2026-12-29）
-Codex 本轮仅构建正式场景，禁止从零制作独立模型（含程序化树木）；允许地形生成、现有模块组合、材质、PCG、LOD、碰撞。优先复用 FirstLight V4 与 CC0 源包，主动寻找免费可商用且允许 AI 处理的资源。缺件登记，不阻塞。旧植物自建模规范暂停。旧衣装道具废止，角色任务以最新批准多面图为准。共享 MASTER 为现行入口，历史仅作证据。
+Codex 本轮仅构建正式场景，禁止从零制作独立模型（含程序化树木）；允许地形生成、现有模块组合、材质、PCG、LOD、碰撞。优先复用 FirstLight V4 与 CC0 源包，主动寻找免费可商用且允许 AI 处理的资源。缺件登记，不阻塞。旧植物自建模规范暂停。旧衣装道具废止。2026-12-30 最新指令：暂停全部人物、衣装、道具、肤色及绑定制作，保留原资产与待修要求；恢复须用户明确授权。共享 MASTER 为现行入口，历史仅作证据。
 
 ## 开源工具选型
 按需读取 docs/ASSET-INDEX.md 的 AMFT-OPEN-TOOLS V1.0；优先离线资产工具，不替换UE原生系统。
@@ -36,7 +36,7 @@ Current Blender pipeline work branch: `work/blender-pipeline`. Environment work 
 - Project binary assets are staged in the private Google Drive folder: https://drive.google.com/drive/folders/1HgLv5FQXkgB30CoTkeEo6lYzlC1O84wC. Use the Google Drive connector only if it is available and authorized in the current Codex environment. A folder URL does not grant access. Never change sharing to public; if the connector is unavailable, report the access blocker and continue only with verified repository assets.
 
 
-Environment references: read the current chapter-specific index in `docs/ASSET-INDEX.md` before environment work; load only relevant originals. First chapter DawnGarden references take priority. Images are art references, not finished game assets. Codex Drive access remains independently unverified.
+Environment references: ACTIVE R2 https://drive.google.com/file/d/1r1-UNe8hJJx3dm-lgTIWKLxonKcHtH1W/view supersedes old chapter images, especially the rejected Crimson Sea gate. Read the current chapter-specific index in `docs/ASSET-INDEX.md` only for non-conflicting asset evidence; load only relevant originals. First chapter DawnGarden references take priority. Images are art references, not finished game assets. Codex Drive access remains independently unverified.
 
 
 ## Art direction precedence — 2026-12-28
