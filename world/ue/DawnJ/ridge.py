@@ -35,6 +35,9 @@ def reshape(v):
  target=map_coordinates(smooth,[(ey+104)*2,(ex+118)*2],order=3,mode='nearest')
  target+=2.1*np.sin(.13*x+.086*y)+1.6*np.cos(.093*y-.14*x)+.62*np.sin(.29*x+.2*y)
  q=v.copy();q[:,2]+=weight*(target-v[:,2])
+ # Extend spurs beyond the old cut. Decay fully before the coarse mesh.
+ shoulder=ease((margin-2)/11)*ease((30-margin)/14)*ease((protected-2)/6)*ease((abs(x)-9)/18)
+ q[:,2]+=shoulder*(4.6+3.7*np.sin(.066*y+.047*x)+2.7*np.cos(.124*x-.053*y))
  return q
 q=reshape(v);r=reshape(u);q[s]=r[idx]
 def normals(v,t):

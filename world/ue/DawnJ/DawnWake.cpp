@@ -71,10 +71,9 @@ void ADawnWake::Tick(float Dt)
         Centers[Index]=(P.Y+8200)/12.5;
         if(!Pawn)Input.Heading=FVector4f(V.GetSafeNormal2D().X,V.GetSafeNormal2D().Y,0,0);
     }
-    InWater=MoveTemp(Wet);
     Input.Reset=Life<=0;
     if(Seat || Input.Boat.Z>0)Life=3.5f;
-    if(Life<=0)return;
+    if(Life<=0){InWater.Reset();return;}
     if(!Front){
         auto Make=[this](){
             auto* T=NewObject<UTextureRenderTarget2D>(this);
@@ -87,11 +86,12 @@ void ADawnWake::Tick(float Dt)
     Acc=FMath::Min(.066667f,Acc+Dt);
     Input.Steps=FMath::FloorToInt(Acc*90);
     if(!Input.Steps){if(Input.Reset)Life=0;return;}
+    InWater=MoveTemp(Wet);
     Acc-=Input.Steps/90.f;Input.Zones=Centers;
     StepDawn(Front->GameThread_GetRenderTargetResource(),
              Back->GameThread_GetRenderTargetResource(),Input);
     if(Input.Steps&1)Swap(Front,Back);
-    Life-=Dt;
+    Life-=Input.Steps/90.f;
     for(auto* M:{Water.Get(),Bed.Get()}){
         M->SetTextureParameterValue(TEXT("LocalWave"),Front);
         M->SetScalarParameterValue(TEXT("ActiveWave"),FMath::Clamp(Life*3.f,0.f,1.f));

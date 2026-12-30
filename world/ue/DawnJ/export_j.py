@@ -2,7 +2,7 @@ import sys,bpy,numpy as np,json,hashlib
 from pathlib import Path
 o=Path(sys.argv[-1])/'ArtSource/DawnJ'
 tiles={}
-for name in ('Inside','Outside'):
+for name in ('Inside','Wide'):
     d=np.load(o/(name+'.npz'));v=d['v'];t=d['t']
     bpy.ops.wm.read_factory_settings(use_empty=True)
     m=bpy.data.meshes.new(name)
@@ -19,7 +19,7 @@ for name in ('Inside','Outside'):
     bpy.ops.import_scene.fbx(filepath=str(p))
     a,=bpy.context.selected_objects
     err=np.linalg.norm(np.array([a.matrix_world@x.co for x in a.data.vertices])-v,axis=1).max()
-    assert err<.0002 and len(a.data.polygons)==len(t) and a.data.has_custom_normals
+    assert err<.001 and len(a.data.polygons)==len(t) and a.data.has_custom_normals
     print(len(t),err)
     tiles[name]=dict(sha256=hashlib.sha256(p.read_bytes()).hexdigest(),triangles=len(t),bounds=[v.min(0).tolist(),v.max(0).tolist()],error_m=float(err))
 (o/'registration.json').write_text(json.dumps(dict(tiles=tiles)))

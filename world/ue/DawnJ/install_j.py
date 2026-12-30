@@ -17,10 +17,17 @@ s=s.replace('        c=actor(name).static_mesh_component',"""        if name=='I
             continue
         c=actor(name).static_mesh_component""")
 s=s.replace("    actor('DawnWake')","    actor('DawnWake')\n    need(actor('SailVisibleSolid').actor_has_tag(u.Name('DawnBoat')),'FL14 missing wake binding')")
+s=s.replace("    import optics_j",'''    def settings():
+        world=u.get_editor_subsystem(u.UnrealEditorSubsystem).get_editor_world()
+        return u.GameplayStatics.get_actor_of_class(world,u.WorldSettings)
+    mode=u.load_class(None,'/Script/MoonGarden.PetalMode')
+    need(mode and settings(),'PetalMode unavailable')
+    settings().set_editor_property('default_game_mode',mode)
+    import optics_j''').replace("    actor('DawnWake')","    actor('DawnWake')\n    need(settings().get_editor_property('default_game_mode')==mode,'Mode persistence')")
 (p/'dawn_j.py').write_text(s)
 (p/'Review-J.ps1').write_text((p/'Review-I.ps1').read_text().replace('DawnI','DawnJ').replace('Dawn I','Dawn J').replace('dawn_i','dawn_j').replace('dawn-i','dawn-j'))
 for f in ['optics_j.py','bed.py']:shutil.copy(src/f,p)
-for folder,files in [('Source/MoonGarden',['DawnWake.h','DawnWake.cpp']),('Source/DawnWaves',['DawnWaves.h','DawnWaves.cpp','DawnWaves.Build.cs']),('Shaders',['Wave.usf'])]:
+for folder,files in [('Source/MoonGarden',['DawnWake.h','DawnWake.cpp','PetalMode.h','PetalMode.cpp','PetalPair.h']),('Source/DawnWaves',['DawnWaves.h','DawnWaves.cpp','DawnWaves.Build.cs']),('Shaders',['Wave.usf'])]:
  (p/folder).mkdir(exist_ok=True)
  for f in files:shutil.copy(src/f,p/folder)
 project=p/'MoonGarden.uproject'

@@ -1,4 +1,5 @@
 #include "DawnWaves.h"
+#include "Engine/TextureRenderTarget2D.h"
 #include "TextureResource.h"
 #include "GlobalShader.h"
 #include "RenderGraphUtils.h"

@@ -5,7 +5,7 @@ p=Path(sys.argv[-1]);sys.path.insert(0,str(p/'Tests'))
 from DawnSceneGeometry import fbx
 bpy.ops.wm.read_factory_settings(use_empty=True)
 o=p/'ArtSource/DawnJ'
-v,t=fbx(o/'Outside.fbx')
+v,t=fbx(o/'Wide.fbx')
 tree=BVHTree.FromPolygons(v,t,all_triangles=True)
 roots=np.vstack([np.array(m)[:,:3,3] for m in json.loads((o/'fringe.json').read_bytes()).values()])
 depth=[tree.ray_cast((x,y,z+1),(0,0,-1),2)[0].z-z for x,y,z in roots]

@@ -40,7 +40,8 @@ def install(u,root,actors,mat,load,edit,river,node,link,xy,data,focus,tex,time):
 ROUGH="""
 float2 uv=(PositionCm.xy+float2(800,8200))/float2(1600,12800);
 float wetness=Texture2DSample(DampMap,DampMapSampler,saturate(uv)).r;
-return lerp(.88,.32,wetness);
+float2 edge=min(uv,1-uv)*float2(128,1024);
+return lerp(.87,.32,wetness*saturate(min(edge.x,edge.y)));
 """
 BED="""
 float2 xy=PositionCm.xy;
@@ -48,10 +49,13 @@ float2 uv=saturate((xy+float2(800,8200))/float2(1600,12800));
 float4 h=Texture2DSample(Atlas,AtlasSampler,uv);
 float wetness=Texture2DSample(DampMap,DampMapSampler,uv).r;
 float3 moss=Texture2DSample(GroundTex,GroundTexSampler,xy*float2(1,-1)/210).rgb;
-float3 soil=Albedo*lerp(float3(1,1,1),moss,.13*Alpha)*lerp(1,.67,wetness);
-float d=h.b*8;
+float2 edge=min(uv,1-uv)*float2(128,1024);
+float mask=saturate(min(edge.x,edge.y));
+float rim=smoothstep(0,550,min(6400-abs(xy.x),8000-abs(xy.y+3200)));
+float3 soil=Albedo*lerp(float3(1,1,1),moss,.13*Alpha*rim)*lerp(1,.67,wetness*mask);
+float d=h.b*8*mask;
 float nearWeight=1-smoothstep(1750,3200,length(PositionCm-ViewCm));
-[branch] if(d<.005||nearWeight<=0)return soil;
+[branch] if(d<.005||nearWeight<=0)return soil*exp(-d*float3(.24,.09,.04));
 float2 stepUV=float2(1.0/128,1.0/1024);
 float l=Texture2DSampleLevel(LocalTex,LocalTexSampler,uv-stepUV.xy*float2(1,0),0).r;
 float r=Texture2DSampleLevel(LocalTex,LocalTexSampler,uv+stepUV.xy*float2(1,0),0).r;
