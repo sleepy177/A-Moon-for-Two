@@ -19,6 +19,7 @@ for script in river_fbx export_k rays shoreline gate;do "${BL[@]}" "$B/$script.p
 python "$B/hydro_k.py" .
 python "$B/verify_water.py" .
 python "$B/growth.py" "$D/cache"
+python "$B/stage_pair.py"
 python "$B/runtime.py"
 python "$B/install.py"
 python dawn_k.py --offline

@@ -26,14 +26,17 @@ void APetalMode::Tick(float Dt){
     for(auto F:Flowers)if(!F.IsValid())return;
     RunTime+=Dt;
     int Joined=0,Home=0,Seen=0;
-    unsigned Slots=0;
+    unsigned Beds[2]={};
+    int WalkerIndex=0;
     InGarden=false;
     for(auto W:Walkers){
+        unsigned& Slots=Beds[WalkerIndex++];
         const FVector P=W->GetActorLocation();
         Home+=P.Y>500;
         InGarden|=P.Y<-1450 && P.Y>-4100;
         if(!W->GetCharacterMovement()->IsMovingOnGround()||W->IsAwaitingRescue())continue;
-        Joined+=FVector::Dist2D(P,FVector(1500,-3800,459))<340;
+        const double FootZ=P.Z-W->GetCapsuleComponent()->GetScaledCapsuleHalfHeight();
+        Joined+=DawnJ::Pair::AtTower(P.X,P.Y,FootZ);
         for(auto F:Flowers){
             const FVector D=F->OffsetFromBed(P);
             if(D.Size2D()<=135 && FMath::Abs(D.Z)<=85)
@@ -42,7 +45,7 @@ void APetalMode::Tick(float Dt){
     }
     for(auto F:Flowers)Seen+=F->IsOnDisplay();
     auto Previous=Glades.Stage;
-    Glades.Step(Dt,Slots,Joined==2,Seen==2,Home==2);
+    Glades.Step(Dt,DawnJ::Pair::Beds(Beds[0],Beds[1]),Joined==2,Seen==2,Home==2);
     if(Previous!=Glades.Stage)
         UE_LOG(LogTemp,Display,TEXT("DawnJ: flower phase %d, elapsed %.1fs"),int32(Glades.Stage),RunTime);
     using Phase=DawnJ::Pair::Phase;
