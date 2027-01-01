@@ -230,7 +230,8 @@ def native(catalog,placements):
     api=u.SubobjectDataBlueprintFunctionLibrary
     def obj(h):
         return api.get_associated_object(api.get_data(h))
-    stone=garden.stone(u,tools,DEST)
+    wet_map=garden.wet_map(u,ROOT,load)
+    stone=garden.stone(u,tools,DEST,wet_map)
     garden.sky(u,actors.get_all_level_actors())
     expected={}
     for key,rows in placements.items():
@@ -274,7 +275,7 @@ def native(catalog,placements):
     garden.stream(u,ROOT,actors,load)
     garden.ground_pines(u,actor)
     import optics_k
-    water=optics_k.install(u,ROOT,DEST,actors,load)
+    water=optics_k.install(u,ROOT,DEST,actors,load,wet_map)
     # Original boxes give invisible steps up to ~9 cm above the new surface.
     # Only in this copy, use the existing continuous Meadow, piers and pad colliders.
     actor('Paving').set_actor_enable_collision(False)

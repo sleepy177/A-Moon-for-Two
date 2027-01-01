@@ -77,12 +77,20 @@ def wind(c,rows,height):
     require(len(c.get_editor_property('per_instance_sm_custom_data'))==5*len(rows),'Missing wind rows')
 
 STONE="""
-float wet=saturate(1-abs(Pos.x)*.002);
+float wet=Bank;
 float3 ash=lerp(float3(.31,.30,.255),float3(.49,.45,.36),Seed);
 float3 lichen=lerp(ash,float3(.105,.154,.065),smoothstep(.24,.49,Ground.g)*.72);
 return lichen*(.73+.84*Ground.rgb)*(1-.51*wet);
 """
-def stone(u,tools,dest):
+def wet_map(u,root,load):
+    wet=load(root/'ArtSource/DawnK/Wet.png',u.Texture2D)
+    wet.set_editor_property('srgb',False)
+    wet.set_editor_property('compression_settings',u.TextureCompressionSettings.TC_EDITOR_ICON)
+    for axis in ('address_x','address_y'):
+        wet.set_editor_property(axis,u.TextureAddress.TA_CLAMP)
+    return wet
+
+def stone(u,tools,dest,wet):
     mat=tools.create_asset('M_SchistK',dest,u.Material,u.MaterialFactoryNew())
     edit=u.MaterialEditingLibrary
     def node(cls,x,y):return edit.create_material_expression(mat,cls,x,y)
@@ -94,12 +102,25 @@ def stone(u,tools,dest):
     sample=node(u.MaterialExpressionTextureSample,-480,160)
     sample.set_editor_property('texture',u.EditorAssetLibrary.load_asset('/Game/MoonPort/Rebuild01/CreekV4/T_MeadowMoss_BCR'))
     require(edit.connect_material_expressions(mask,'',sample,'UVs'),'Stone sample')
-    col=river.custom(u,mat,STONE,[('Pos',pos,''),('Seed',node(u.MaterialExpressionPerInstanceRandom,-600,-100),''),('Ground',sample,'RGB')],-160,0)
-    rough=river.custom(u,mat,'return lerp(.32,.79,saturate(abs(Pos.x)*.002));',[('Pos',pos,'')],-160,440,True)
+    damp=node(u.MaterialExpressionTextureObject,-1200,650)
+    damp.set_editor_property('texture',wet)
+    damp.set_editor_property('sampler_type',u.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR)
+    bank=river.custom(u,mat,BANK,[('Pos',pos,''),('DampMap',damp,'')],-620,630,True)
+    col=river.custom(u,mat,STONE,[('Bank',bank,'')]+[('Pos',pos,''),('Seed',node(u.MaterialExpressionPerInstanceRandom,-600,-100),''),('Ground',sample,'RGB')],-160,0)
+    rough=river.custom(u,mat,'return lerp(.79,.32,Bank);',[('Bank',bank,'')],-160,440,True)
     for e,p in [(col,u.MaterialProperty.MP_BASE_COLOR),(rough,u.MaterialProperty.MP_ROUGHNESS)]:
         require(edit.connect_material_property(e,'',p),'Stone material')
     require(not edit.recompile_material(mat),'Stone compile')
     return mat
+
+BANK="""
+float2 uv=(Pos.xy+float2(800,8200))/float2(1600,12800);
+float2 edge=min(uv,1-uv)*float2(128,1024);
+float north=-Pos.y;
+float level=clamp((north-400)*.135,0,972)-540+min(0,(north+300)*.11);
+float damp=Texture2DSample(DampMap,DampMapSampler,saturate(uv)).r;
+return damp*saturate(min(edge.x,edge.y))*(1-smoothstep(4,54,Pos.z-level));
+"""
 
 CLOUD="""
 float2 q=Pos.xy*.01;

@@ -1,8 +1,5 @@
 """Shared dynamic wave texture, projected on the actual opaque creek bed."""
-def install(u,root,actors,mat,load,edit,river,node,link,xy,data,focus,tex,time):
-    wet=load(root/'ArtSource/DawnK/Wet.png',u.Texture2D)
-    wet.set_editor_property('srgb',False)
-    wet.set_editor_property('compression_settings',u.TextureCompressionSettings.TC_EDITOR_ICON)
+def install(u,root,actors,mat,wet,edit,river,node,link,xy,data,focus):
     def resources(create):
         obj=create(u.MaterialExpressionTextureObjectParameter,-980,2570)
         obj.set_editor_property('parameter_name',u.Name('LocalWave'))
@@ -24,12 +21,15 @@ def install(u,root,actors,mat,load,edit,river,node,link,xy,data,focus,tex,time):
     moss=u.EditorAssetLibrary.load_asset('/Game/MoonPort/Rebuild01/CreekV4/T_MeadowMoss_BCR')
     if not moss:raise RuntimeError('F creek moss missing')
     vertex=create(u.MaterialExpressionVertexColor,-1250,420)
+    bed_time=create(u.MaterialExpressionTime,-1300,1420)
+    bed_time.set_editor_property('override_period',True)
+    bed_time.set_editor_property('period',64.)
     pins=resources(create)+[('PositionCm',create(u.MaterialExpressionWorldPosition,-1300,200),''),
           ('Albedo',vertex,'RGB'),
           ('Atlas',obj(data.get_editor_property('texture'),620),''),
           ('FluxMap',obj(focus.get_editor_property('texture'),820),''),
           ('GroundTex',obj(moss,1020,False),''),('DampMap',obj(wet,1220),''),
-          ('Alpha',vertex,'A'),('ClockSec',create(u.MaterialExpressionTime,-1300,1420),''),('ViewCm',create(u.MaterialExpressionCameraPositionWS,-1250,1590),'')]
+          ('Alpha',vertex,'A'),('ClockSec',bed_time,''),('ViewCm',create(u.MaterialExpressionCameraPositionWS,-1250,1590),'')]
     base=river.custom(u,m,BED,pins,-240,20)
     rough=river.custom(u,m,ROUGH,[pins[2],pins[7]],-220,580,True)
     if not edit.connect_material_property(base,'',u.MaterialProperty.MP_BASE_COLOR) or not edit.connect_material_property(rough,'',u.MaterialProperty.MP_ROUGHNESS):raise RuntimeError('bed graph')
@@ -69,9 +69,13 @@ float2 slope=Active*float2(r-l,b-t)*4;
 float3 BedNormal=normalize(float3(-slope,1));
 float3 ray=refract(normalize(float3(-.468,-.845,-.259)),BedNormal,1./1.333);
 float2 src=xy*.01+d*ray.xy/min(-.03,ray.z);
-float2 dx=ddx(xy*.01),dy=ddy(xy*.01),sx=ddx(src),sy=ddy(src);
-float J=abs(dx.x*dy.y-dy.x*dx.y)/max(1e-7,abs(sx.x*sy.y-sy.x*sx.y));
-float3 layers=Texture2DSampleLevel(FluxMap,FluxMapSampler,src*.25-(h.rg*2-1)*ClockSec*.06,0).rgb;
+// Focus already contains refracted flux. Avoid screen derivatives in
+// divergent shoreline quads. Only the local wave displacement is dynamic.
+float2 flow=h.rg*2-1;
+float2 windowPhase=frac(ClockSec*.25+float2(0,.5));
+float3 first=Texture2DSampleLevel(FluxMap,FluxMapSampler,src*.25-flow*.24*windowPhase.x,0).rgb;
+float3 second=Texture2DSampleLevel(FluxMap,FluxMapSampler,src*.25-flow*.24*windowPhase.y,0).rgb;
+float3 layers=lerp(first,second,smoothstep(0,.5,abs(windowPhase.x-.5)));
 float light=lerp(lerp(layers.r,layers.g,saturate((d-.25)/.60)),layers.b,saturate((d-.85)/1.55));
-return soil*exp(-d*float3(.24,.09,.04))*(1+min(2.4,light*4/max(.38,J))*nearWeight*.63*smoothstep(.005,.16,d));
+return soil*exp(-d*float3(.24,.09,.04))*(1+min(2.4,light*4)*nearWeight*.63*smoothstep(.005,.16,d));
 """

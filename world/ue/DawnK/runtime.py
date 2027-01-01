@@ -43,12 +43,8 @@ bool GardenMapRescue(const UWorld* World,float East,float North,float Center,flo
 else:
     assert 'GardenMapRescue' in mode.read_text()
 wake=root/'DawnWake.cpp'
-s=wake.read_text()
-if 'GardenKShore.h' not in s:
-    s=s.replace('#include "DawnRillShoreline.h"', '#include "DawnRillShoreline.h"\n#include "GardenKShore.h"\n#include "Engine/World.h"')
-    s=s.replace('    int Seat=0;', '''    const bool Curved=GetWorld()->GetMapName().EndsWith(TEXT("L_FirstLight_DawnK"));
-    int Seat=0;''').replace('!Dawn::RillWaterContact(P.X,N,Foot-8,Z)','!(Curved ? DawnK::RillWaterContact(P.X,N,Foot-8,Z) : Dawn::RillWaterContact(P.X,N,Foot-8,Z))')
-    wake.write_text(s)
+from wake_k import upgrade
+wake.write_text(upgrade(wake.read_text()))
 # Keep both immutable references. The sole changed FL14 dependency is GardenMode.cpp.
 entry=Path('Tests/NativeEntryContracts.py')
 oldpin='09d7a019eaf4011fbea3fac06233c98dc79279265ab88faf2a3c2126b482dbfd'

@@ -1,5 +1,5 @@
 """Extend the existing FL13 translucent material in the K copy only."""
-def install(u,root,dest,actors,load):
+def install(u,root,dest,actors,load,wet):
     import river_material as river,dawn_palette,garden_k as lights
     from asset_rill_fl13_native import WATER
     edit=u.MaterialEditingLibrary
@@ -23,26 +23,29 @@ def install(u,root,dest,actors,load):
     base,norm,alpha,refract=[e for e,k in pins]
     data,focus,lut=[texture(k,i) for i,k in enumerate(('Hydro','Focus','Interface'))]
     time=node(u.MaterialExpressionTime,-900,1900)
+    # Whole cycles for both wave bands and both advection windows.
+    time.set_editor_property('override_period',True)
+    time.set_editor_property('period',64.)
     eye=node(u.MaterialExpressionCameraVectorWS,-900,2100)
     uv='float2 uv=saturate((XY+float2(800,8200))/float2(1600,12800));\n'
     args=[('XY',xy,''),('Atlas',data,''),('ClockSec',time,'')]
     import bed_k as bed
-    extra=bed.install(u,root,actors,mat,load,edit,river,node,link,xy,data,focus,tex,time)
+    extra=bed.install(u,root,actors,mat,wet,edit,river,node,link,xy,data,focus)
     ripple=river.custom(u,mat,uv+"""
 float4 h=Texture2DSample(Atlas,AtlasSampler,uv);
 float2 e=float2(1./128,1./1024);
 float2 sx=float2(e.x,0),sy=float2(0,e.y);
 float2 grad=float2(Texture2DSampleLevel(LocalTex,LocalTexSampler,uv+sx,0).r-Texture2DSampleLevel(LocalTex,LocalTexSampler,uv-sx,0).r,
 Texture2DSampleLevel(LocalTex,LocalTexSampler,uv+sy,0).r-Texture2DSampleLevel(LocalTex,LocalTexSampler,uv-sy,0).r);
-// Baked southward tangent, lateral ripples and finite-depth dispersion.
+// The baked tangent steers slopes. Spatially varying frequencies multiplied
+// by absolute time would eventually alias even between adjacent pixels.
 float2 stream=normalize(h.rg*2-1);
 float2 side=float2(-stream.y,stream.x);
 float2 p=XY*.01;
 float depth=h.b*8;
-float2 k=float2(8.4,16.8);
-float2 omega=sqrt(9.81*k*tanh(k*max(.015,depth)));
-float2 phase=float2(dot(p,stream),dot(p,stream*.8+side*.6))*k;
-float2 packet=cos(phase-ClockSec*(omega+k*.35));
+float2 phase=float2(p.y,p.y*.8-p.x*.6)*float2(8.4,16.8);
+phase+=float2(1.2,-.8)*stream.x+.55*saturate(depth*2);
+float2 packet=cos(phase-6.28318530718*(ClockSec/64.)*float2(123,191));
 float2 slope=.024*packet.x*stream+.013*packet.y*(stream*.8+side*.6);
 float blend=smoothstep(.025,.24,depth);
 return normalize(float3(N.xy*.33-blend*(slope+grad*Active*4),1));
@@ -53,7 +56,12 @@ return normalize(float3(N.xy*.33-blend*(slope+grad*Active*4),1));
 float4 h=Texture2DSample(Atlas,AtlasSampler,uv);
 float d=h.b*8;
 float2 flow=h.rg*2-1;
-float3 flux=Texture2DSample(Caustic,CausticSampler,XY*.0025-flow*ClockSec*.06).rgb;
+// Alternate two four-second windows at zero weight on each wrap.
+float2 windowPhase=frac(ClockSec*.25+float2(0,.5));
+float2 origin=XY*.0025;
+float3 first=Texture2DSample(Caustic,CausticSampler,origin-flow*.24*windowPhase.x).rgb;
+float3 second=Texture2DSample(Caustic,CausticSampler,origin-flow*.24*windowPhase.y).rgb;
+float3 flux=lerp(first,second,smoothstep(0,.5,abs(windowPhase.x-.5)));
 float ca=lerp(lerp(flux.r,flux.g,saturate((d-.25)/.6)),flux.b,saturate((d-.85)/1.55));
 float3 tint=lerp(float3(.099,.385,.315),float3(.018,.091,.188),1-exp(-d*.69));
 tint=lerp(tint,WaterRGB,.16);
@@ -66,7 +74,7 @@ return lerp(tint,float3(.32,.46,.56),F*.65);
 """,args+[('Caustic',focus,''),('WaterRGB',base,''),('F',fres,'')],340,1300)
     opacity=river.custom(u,mat,uv+"""
 float d=Texture2DSample(Atlas,AtlasSampler,uv).b*8;
-return lerp(.085+.68*(1-exp(-.61*d)),.91,F);
+return smoothstep(0,.06,d)*lerp(.085+.68*(1-exp(-.61*d)),.91,F);
 """,[('XY',xy,''),('Atlas',data,''),('F',fres,'')],340,1700,True)
     refract=river.custom(u,mat,uv+"""
 float d=8*Texture2DSample(Atlas,AtlasSampler,uv).b;

@@ -18,7 +18,8 @@ s=s.replace('    return catalog',"""    for key,rows in ground.read(o/'growth.js
     return catalog""")
 s=s.replace("        need(edit.connect_material_property(colour,", "        if not vine:colour=garden.foliage(u,mat,node,colour)\n        need(edit.connect_material_property(colour,")
 s=s.replace('        edit.recompile_material(mat)',"        need(not edit.recompile_material(mat),'Foliage compile')")
-s=s.replace('    expected={}',"""    stone=garden.stone(u,tools,DEST)
+s=s.replace('    expected={}',"""    wet_map=garden.wet_map(u,ROOT,load)
+    stone=garden.stone(u,tools,DEST,wet_map)
     garden.sky(u,actors.get_all_level_actors())
     expected={}""")
 s=s.replace('            expected[label]',"""            if key in ground.LIST:
@@ -48,6 +49,9 @@ s=s.replace("    actor('DawnWake')","""    actor('DawnWake')
         old,=actor('FLV5_'+ridge).get_components_by_class(u.HierarchicalInstancedStaticMeshComponent)
         need(not old.is_visible(),'Double skyline')""")
 s=s.replace('    import optics_k','    garden.stream(u,ROOT,actors,load)\n    garden.ground_pines(u,actor)\n    import optics_k').replace('    check_game(converted=True)','    check_game(converted=True)\n    garden.stream(u,ROOT,actors,load,True)\n    garden.ground_pines(u,actor,True)')
+call='water=optics_k.install(u,ROOT,DEST,actors,load)'
+assert s.count(call)==1 and s.count('wet_map=garden.wet_map')==1
+s=s.replace(call,call[:-1]+',wet_map)')
 Path('dawn_k.py').write_text(s)
 s=Path('Review-J.ps1').read_text().replace('DawnJ','DawnK').replace('Dawn J','Dawn K').replace('dawn_j','dawn_k').replace('dawn-j','dawn-k')
 Path('Review-K.ps1').write_text(s)
