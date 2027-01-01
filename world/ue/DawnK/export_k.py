@@ -1,8 +1,9 @@
 import sys,bpy,numpy as np,json,hashlib
 from pathlib import Path
 o=Path(sys.argv[-1])/'ArtSource/DawnK'
-tiles=json.loads((o.parent/'DawnJ/registration.json').read_text())['tiles']
-for name in ('Inside','Wide','CloudBank'):
+names=('Wide',) if '--ridge-only' in sys.argv else ('Inside','Wide','CloudBank')
+tiles=json.loads((o/'registration.json' if len(names)==1 else o.parent/'DawnJ/registration.json').read_text())['tiles']
+for name in names:
     d=np.load(o/(name+'.npz'));v=d['v'];t=d['t']
     bpy.ops.wm.read_factory_settings(use_empty=True)
     m=bpy.data.meshes.new(name)

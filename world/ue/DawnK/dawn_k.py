@@ -225,6 +225,11 @@ def native(catalog,placements):
              all(mesh.get_material(i) for i in range(signatures[key][2])),key)
         meshes[key]=mesh
         reused[key]=box(mesh)
+    # Axis signs cannot be determined from centred plants alone. Include
+    # the retained asymmetric V4 skyline as in the original V4 import.
+    far,=actor('FLV4_'+v4.FAR).get_components_by_class(u.HierarchicalInstancedStaticMeshComponent)
+    reused[v4.FAR]=box(far.get_editor_property('static_mesh'))
+    signatures[v4.FAR],=v4.glb_signatures(ROOT/'ArtSource/V4'/(v4.FAR+'.glb')).values()
     old_basis=v4.calibrate({k:signatures[k][0] for k in reused},reused)
     sub=u.get_engine_subsystem(u.SubobjectDataSubsystem)
     api=u.SubobjectDataBlueprintFunctionLibrary

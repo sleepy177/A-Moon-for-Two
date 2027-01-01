@@ -14,7 +14,7 @@ bash "$D/walk.sh" . . "$D/trace"
 g++ -std=c++20 -O3 -shared -fPIC Tests/MeadowField.cpp -o "$D/cache/field.so"
 "${BL[@]}" "$B/field.py" -- "$D/trace" "$D/cache"
 python "$B/field.py" "$D/trace" "$D/cache"
-for script in relief bank channel;do python "$B/$script.py";done
+for script in relief ridge_detail bank channel;do python "$B/$script.py";done
 for script in river_fbx export_k rays shoreline gate;do "${BL[@]}" "$B/$script.py" -- "$PWD";done
 python "$B/hydro_k.py" .
 python "$B/verify_water.py" .

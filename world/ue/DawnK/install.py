@@ -55,6 +55,13 @@ s=s.replace('    import optics_k','    garden.stream(u,ROOT,actors,load)\n    ga
 call='water=optics_k.install(u,ROOT,DEST,actors,load)'
 assert s.count(call)==1 and s.count('wet_map=garden.wet_map')==1
 s=s.replace(call,call[:-1]+',wet_map)')
+assert s.count("    old_basis=v4.calibrate({k:signatures[k][0] for k in reused},reused)")==1
+s=s.replace("    old_basis=v4.calibrate({k:signatures[k][0] for k in reused},reused)","""    # Axis signs cannot be determined from centred plants alone. Include
+    # the retained asymmetric V4 skyline as in the original V4 import.
+    far,=actor('FLV4_'+v4.FAR).get_components_by_class(u.HierarchicalInstancedStaticMeshComponent)
+    reused[v4.FAR]=box(far.get_editor_property('static_mesh'))
+    signatures[v4.FAR],=v4.glb_signatures(ROOT/'ArtSource/V4'/(v4.FAR+'.glb')).values()
+    old_basis=v4.calibrate({k:signatures[k][0] for k in reused},reused)""")
 Path('dawn_k.py').write_text(s)
 s=Path('Review-J.ps1').read_text().replace('DawnJ','DawnK').replace('Dawn J','Dawn K').replace('dawn_j','dawn_k').replace('dawn-j','dawn-k')
 Path('Review-K.ps1').write_text(s)
