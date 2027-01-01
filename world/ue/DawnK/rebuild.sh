@@ -24,6 +24,7 @@ python "$B/runtime.py"
 python "$B/install.py"
 python "$B/turf.py"
 python dawn_k.py --offline
+python "$B/verify_turf.py" >SurveyK/turf.json
 python "$B/check_k.py" . >SurveyK/shaders.json
 python "$B/audit.py"
 "${BL[@]}" "$B/contacts_k.py" -- "$PWD"

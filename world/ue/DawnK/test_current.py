@@ -55,7 +55,8 @@ class Current(unittest.TestCase):
         import struct
         from turf import bake
         inner = dict(v=np.array([[0,0,0],[1,0,0],[0,1,0]]), t=np.array([[0,1,2]]), c=np.eye(3))
-        wide = dict(v=np.array([[2,2,-12],[2,2,1]]), c=np.array([[0,0,0],[.2,.6,.4]]))
+        wide = dict(v=np.array([[1,1,1],[5,1,1],[1,5,1]]), t=inner["t"],
+                    c=np.array([[.2,.6,.4],[.4,.4,.4],[0,.8,.4]]))
         roots = np.array([[.25,.25,0],[2,2,1],[.25,.25,0],[0,0,0]])
         raw = bake(inner, wide, roots)
         self.assertEqual(raw, bake(inner, wide, roots[::-1]))

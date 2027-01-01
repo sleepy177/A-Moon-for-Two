@@ -7,7 +7,6 @@ import sys
 
 import numpy as np
 from matplotlib.tri import LinearTriInterpolator, Triangulation
-from scipy.spatial import cKDTree
 
 
 def sample(inner, points):
@@ -21,11 +20,9 @@ def bake(inner, wide, roots):
     xy, indices = np.unique(np.rint(roots[:, :2]*1000).astype('<i4'), axis=0, return_index=True)
     rgb = sample(inner, roots[indices, :2])
     fringe = ~np.isfinite(rgb).all(axis=1)
-    # The outer mesh includes vertical skirts. Use the closest 3D vertex for
-    # fringe roots, so duplicate XYs at a cliff cannot select the valley floor.
+    # Use the registered Wide triangles, including at the shared meadow rim.
     if fringe.any():
-        _, near = cKDTree(wide['v']).query(roots[indices[fringe]])
-        rgb[fringe] = wide['c'][near]
+        rgb[fringe] = sample(wide, roots[indices[fringe], :2])
     if not np.isfinite(rgb).all():
         raise ValueError('Invalid terrain palette')
     # One additional float per HISM instance. 7 bits/channel stays exact
