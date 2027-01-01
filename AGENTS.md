@@ -1,7 +1,7 @@
 <!-- Current entry: the latest shared project control page identified under “R4 定向读取入口” below, plus its current unique handoff. Read both once before task-specific documents; older Drive MASTER mirrors are historical. -->
 
 ## 首章正式接续（2027-01-02）
-每次先核共享总控和唯一最新交接手册；较新经独立红队验证的正式源码优先于本仓库旧HEAD。截至本次同步，a31c509b2aa26a9ed511857a5564179921210f547ca25302b3e4d7668ea157c0 为 SOURCE/OFFLINE PASS，按总控 f94f2 完整恢复母索引及13卷、再应用 a31c 单一最终增量，验证全部文件哈希；如有更新，以真实最新证据为准。不混用旧F、旧K或历史增量。独立 work/garden-flow 候选须与当前正式源比较，不直接覆盖。正式 Windows 入口为 Build-And-Run.cmd → Start-FormalK.ps1 → Review-K.ps1；原 Grove/F 仅用于明确开发准备，不能作为正式K启动。角色 Final 尚缺；未具备批准角色及真实 UE5.9 环境则标 HOLD，不旁路门禁、不称实机/画质/可玩或 Win64 已过。必要源无权限则明确 BLOCKED，不重做已验成果。
+每次先核共享总控和唯一最新交接手册；较新经独立红队验证的正式源码优先于本仓库旧HEAD。截至本次同步，f51b879e9407e728a1b197059c48e637a729a83441d8ea0c4803402bcd15c066 为 SOURCE/OFFLINE PASS，按总控 f94f2 完整恢复母索引及13卷，依次应用 a31c、22f5、f51b 三个已红的最终增量，验证全部846文件哈希；如有更新，以真实最新证据为准。2027-01-02 01:35用户明确不等待Codex，Zoou协调五个开发代理和一独立红队，现有单一整合岗保序，Codex正常额度恢复后仅在明确无冲突时补充实际任务，不作为前置。不混用旧F、旧K或历史增量。独立 work/garden-flow 候选须与当前正式源比较，不直接覆盖。正式 Windows 入口为 Build-And-Run.cmd → Start-FormalK.ps1 → Review-K.ps1；原 Grove/F 仅用于明确开发准备，不能作为正式K启动。角色 Final 尚缺；未具备批准角色及真实 UE5.9 环境则标 HOLD，不旁路门禁、不称实机/画质/可玩或 Win64 已过。必要源无权限则明确 BLOCKED，不重做已验成果。
 
 # R4 当前专项（2026-12-29）
 Codex 本轮仅构建正式场景，禁止从零制作独立模型（含程序化树木）；允许地形生成、现有模块组合、材质、PCG、LOD、碰撞。优先复用 FirstLight V4 与 CC0 源包，主动寻找免费可商用且允许 AI 处理的资源。缺件登记，不阻塞。旧植物自建模规范暂停。旧衣装道具废止。2026-12-30 最新指令：暂停全部人物、衣装、道具、肤色及绑定制作，保留原资产与待修要求；恢复须用户明确授权。共享 MASTER 为现行入口，历史仅作证据。
@@ -13,7 +13,7 @@ Codex 本轮仅构建正式场景，禁止从零制作独立模型（含程序�
 环境任务按需读取正式规范 https://drive.google.com/file/d/1b-Y3QwNx68JpVont9FjVSZK2YNuockky/view 。确定性PCG、编辑器预生成、运行时流送；保护正式地形与剧情地标。共享MASTER已读同版不重复读取摘要。
 
 ## AMFT-WORLD-LOOP V1.0 — 2026-12-29
-世界观为球形星球，局部平面物理；章节为同一世界的地理区域，统一云海连接，支持连续环球航行返回原地。禁止真实球体网格、径向重力及重建合格资产。采用周期坐标或区域邻接映射，保持地图与航向自洽；跨缝原子同步帆船、乘员、速度、镜头、网络、存档；双人分离独立流送，防重复实体及任务奖励。近云局部动态雾、中云分层网格、远云贴图、世界底部低成本云层材质，仅建可见大陆底部。复用现有地图，兼容World Partition/Level Streaming、HLOD、实例化及剔除，按航向预加载。取消世界外缘空气墙及显性传送，保留局部碰撞、救援和剧情门禁。Codex独占正式工程，Zoou并行资产及QA；先核HEAD与剧本，增量实现区域索引、循环坐标、云海、航行、存档及联机；第一章真实可玩优先。验收环球往返、高速跨缝、双人分离重连、存档、任务不重复、无镜头跳变及低配帧时间/显存/加载峰值。未实测不宣称性能提升。原剧本、美术、战斗及性能门禁保留；旧独立地图与外部硬边界要求废止。详见共享MASTER；不重复读取同版。
+世界观为球形星球，局部平面物理；章节为同一世界的地理区域，统一云海连接，支持连续环球航行返回原地。禁止真实球体网格、径向重力及重建合格资产。采用周期坐标或区域邻接映射，保持地图与航向自洽；跨缝原子同步帆船、乘员、速度、镜头、网络、存档；双人分离独立流送，防重复实体及任务奖励。近云局部动态雾、中云分层网格、远云贴图、世界底部低成本云层材质，仅建可见大陆底部。复用现有地图，兼容World Partition/Level Streaming、HLOD、实例化及剔除，按航向预加载。取消世界外缘空气墙及显性传送，保留局部碰撞、救援和剧情门禁。按首章最新接续分工，由单一整合岗接受独立红审的增量，避免并发覆盖；先核HEAD与剧本，增量实现区域索引、循环坐标、云海、航行、存档及联机；第一章真实可玩优先。验收环球往返、高速跨缝、双人分离重连、存档、任务不重复、无镜头跳变及低配帧时间/显存/加载峰值。未实测不宣称性能提升。原剧本、美术、战斗及性能门禁保留；旧独立地图与外部硬边界要求废止。详见共享MASTER；不重复读取同版。
 
 
 # R4 定向读取入口（2026-12-29）
@@ -43,4 +43,4 @@ All current scene reference images in docs/ASSET-INDEX.md are scene/layout/compo
 
 
 ## AM-ENV-DRAGONVALLEY V1.0 (2026-12-29)
-Before environment work, read AM-ENV-DRAGONVALLEY once from either authorized source listed above. Apply stylized natural terrain, layered vistas, vegetation, water, lighting and safe cooperative traversal to the existing game; preserve approved story, art baseline and low-spec gates. Codex owns final integration; Zoou supplies isolated increments. Reuse licensed assets, verify actual engine results, and do not replace the game with a demo. If the private specification is inaccessible, mark BLOCKED rather than inventing requirements.
+Before environment work, read AM-ENV-DRAGONVALLEY once from either authorized source listed above. Apply stylized natural terrain, layered vistas, vegetation, water, lighting and safe cooperative traversal to the existing game; preserve approved story, art baseline and low-spec gates. Follow the current chapter-one assignment above; a single integrator accepts independently reviewed isolated increments. Reuse licensed assets, verify actual engine results, and do not replace the game with a demo. If the private specification is inaccessible, mark BLOCKED rather than inventing requirements.
