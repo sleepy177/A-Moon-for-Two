@@ -22,6 +22,7 @@ python "$B/growth.py" "$D/cache"
 python "$B/stage_pair.py"
 python "$B/runtime.py"
 python "$B/install.py"
+python "$B/turf.py"
 python dawn_k.py --offline
 python "$B/check_k.py" . >SurveyK/shaders.json
 python "$B/audit.py"

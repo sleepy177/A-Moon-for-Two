@@ -1,5 +1,5 @@
 """K-only editor operations. Never modify imported F materials or their source map."""
-import math
+import math, struct
 import dawn_palette as base
 import asset_rill_fl13_native as fl
 import dawn_lighting as lights
@@ -51,7 +51,17 @@ LEAF="""
 float2 q=WorldCm.xy*.01;
 float grove=.5+.24*sin(.38*q.x+.21*q.y)+.18*cos(.31*q.y-.26*q.x)+.08*sin(1.23*q.x);
 float3 hue=lerp(float3(.70,.94,1.17),float3(1.20,1.09,.81),saturate(grove+.21*(Seed-.5)));
-return saturate(Leaf*hue+float3(.014,.029,.019));
+float3 blade=saturate(Leaf*hue+float3(.014,.029,.019));
+return lerp(blade,Turf,.78*RootWeight);
+"""
+TURF="""
+return fmod(floor(Code/float3(16384,128,1)),128)/127.;
+"""
+FADE="""
+float height=max(WorldCm.z-D2,0);
+float3 delta=ViewCm-float3(D0,-D1,D2);
+float fade=smoothstep(.60*EndCm*EndCm,EndCm*EndCm,dot(delta,delta));
+return Wind*(1-fade)-float3(0,0,min(height,64)*fade);
 """
 def foliage(u,mat,node,colour):
     pos=node(u.MaterialExpressionWorldPosition,-1460,480)
@@ -63,18 +73,41 @@ def foliage(u,mat,node,colour):
         data.append(('D'+str(i),e,''))
     src=wind_code()
     offset=river.custom(u,mat,src,data+[('WorldCm',pos,''),('TimeSeconds',node(u.MaterialExpressionTime,-1200,1360),'')],-550,690)
+    import dawn_ground_data as ground
+    eye=node(u.MaterialExpressionCameraPositionWS,-900,1600)
+    end=node(u.MaterialExpressionConstant,-900,1720)
+    end.set_editor_property('r',float(ground.CULL_CM[1]))
+    offset=river.custom(u,mat,FADE,[('Wind',offset,''),('WorldCm',pos,''),('ViewCm',eye,''),('EndCm',end,'')]+data[:3],-290,690)
     require(u.MaterialEditingLibrary.connect_material_property(offset,'',u.MaterialProperty.MP_WORLD_POSITION_OFFSET),'Grass WPO')
     mat.set_editor_property('max_world_position_offset_displacement',65.)
-    return river.custom(u,mat,LEAF,[('WorldCm',pos,''),('Leaf',colour,''),('Seed',node(u.MaterialExpressionPerInstanceRandom,-680,-400),'')],-50,-160)
+    code=node(u.MaterialExpressionPerInstanceCustomData,-1200,1770)
+    code.set_editor_property('data_index',5)
+    turf=river.custom(u,mat,TURF,[('Code',code,'')],-860,1790)
+    weight=river.custom(u,mat,'return 1-smoothstep(0,.65,(WorldCm.z-D2)/max(1,D3));',
+                        [('WorldCm',pos,''),data[2],data[3]],-860,1990,True)
+    def interpolate(expr,y):
+        e=node(u.MaterialExpressionVertexInterpolator,-570,y)
+        require(u.MaterialEditingLibrary.connect_material_expressions(expr,'',e,''),'Grass interpolator')
+        return e
+    shade=[('Turf',interpolate(turf,1790),''),('RootWeight',interpolate(weight,1990),'')]
+    return river.custom(u,mat,LEAF,shade+[('WorldCm',pos,''),('Leaf',colour,''),('Seed',node(u.MaterialExpressionPerInstanceRandom,-680,-400),'')],-50,-160)
 
-def wind(c,rows,height):
-    c.set_num_custom_data_floats(5)
+def read_palette(root):
+    raw=(root/'ArtSource/DawnK/RootPalette.bin').read_bytes()
+    return {(x,y):code for x,y,code in struct.iter_unpack('<iiI',raw)}
+
+def wind(c,rows,height,palette):
+    codes=[]
+    c.set_num_custom_data_floats(6)
     for i,m in enumerate(rows):
         x,y,z=[100*r[3] for r in m[:3]]
-        values=(x,y,z,height*100*m[2][2],(x*.015+y*.017)%math.tau)
+        code=palette[round(m[0][3]*1000),round(m[1][3]*1000)]
+        codes.append(code)
+        values=(x,y,z,height*100*m[2][2],(x*.015+y*.017)%math.tau,code)
         for j,val in enumerate(values):
-            require(c.set_custom_data_value(i,j,float(val),i==len(rows)-1 and j==4),'Root payload')
-    require(len(c.get_editor_property('per_instance_sm_custom_data'))==5*len(rows),'Missing wind rows')
+            require(c.set_custom_data_value(i,j,float(val),i==len(rows)-1 and j==5),'Root payload')
+    require(len(c.get_editor_property('per_instance_sm_custom_data'))==6*len(rows),'Missing wind rows')
+    return codes
 
 STONE="""
 float wet=Bank;

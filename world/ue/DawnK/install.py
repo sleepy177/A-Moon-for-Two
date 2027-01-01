@@ -18,12 +18,14 @@ s=s.replace('    return catalog',"""    for key,rows in ground.read(o/'growth.js
     return catalog""")
 s=s.replace("        need(edit.connect_material_property(colour,", "        if not vine:colour=garden.foliage(u,mat,node,colour)\n        need(edit.connect_material_property(colour,")
 s=s.replace('        edit.recompile_material(mat)',"        need(not edit.recompile_material(mat),'Foliage compile')")
-s=s.replace('    expected={}',"""    wet_map=garden.wet_map(u,ROOT,load)
+s=s.replace('    expected={}',"""    palette=garden.read_palette(ROOT)
+    turf_codes={}
+    wet_map=garden.wet_map(u,ROOT,load)
     stone=garden.stone(u,tools,DEST,wet_map)
     garden.sky(u,actors.get_all_level_actors())
     expected={}""")
 s=s.replace('            expected[label]',"""            if key in ground.LIST:
-                garden.wind(c,cell,catalog[key][0]['bounds_m'][1][2])
+                turf_codes[label]=garden.wind(c,cell,catalog[key][0]['bounds_m'][1][2],palette)
             if 'modelShape' in key:
                 c.set_material(0,stone)
                 c.set_cast_shadow(True)
@@ -31,7 +33,8 @@ s=s.replace('            expected[label]',"""            if key in ground.LIST:
 s=s.replace('    import dawn_lighting,asset_rill_fl13_native','    import asset_rill_fl13_native').replace('dawn_lighting.flow_actors','garden.flow_actors')
 s=s.replace('        for i,(p,axes,s) in enumerate(poses):',"""        if key in ground.LIST:
             payload=list(c.get_editor_property('per_instance_sm_custom_data'))
-            need(len(payload)==5*len(poses) and all(v4.close(payload[i*5:i*5+3],(p[0],-p[1],p[2]),.02) for i,(p,_,_) in enumerate(poses)),label+' wind')
+            need(len(payload)==6*len(poses) and all(v4.close(payload[i*6:i*6+3],(p[0],-p[1],p[2]),.02) for i,(p,_,_) in enumerate(poses)),label+' wind')
+            need(payload[5::6]==turf_codes[label],label+' terrain colours')
         if 'modelShape' in key:need(c.get_material(0)==stone,label+' weathering')
         for i,(p,axes,s) in enumerate(poses):""")
 s=s.replace("    for name,tile in tiles.items():", """    cloud=garden.clouds(u,tools,DEST)

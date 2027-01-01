@@ -34,3 +34,20 @@ float Alpha=q.a,Active=q.x;float3 Albedo=q.xyz,PositionCm=q.xyz,ViewCm=q.xyz;flo
               if isinstance(x,ast.Assign) and x.targets[0].id=='BANK')
     units.append(('BankK',1,header+'float3 Pos=PositionCm;'+bank.rsplit('return ',1)[0]+'return ('+bank.rsplit('return ',1)[1].strip()[:-1]+').xxxx;}'))
     return units
+
+
+def grass_units(folder):
+    tree = ast.parse((folder/'garden_k.py').read_text())
+    source = {n.targets[0].id: ast.literal_eval(n.value) for n in tree.body
+              if isinstance(n, ast.Assign) and n.targets[0].id in ('LEAF', 'TURF', 'FADE')}
+    result = []
+    for name, body in source.items():
+        vertex = name != 'LEAF'
+        inputs = 'float3 WorldCm=q.xyz,Leaf=q.xyz,Turf=q.xyz,Wind=q.xyz,ViewCm=q.zyx;'
+        inputs += 'float Seed=q.w,RootWeight=q.x,Code=q.w,D0=q.x,D1=q.y,D2=q.z,EndCm=q.w;'
+        semantic = 'SV_POSITION' if vertex else 'SV_TARGET'
+        result.append((name, 0 if vertex else 1,
+                       'float3 part(float4 attr){'+inputs.replace("q.","attr.")+body+'}'
+                       'float4 main(float4 q:TEXCOORD0):'+semantic+'{return float4(part(q),1);}'))
+    assert len(result) == 3
+    return result

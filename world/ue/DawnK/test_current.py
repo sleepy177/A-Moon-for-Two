@@ -6,7 +6,7 @@ from pathlib import Path
 import math
 import unittest
 
-from water_units import water_units
+from water_units import water_units, grass_units
 from wake_k import upgrade
 
 HERE = Path(__file__).resolve().parent
@@ -48,7 +48,23 @@ class Current(unittest.TestCase):
                      if isinstance(x, ast.Assign) and x.targets[0].id == 'STONE')
         units.append(('StoneK', 1, 'float3 main(float4 q:TEXCOORD0):SV_TARGET {'
                       'float3 Ground=q.xyz;float Bank=q.w,Seed=q.x;' + stone + '}'))
-        compile_hlsl(units)
+        compile_hlsl(units + grass_units(HERE))
+
+    def test_turf(self):
+        import numpy as np
+        import struct
+        from turf import bake
+        inner = dict(v=np.array([[0,0,0],[1,0,0],[0,1,0]]), t=np.array([[0,1,2]]), c=np.eye(3))
+        wide = dict(v=np.array([[2,2,-12],[2,2,1]]), c=np.array([[0,0,0],[.2,.6,.4]]))
+        roots = np.array([[.25,.25,0],[2,2,1],[.25,.25,0],[0,0,0]])
+        raw = bake(inner, wide, roots)
+        self.assertEqual(raw, bake(inner, wide, roots[::-1]))
+        out = {(x,y):np.array([int(np.float32(code))//k%128 for k in (16384,128,1)])/127
+               for x,y,code in struct.iter_unpack('<iiI', raw)}
+        self.assertEqual(len(out), 3)
+        np.testing.assert_allclose(out[250,250], [.5,.25,.25], atol=.004)
+        np.testing.assert_allclose(out[2000,2000], [.2,.6,.4], atol=.004)
+        np.testing.assert_allclose(out[0,0], [1,0,0])
 
     def test_receiver(self):
         source = (J/'DawnWake.cpp').read_text()

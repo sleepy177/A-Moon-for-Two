@@ -230,6 +230,8 @@ def native(catalog,placements):
     api=u.SubobjectDataBlueprintFunctionLibrary
     def obj(h):
         return api.get_associated_object(api.get_data(h))
+    palette=garden.read_palette(ROOT)
+    turf_codes={}
     wet_map=garden.wet_map(u,ROOT,load)
     stone=garden.stone(u,tools,DEST,wet_map)
     garden.sky(u,actors.get_all_level_actors())
@@ -261,7 +263,7 @@ def native(catalog,placements):
             ids=c.add_instances(ts,True,True,False)
             need(list(ids)==list(range(len(cell))),label)
             if key in ground.LIST:
-                garden.wind(c,cell,catalog[key][0]['bounds_m'][1][2])
+                turf_codes[label]=garden.wind(c,cell,catalog[key][0]['bounds_m'][1][2],palette)
             if 'modelShape' in key:
                 c.set_material(0,stone)
                 c.set_cull_distances(1800,2750)
@@ -309,7 +311,8 @@ def native(catalog,placements):
              and c.get_editor_property('static_mesh')==meshes[key],label)
         if key in ground.LIST:
             payload=list(c.get_editor_property('per_instance_sm_custom_data'))
-            need(len(payload)==5*len(poses) and all(v4.close(payload[i*5:i*5+3],(p[0],-p[1],p[2]),.02) for i,(p,_,_) in enumerate(poses)),label+' wind')
+            need(len(payload)==6*len(poses) and all(v4.close(payload[i*6:i*6+3],(p[0],-p[1],p[2]),.02) for i,(p,_,_) in enumerate(poses)),label+' wind')
+            need(payload[5::6]==turf_codes[label],label+' terrain colours')
         if 'modelShape' in key:need(c.get_material(0)==stone,label+' weathering')
         for i,(p,axes,s) in enumerate(poses):
             t=c.get_instance_transform(i,True)
